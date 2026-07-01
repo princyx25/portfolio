@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Static Web Scraping</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+          rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <h2 class="logo">
+            Princy<span>Jaat</span>
+        </h2>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/portfolio">Portfolio</a></li>
+            <li><a href="/learn-more">Learn More</a></li>
+            <li><a href="/web-scraping">Web Scraping</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+<section class="scraping-header">
+
+    <a href="/web-scraping" class="back-button">
+        ← Back to Web Scraping
+    </a>
+
+    <h1>Static Web Scraping Projects</h1>
+
+    <p>
+        Real-world datasets collected using Python,
+        Requests and BeautifulSoup.
+    </p>
+
+</section>
+
+
+<section class="website-grid">
+
+    <div class="website-card">
+        <i class="ri-book-open-line"></i>
+        <h3>Books to Scrape</h3>
+        <p>
+            Extract book title, price, rating,
+            stock availability and category data.
+        </p>
+    </div>
+
+    <div class="website-card">
+        <i class="ri-double-quotes-l"></i>
+        <h3>Quotes to Scrape</h3>
+        <p>
+            Collect inspirational quotes,
+            authors and tags.
+        </p>
+    </div>
+
+<div class="website-card">
+    <i class="ri-briefcase-4-line"></i>
+
+    <h3>Fake Jobs Dataset</h3>
+
+    <p>
+        Scrape job title, company,
+        salary and location details.
+    </p>
+
+    <a href="/fake-jobs" class="card-btn">
+        View Dataset →
+    </a>
+</div>
+
+<div class="website-card">
+    <i class="ri-trophy-line"></i>
+
+    <h3>Hockey Teams Analytics</h3>
+
+    <p>
+        Gather team statistics,
+        wins, losses and rankings.
+    </p>
+
+    <a href="/hockey-dataset" class="card-btn">
+        View Dataset →
+    </a>
+</div>
+
+    <div class="website-card featured">
+        <i class="ri-earth-line"></i>
+        <h3>Wikipedia Data Mining</h3>
+        <p>
+            Extract tables and structured
+            information from Wikipedia pages.
+        </p>
+    </div>
+
+</section>
+
+
+<footer class="modern-footer">
+
+    <h2>Turning Web Data Into Insights</h2>
+
+    <p>
+        Designed and Developed by Princy Jaat
+    </p>
+
+    <div class="footer-social">
+
+        <a href="https://github.com/princyx25" target="_blank">
+            <i class="ri-github-fill"></i>
+        </a>
+
+        <a href="https://www.linkedin.com/in/princy-jaat-3608a5388/"
+           target="_blank">
+            <i class="ri-linkedin-fill"></i>
+        </a>
+
+        <a href="mailto:princyjaat336@gmail.com">
+            <i class="ri-mail-fill"></i>
+        </a>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

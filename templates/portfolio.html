@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Princy Jaat | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Princy<span>Jaat</span></h2>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <i class="ri-menu-line menu-icon" onclick="toggleMenu()"></i>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <span class="tag">👋 Hello, I am</span>
+            <div class="logo-section">
+                <a href="/" class="back-btn">← Home</a>
+                <h2 class="logo">Princy<span>Jaat</span></h2>
+            </div>
+            <h2>Computer Science Student | Web Developer | AI Enthusiast</h2>
+
+            <p>
+                I build modern, responsive and professional web applications using
+                Python, Flask, React, JavaScript and AI tools.
+            </p>
+
+            <div class="social-icons">
+                <a href="https://github.com/princyx25" target="_blank"><i class="ri-github-fill"></i></a>
+                <a href="https://www.linkedin.com/in/princy-jaat-3608a5388/" target="_blank"><i
+                        class="ri-linkedin-fill"></i></a>
+                <a href="mailto:princyjaat336@gmail.com"><i class="ri-mail-fill"></i></a>
+            </div>
+
+            <div class="buttons">
+                <a href="#projects" class="btn primary">View Projects</a>
+                <a href="#contact" class="btn secondary">Contact Me</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="{{ url_for('static', filename='images/princy7.jpeg') }}" alt="Princy Jaat" id="image">
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2 class="section-title">About Me</h2>
+        <p>
+            I am a B.Tech Computer Science student passionate about full-stack development,
+            artificial intelligence, DSA and real-world project building. I enjoy creating
+            clean, attractive and user-friendly websites.
+        </p>
+    </section>
+
+    <section class="skills" id="skills">
+        <h2 class="section-title">Skills</h2>
+
+        <div class="grid">
+            <div class="card">HTML</div>
+            <div class="card">CSS</div>
+            <div class="card">JavaScript</div>
+            <div class="card">Python</div>
+            <div class="card">Flask</div>
+            <div class="card">React</div>
+            <div class="card">Git & GitHub</div>
+            <div class="card">AI Tools</div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <h2 class="section-title">Projects</h2>
+
+        <div class="grid">
+            <div class="project-card">
+                <i class="ri-money-rupee-circle-line"></i>
+                <h3>Fin Mentor AI</h3>
+                <p>AI-powered financial planning platform for savings, taxes and goals.</p>
+                <a href="https://finmentor-ai-blue.vercel.app/" target="_blank">Live Demo</a>
+            </div>
+
+            <div class="project-card">
+                <i class="ri-car-line"></i>
+                <h3>Ride Demand Prediction</h3>
+                <p>ML-based system to predict ride demand and surge pricing.</p>
+                <a href="https://github.com/princyx25" target="_blank">GitHub</a>
+            </div>
+
+            <div class="project-card">
+                <i class="ri-code-s-slash-line"></i>
+                <h3>Web Scraping Project</h3>
+                <p>Python project using Requests and BeautifulSoup to collect data.</p>
+                <a href="https://github.com/princyx25" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact Me</h2>
+
+        <div class="contact-box">
+            <p><i class="ri-mail-fill"></i> princyjaat336@gmail.com</p>
+            <p><i class="ri-linkedin-fill"></i>
+                <a href="https://www.linkedin.com/in/princy-jaat-3608a5388/" target="_blank">LinkedIn Profile</a>
+            </p>
+            <p><i class="ri-github-fill"></i>
+                <a href="https://github.com/princyx25" target="_blank">GitHub Profile</a>
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Princy Jaat | Built with Flask</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
