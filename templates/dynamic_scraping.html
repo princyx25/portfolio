@@ -54,8 +54,13 @@
                 Extract product details, prices, reviews, and ratings from Amazon.
             </p>
             <div class="api-button-group vertical">
-                <a href="/amazon-dataset" class="api-card-btn">View Dataset</a>
-                <a href="{{ url_for('static', filename='notebooks/Amazon Scraping.html') }}" target="_blank" class="api-card-btn">
+                <!-- <div class="button-group"> -->
+                    <a href="/amazon-selenium-dataset" class="card-btn">
+                        View Dataset →
+                    </a>
+                <!-- </div> -->
+                <a href="{{ url_for('static', filename='notebooks/Amazon Scraping.html') }}" target="_blank"
+                    class="api-card-btn">
                     View Notebook
                 </a>
                 <a href="https://www.amazon.com/" target="_blank" class="api-card-btn">
@@ -72,8 +77,9 @@
                 Scrape book details, ratings, reviews, and authors from Goodreads.
             </p>
             <div class="api-button-group vertical">
-                <a href="/goodreads-dataset" class="api-card-btn">View Dataset</a>
-                <a href="{{ url_for('static', filename='notebooks/Goodread Scraping.html') }}" target="_blank" class="api-card-btn">
+                <a href="/goodreads-selenium-dataset" class="card-btn">View Dataset →</a>
+                <a href="{{ url_for('static', filename='notebooks/Goodread Scraping.html') }}" target="_blank"
+                    class="api-card-btn">
                     View Notebook
                 </a>
                 <a href="https://www.goodreads.com/" target="_blank" class="api-card-btn">
@@ -90,8 +96,9 @@
                 Extract product information, prices, and customer reviews from Flipkart.
             </p>
             <div class="api-button-group vertical">
-                <a href="/flipkart-dataset" class="api-card-btn">View Dataset</a>
-                <a href="{{ url_for('static', filename='notebooks/Flipkart Scraping.html') }}" target="_blank" class="api-card-btn">
+                <a href="/flipkart-selenium-dataset" class="card-btn">View Dataset →</a>
+                <a href="{{ url_for('static', filename='notebooks/Flipkart Scraping.html') }}" target="_blank"
+                    class="api-card-btn">
                     View Notebook
                 </a>
                 <a href="https://www.flipkart.com/" target="_blank" class="api-card-btn">
@@ -100,37 +107,37 @@
             </div>
         </div>
 
-        <!-- Instagram -->
+        <!-- IMDb Top 250 -->
         <div class="website-card">
-            <i class="ri-instagram-line"></i>
-            <h3>Instagram</h3>
+            <i class="ri-film-line"></i>
+            <h3>IMDb Top 250 Movies</h3>
             <p>
-                Scrape posts, captions, likes, and comments from Instagram.
+                Scrape top 250 movies, titles, years, and ratings from IMDb.
             </p>
             <div class="api-button-group vertical">
-                <a href="#" class="api-card-btn">View Dataset</a>
+                <a href="/imdb-selenium-dataset" class="api-card-btn">View Dataset</a>
                 <a href="#" class="api-card-btn">
                     View Notebook
                 </a>
-                <a href="https://www.instagram.com/" target="_blank" class="api-card-btn">
+                <a href="https://www.imdb.com/chart/top/" target="_blank" class="api-card-btn">
                     View Website
                 </a>
             </div>
         </div>
 
-        <!-- LinkedIn -->
+        <!-- RemoteOK -->
         <div class="website-card featured">
-            <i class="ri-linkedin-box-line"></i>
-            <h3>LinkedIn</h3>
+            <i class="ri-briefcase-line"></i>
+            <h3>RemoteOK</h3>
             <p>
-                Extract job listings, company profiles, and user information.
+                Scrape remote job listings, companies, and job tags from RemoteOK.
             </p>
             <div class="api-button-group vertical">
-                <a href="#" class="api-card-btn">View Dataset</a>
+                <a href="/remoteok-selenium-dataset" class="api-card-btn">View Dataset</a>
                 <a href="#" class="api-card-btn">
                     View Notebook
                 </a>
-                <a href="https://www.linkedin.com/" target="_blank" class="api-card-btn">
+                <a href="https://remoteok.com/" target="_blank" class="api-card-btn">
                     View Website
                 </a>
             </div>

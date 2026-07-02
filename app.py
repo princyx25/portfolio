@@ -2,6 +2,7 @@ import csv
 from flask import Flask, render_template, send_from_directory
 import os
 from io import StringIO
+import pandas as pd
 
 # Import scrapers with try-except
 def safe_import(module_name, function_name):
@@ -258,6 +259,53 @@ def download_nasa():
     response.headers["Content-Type"] = "text/csv"
     response.headers["Content-Disposition"] = "attachment; filename=nasa_data.csv"
     return response
+
+import pandas as pd
+from flask import render_template
+
+@app.route("/amazon-selenium-dataset")
+def amazon_selenium_dataset():
+    csv_path = "static/datasets/amazon_laptops_selenium.csv"
+    df = pd.read_csv(csv_path)
+    data = df.to_dict(orient="records")
+    return render_template("amazon_dataset.html", data=data)
+
+@app.route("/goodreads-selenium-dataset")
+def goodreads_selenium_dataset():
+    data = []
+    with open("static/datasets/goodreads_selenium.csv", encoding="utf-8-sig") as file:
+        reader = csv.DictReader(file)
+        data = list(reader)
+
+    return render_template("goodreads_dataset.html", data=data)
+
+
+@app.route("/flipkart-selenium-dataset")
+def flipkart_selenium_dataset():
+    data = []
+    with open("static/datasets/flipkart_selenium.csv", encoding="utf-8-sig") as file:
+        reader = csv.DictReader(file)
+        data = list(reader)
+
+    return render_template("flipkart_dataset.html", data=data)
+
+@app.route("/imdb-selenium-dataset")
+def imdb_selenium_dataset():
+    data = []
+    with open("static/datasets/imdb_top250.csv", encoding="utf-8-sig") as file:
+        reader = csv.DictReader(file)
+        data = list(reader)
+
+    return render_template("imdb_dataset.html", data=data)
+
+@app.route("/remoteok-selenium-dataset")
+def remoteok_selenium_dataset():
+    data = []
+    with open("static/datasets/remoteok_jobs.csv", encoding="utf-8-sig") as file:
+        reader = csv.DictReader(file)
+        data = list(reader)
+
+    return render_template("remoteok_dataset.html", data=data)
 
 if __name__ == "__main__":
     app.run(debug=True)

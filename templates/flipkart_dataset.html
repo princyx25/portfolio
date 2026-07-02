@@ -26,6 +26,29 @@
         <h1>Flipkart Shoes Dataset</h1>
         <p>This dataset contains scraped information about shoes from Flipkart, including product details, prices, and customer reviews.</p>
         
+        {% if data %}
+        <div class="dataset-preview">
+            <table>
+                <thead>
+                    <tr>
+                        {% for key in data[0].keys() %}
+                        <th>{{ key }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data[:20] %}
+                    <tr>
+                        {% for value in row.values() %}
+                        <td>{{ value }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+        
         <a href="/download/flipkart_shoes_data.xls" class="download-btn">
             <i class="ri-download-line"></i> Download Excel
         </a>
