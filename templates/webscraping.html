@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Web Scraping | Princy Jaat</title>
@@ -8,83 +9,87 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
 </head>
+
 <body>
 
-<header>
-    <nav class="navbar">
-        <h2 class="logo">Princy<span>Jaat</span></h2>
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Princy<span>Jaat</span></h2>
 
-        <ul class="nav-links">
-            <li><a href="/">Home</a></li>
-            <li><a href="/portfolio">Portfolio</a></li>
-            <li><a href="/learn-more">Learn More</a></li>
-        </ul>
-    </nav>
-</header>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/portfolio">Portfolio</a></li>
+                <li><a href="/learn-more">Learn More</a></li>
+                <li><a href="/web-scraping">Web Scraping</a></li>
+            </ul>
+        </nav>
+    </header>
 
-<section class="scraping-hero">
-    <a href="/learn-more" class="back-link">← Back</a>
+    <section class="scraping-hero">
+        <a href="/learn-more" class="back-link">← Back</a>
 
-    <h1>Web Scraping Projects</h1>
-    <p>
-        Explore different types of web scraping projects using Python,
-        BeautifulSoup, Selenium and APIs.
-    </p>
-</section>
-
-<section class="scraping-grid">
-
-   <div class="scraping-card">
-    <i class="ri-file-search-line"></i>
-
-    <h3>Static Web Scraping</h3>
-
-    <p>
-        Extract data from simple HTML websites using Requests and BeautifulSoup.
-        Best for pages where data is already available in page source.
-    </p>
-
-    <span>BeautifulSoup · Requests · HTML</span>
-
-    <br><br>
-
-    <a href="/static-scraping" class="card-btn">
-        Explore Projects →
-    </a>
-</div>
-
-    <div class="scraping-card">
-        <i class="ri-window-line"></i>
-        <h3>Dynamic Web Scraping</h3>
+        <h1>Web Scraping Projects</h1>
         <p>
-            Scrape JavaScript-based websites where data loads after the page opens.
-            Useful for modern websites like ecommerce and dashboards.
+            Explore different types of web scraping projects using Python,
+            BeautifulSoup, Selenium and APIs.
         </p>
-        <span>Selenium · Browser Automation · JS</span>
-    </div>
+    </section>
 
-    <div class="scraping-card">
-        <i class="ri-cloud-line"></i>
-        <h3>API Data Extraction</h3>
-        <p>
-            Collect clean structured data directly from APIs in JSON format.
-            Faster, reliable and more professional than scraping HTML.
-        </p>
-        <span>API · JSON · Python</span>
-    </div>
+    <section class="scraping-grid">
 
-</section>
+        <div class="scraping-card">
+            <i class="ri-file-search-line"></i>
+            <h3>Static Web Scraping</h3>
+            <p>
+                Extract data from simple HTML websites using Requests and BeautifulSoup.
+                Best for pages where data is already available in page source.
+            </p>
+            <span>BeautifulSoup · Requests · HTML</span>
+            <a href="/static-scraping" class="card-btn">
+                Explore Static Projects →
+            </a>
+        </div>
 
-<footer class="learn-footer">
-    <h2>Web Data. Clean Insights.</h2>
-    <p>Built with Flask, Python, HTML and CSS by Princy Jaat.</p>
+        <div class="scraping-card">
+            <i class="ri-window-line"></i>
+            <h3>Dynamic Web Scraping</h3>
+            <p>
+                Scrape JavaScript-based websites where data loads after the page opens.
+                Useful for modern websites like ecommerce and dashboards.
+            </p>
+            <span>Selenium · Browser Automation · JS</span>
+            <a href="/dynamic-scraping" class="card-btn">
+                Explore Dynamic Sites →
+            </a>
+        </div>
 
-    <div class="footer-links">
-        <a href="https://github.com/princyx25" target="_blank"><i class="ri-github-fill"></i></a>
-        <a href="https://www.linkedin.com/in/princy-jaat-3608a5388/" target="_blank"><i class="ri-linkedin-fill"></i></a>
-        <a href="mailto:princyjaat336@gmail.com"><i class="ri-mail-fill"></i></a>
-    </div>
-</footer>
+        <div class="scraping-card">
+            <i class="ri-cloud-line"></i>
+            <h3>API Data Extraction</h3>
+            <p>
+                Collect clean structured data directly from APIs in JSON format.
+                Faster, reliable and more professional than scraping HTML.
+            </p>
+            <span>API · JSON · Python</span>
+            <a href="/api-projects" class="card-btn">
+                Explore API Projects →
+            </a>
+        </div>
+
+    </section>
+
+    <footer class="learn-footer">
+        <h2>Web Data. Clean Insights.</h2>
+        <p>Built with Flask, Python, HTML and CSS by Princy Jaat.</p>
+
+        <div class="footer-links">
+            <a href="https://github.com/princyx25" target="_blank"><i class="ri-github-fill"></i></a>
+            <a href="https://www.linkedin.com/in/princy-jaat-3608a5388/" target="_blank"><i
+                    class="ri-linkedin-fill"></i></a>
+            <a href="mailto:princyjaat336@gmail.com"><i class="ri-mail-fill"></i></a>
+        </div>
+    </footer>
 
 </body>
+
 </html>

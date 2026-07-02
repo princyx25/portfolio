@@ -1,91 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hockey Teams Dataset | Princy Jaat</title>
+    <title>Hockey Teams Data Dataset | Princy Jaat</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
 </head>
+
 <body>
 
-<header>
-    <nav class="navbar">
-        <h2 class="logo">Princy<span>Jaat</span></h2>
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Princy<span>Jaat</span></h2>
 
-        <ul class="nav-links">
-            <li><a href="/">Home</a></li>
-            <li><a href="/portfolio">Portfolio</a></li>
-            <li><a href="/learn-more">Learn More</a></li>
-            <li><a href="/web-scraping">Web Scraping</a></li>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/portfolio">Portfolio</a></li>
+                <li><a href="/learn-more">Learn More</a></li>
+                <li><a href="/web-scraping">Web Scraping</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="dataset-page">
+        <a href="/static-scraping" class="back-btn">
+            ← Back to Static Projects
+        </a>
+        <h1>Hockey Teams Data Dataset</h1>
+
+        <p>
+            This web scraping project extracts valuable hockey statistics from sports websites.
+        </p>
+
+        <ul>
+            <li>Team Name</li>
+            <li>Wins</li>
+            <li>Losses</li>
+            <li>Points</li>
+            <li>Ranking</li>
         </ul>
-    </nav>
-</header>
 
-<section class="dataset-page">
+        <div class="dataset-preview">
 
-    <h1>🏒 Hockey Teams Dataset</h1>
+            {% if data %}
+            <table>
+                <thead>
+                    <tr>
+                        {% for column in data[0].keys() %}
+                        <th>{{ column }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
 
-    <p>
-        This web scraping project extracts valuable hockey statistics from sports websites.
-    </p>
+                <tbody>
+                    {% for row in data %}
+                    <tr>
+                        {% for value in row.values() %}
+                        <td>{{ value }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>No data found in CSV file.</p>
+            {% endif %}
 
-    <ul>
-        <li>Team Name</li>
-        <li>Wins</li>
-        <li>Losses</li>
-        <li>Points</li>
-        <li>Ranking</li>
-    </ul>
+        </div>
 
-    <div class="dataset-preview">
+        <a href="/download/hockey_teams.csv" class="download-btn">
+            Download CSV Dataset
+        </a>
 
-        <table>
-            <tr>
-                <th>Team</th>
-                <th>Wins</th>
-                <th>Losses</th>
-                <th>Points</th>
-            </tr>
+    </section>
 
-            <tr>
-                <td>Toronto Maple Leafs</td>
-                <td>48</td>
-                <td>22</td>
-                <td>102</td>
-            </tr>
-
-            <tr>
-                <td>Boston Bruins</td>
-                <td>52</td>
-                <td>18</td>
-                <td>108</td>
-            </tr>
-
-            <tr>
-                <td>New York Rangers</td>
-                <td>45</td>
-                <td>25</td>
-                <td>98</td>
-            </tr>
-        </table>
-
-    </div>
-
-    <a href="{{ url_for('static',
-        filename='datasets/hockey_teams.csv') }}"
-       download
-       class="download-btn">
-
-        Download Hockey Dataset CSV
-    </a>
-
-</section>
-
-<footer class="learn-footer">
-    <h2>Data Driven Sports Analytics</h2>
-    <p>Designed and Developed by Princy Jaat</p>
-</footer>
+    <footer class="learn-footer">
+        <h2>Data Driven Sports Analytics</h2>
+        <p>Designed and Developed by Princy Jaat</p>
+    </footer>
 
 </body>
+
 </html>

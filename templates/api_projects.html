@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>API Projects</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">
+                Princy<span>Jaat</span>
+            </h2>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/portfolio">Portfolio</a></li>
+                <li><a href="/learn-more">Learn More</a></li>
+                <li><a href="/web-scraping">Web Scraping</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="scraping-header">
+        <a href="/web-scraping" class="back-button">
+            ← Back to Web Scraping
+        </a>
+        <h1>API Projects</h1>
+        <p>Explore real-time data from various APIs</p>
+    </section>
+
+    <section class="website-grid">
+        <!-- Crypto Tracker -->
+        <div class="api-project-card">
+            <i class="ri-bit-coin-line"></i>
+            <h3>Crypto Tracker</h3>
+            <p>
+                Real-time cryptocurrency data from CoinGecko API
+            </p>
+            <div class="api-button-group vertical">
+                <a href="/api/crypto" class="api-card-btn">View Dataset</a>
+                <a href="/download/crypto" class="api-card-btn">Download CSV</a>
+                <a href="https://www.coingecko.com/en/api" target="_blank" class="api-card-btn">View API Website</a>
+            </div>
+        </div>
+
+        <!-- Country Explorer -->
+        <div class="api-project-card">
+            <i class="ri-global-line"></i>
+            <h3>Country Explorer</h3>
+            <p>
+                Country information from REST Countries API
+            </p>
+            <div class="api-button-group vertical">
+                <a href="/api/countries" class="api-card-btn">View Dataset</a>
+                <a href="/download/countries" class="api-card-btn">Download CSV</a>
+                <a href="https://restcountries.com/" target="_blank" class="api-card-btn">View API Website</a>
+            </div>
+        </div>
+
+        <!-- Dog API Project -->
+        <div class="api-project-card">
+            <i class="ri-emotion-happy-line"></i>
+            <h3>Dog API Project</h3>
+            <p>
+                Dog breeds and information from The Dog API
+            </p>
+            <div class="api-button-group vertical">
+                <a href="/api/dogs" class="api-card-btn">View Dataset</a>
+                <a href="/download/dogs" class="api-card-btn">Download CSV</a>
+                <a href="https://thedogapi.com/" target="_blank" class="api-card-btn">View API Website</a>
+            </div>
+        </div>
+
+        <!-- Gyan Setu -->
+        <div class="api-project-card">
+            <i class="ri-book-open-line"></i>
+            <h3>Gyan Setu</h3>
+            <p>
+                Educational courses from CodroidHub API
+            </p>
+            <div class="api-button-group vertical">
+                <a href="/api/gyansetu" class="api-card-btn">View Dataset</a>
+                <a href="/download/gyansetu" class="api-card-btn">Download CSV</a>
+                <a href="https://gyansetu.codroidhub.com/summer-registration" target="_blank" class="api-card-btn">View API Website</a>
+            </div>
+        </div>
+
+        <!-- NASA Space Explorer -->
+        <div class="api-project-card featured">
+            <i class="ri-planet-line"></i>
+            <h3>NASA Space Explorer</h3>
+            <p>
+                Astronomy data and pictures from NASA API
+            </p>
+            <div class="api-button-group vertical">
+                <a href="/api/nasa" class="api-card-btn">View Dataset</a>
+                <a href="/download/nasa" class="api-card-btn">Download CSV</a>
+                <a href="https://api.nasa.gov/" target="_blank" class="api-card-btn">View API Website</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="modern-footer">
+        <h2>Data from APIs</h2>
+        <p>Designed and Developed by Princy Jaat</p>
+        <div class="footer-social">
+            <a href="https://github.com/princyx25" target="_blank"><i class="ri-github-fill"></i></a>
+            <a href="https://www.linkedin.com/in/princy-jaat-3608a5388/" target="_blank"><i class="ri-linkedin-fill"></i></a>
+            <a href="mailto:princyjaat336@gmail.com"><i class="ri-mail-fill"></i></a>
+        </div>
+    </footer>
+</body>
+</html>

@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
 </head>
 <body>
 
@@ -16,35 +17,47 @@
         <ul class="nav-links">
             <li><a href="/">Home</a></li>
             <li><a href="/portfolio">Portfolio</a></li>
+            <li><a href="/learn-more">Learn More</a></li>
+            <li><a href="/web-scraping">Web Scraping</a></li>
         </ul>
     </nav>
 </header>
 
 <section class="landing">
-    <div class="landing-text">
-        <h1>
-            Hi, I'm <span>Princy Jaat</span>
-        </h1>
+        <div class="landing-text" style="animation: slideInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1);">
+            <h1>
+                Hi, I'm <span class="typewriter">Princy Jaat</span>
+            </h1>
 
-        <h2>
-            Computer Science Student & Web Developer
-        </h2>
+            <h2>
+                Computer Science Student & Web Developer
+            </h2>
 
-        <p>
-            I create modern, responsive and professional web applications using
-            Python, Flask, HTML, CSS, JavaScript and AI tools.
-        </p>
+            <p>
+                I create modern, responsive and professional web applications using
+                Python, Flask, HTML, CSS, JavaScript and AI tools.
+            </p>
 
-        <div class="landing-buttons">
-            <a href="/portfolio" class="btn primary">View Portfolio</a>
-            <a href="/learn-more" class="btn secondary">Learn More</a>
+            <div class="landing-buttons">
+                <a href="/portfolio" class="btn primary">View Portfolio</a>
+                <a href="/learn-more" class="btn secondary">Learn More</a>
+            </div>
         </div>
-    </div>
 
-    <div class="landing-circle">
-        <span>💻</span>
+        <div class="hero-image" style="animation: slideInRight 0.8s cubic-bezier(0.4, 0, 0.2, 1);">
+            <img src="{{ url_for('static', filename='images/princy7.jpeg') }}" alt="Princy Jaat" id="image">
+        </div>
+    </section>
+
+<footer class="learn-footer">
+    <h2>Let's Build Something Amazing</h2>
+    <p>Designed and Developed by Princy Jaat</p>
+    <div class="footer-links">
+        <a href="https://github.com/princyx25" target="_blank"><i class="ri-github-fill"></i></a>
+        <a href="https://www.linkedin.com/in/princy-jaat-3608a5388/" target="_blank"><i class="ri-linkedin-fill"></i></a>
+        <a href="mailto:princyjaat336@gmail.com"><i class="ri-mail-fill"></i></a>
     </div>
-</section>
+</footer>
 
 </body>
 </html>

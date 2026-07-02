@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamic Web Scraping</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <h2 class="logo">
+                Princy<span>Jaat</span>
+            </h2>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/portfolio">Portfolio</a></li>
+                <li><a href="/learn-more">Learn More</a></li>
+                <li><a href="/web-scraping">Web Scraping</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <section class="scraping-header">
+
+        <a href="/web-scraping" class="back-button">
+            ← Back to Web Scraping
+        </a>
+
+        <h1>Dynamic Web Scraping Projects</h1>
+
+        <p>
+            Scrape JavaScript-based websites where data loads after page opens.
+        </p>
+
+    </section>
+
+
+    <section class="website-grid">
+
+        <!-- Amazon -->
+        <div class="website-card">
+            <i class="ri-shopping-bag-line"></i>
+            <h3>Amazon</h3>
+            <p>
+                Extract product details, prices, reviews, and ratings from Amazon.
+            </p>
+            <div class="api-button-group vertical">
+                <a href="/amazon-dataset" class="api-card-btn">View Dataset</a>
+                <a href="{{ url_for('static', filename='notebooks/Amazon Scraping.html') }}" target="_blank" class="api-card-btn">
+                    View Notebook
+                </a>
+                <a href="https://www.amazon.com/" target="_blank" class="api-card-btn">
+                    View Website
+                </a>
+            </div>
+        </div>
+
+        <!-- Goodreads -->
+        <div class="website-card">
+            <i class="ri-book-2-line"></i>
+            <h3>Goodreads</h3>
+            <p>
+                Scrape book details, ratings, reviews, and authors from Goodreads.
+            </p>
+            <div class="api-button-group vertical">
+                <a href="/goodreads-dataset" class="api-card-btn">View Dataset</a>
+                <a href="{{ url_for('static', filename='notebooks/Goodread Scraping.html') }}" target="_blank" class="api-card-btn">
+                    View Notebook
+                </a>
+                <a href="https://www.goodreads.com/" target="_blank" class="api-card-btn">
+                    View Website
+                </a>
+            </div>
+        </div>
+
+        <!-- Flipkart -->
+        <div class="website-card">
+            <i class="ri-shopping-cart-line"></i>
+            <h3>Flipkart</h3>
+            <p>
+                Extract product information, prices, and customer reviews from Flipkart.
+            </p>
+            <div class="api-button-group vertical">
+                <a href="/flipkart-dataset" class="api-card-btn">View Dataset</a>
+                <a href="{{ url_for('static', filename='notebooks/Flipkart Scraping.html') }}" target="_blank" class="api-card-btn">
+                    View Notebook
+                </a>
+                <a href="https://www.flipkart.com/" target="_blank" class="api-card-btn">
+                    View Website
+                </a>
+            </div>
+        </div>
+
+        <!-- Instagram -->
+        <div class="website-card">
+            <i class="ri-instagram-line"></i>
+            <h3>Instagram</h3>
+            <p>
+                Scrape posts, captions, likes, and comments from Instagram.
+            </p>
+            <div class="api-button-group vertical">
+                <a href="#" class="api-card-btn">View Dataset</a>
+                <a href="#" class="api-card-btn">
+                    View Notebook
+                </a>
+                <a href="https://www.instagram.com/" target="_blank" class="api-card-btn">
+                    View Website
+                </a>
+            </div>
+        </div>
+
+        <!-- LinkedIn -->
+        <div class="website-card featured">
+            <i class="ri-linkedin-box-line"></i>
+            <h3>LinkedIn</h3>
+            <p>
+                Extract job listings, company profiles, and user information.
+            </p>
+            <div class="api-button-group vertical">
+                <a href="#" class="api-card-btn">View Dataset</a>
+                <a href="#" class="api-card-btn">
+                    View Notebook
+                </a>
+                <a href="https://www.linkedin.com/" target="_blank" class="api-card-btn">
+                    View Website
+                </a>
+            </div>
+        </div>
+
+    </section>
+
+
+    <footer class="modern-footer">
+
+        <h2>Scraping Dynamic Web Pages</h2>
+
+        <p>
+            Designed and Developed by Princy Jaat
+        </p>
+
+        <div class="footer-social">
+
+            <a href="https://github.com/princyx25" target="_blank">
+                <i class="ri-github-fill"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/princy-jaat-3608a5388/" target="_blank">
+                <i class="ri-linkedin-fill"></i>
+            </a>
+
+            <a href="mailto:princyjaat336@gmail.com">
+                <i class="ri-mail-fill"></i>
+            </a>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

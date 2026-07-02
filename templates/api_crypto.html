@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">
+                Princy<span>Jaat</span>
+            </h2>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/portfolio">Portfolio</a></li>
+                <li><a href="/learn-more">Learn More</a></li>
+                <li><a href="/web-scraping">Web Scraping</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="dataset-page">
+        <a href="/api-projects" class="back-button">
+            ← Back to API Projects
+        </a>
+        <h1>{{ title }}</h1>
+        <p>Real-time cryptocurrency data from CoinGecko API</p>
+        
+        {% if data %}
+        <div class="dataset-preview">
+            <table>
+                <thead>
+                    <tr>
+                        {% for key in data[0].keys() %}
+                        <th>{{ key }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data %}
+                    <tr>
+                        {% for value in row.values() %}
+                        <td>{{ value }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p style="text-align: center; color: #94a3b8; margin: 40px 0; font-size: 1.2rem;">No data available</p>
+        {% endif %}
+        
+        <a href="/download/crypto" class="download-btn">
+            <i class="ri-download-line"></i> Download CSV
+        </a>
+    </div>
+
+    <footer class="dataset-footer">
+        <h2>Data from APIs</h2>
+        <p>Designed and Developed by Princy Jaat</p>
+        <div class="footer-social">
+            <a href="https://github.com/princyx25" target="_blank"><i class="ri-github-fill"></i></a>
+            <a href="https://www.linkedin.com/in/princy-jaat-3608a5388/" target="_blank"><i class="ri-linkedin-fill"></i></a>
+            <a href="mailto:princyjaat336@gmail.com"><i class="ri-mail-fill"></i></a>
+        </div>
+    </footer>
+</body>
+</html>

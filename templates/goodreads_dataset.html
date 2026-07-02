@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Goodreads Dataset</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Princy<span>Jaat</span></h2>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/portfolio">Portfolio</a></li>
+                <li><a href="/learn-more">Learn More</a></li>
+                <li><a href="/web-scraping">Web Scraping</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="dataset-page">
+        <a href="/dynamic-scraping" class="back-button">
+            ← Back to Dynamic Scraping
+        </a>
+        <h1>Goodreads Dataset</h1>
+        <p>This dataset contains scraped information about books from Goodreads, including book details, ratings, reviews, and authors.</p>
+        
+        {% if data %}
+        <div class="dataset-preview">
+            <table>
+                <thead>
+                    <tr>
+                        {% for key in data[0].keys() %}
+                        <th>{{ key }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data[:20] %}
+                    <tr>
+                        {% for value in row.values() %}
+                        <td>{{ value }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+        
+        <a href="/download/books.csv" class="download-btn">
+            <i class="ri-download-line"></i> Download CSV
+        </a>
+    </div>
+
+    <footer class="dataset-footer">
+        <h2>Turning Web Data Into Insights</h2>
+        <p>Designed and Developed by Princy Jaat</p>
+        <div class="footer-social">
+            <a href="https://github.com/princyx25" target="_blank"><i class="ri-github-fill"></i></a>
+            <a href="https://www.linkedin.com/in/princy-jaat-3608a5388/" target="_blank"><i class="ri-linkedin-fill"></i></a>
+            <a href="mailto:princyjaat336@gmail.com"><i class="ri-mail-fill"></i></a>
+        </div>
+    </footer>
+</body>
+</html>
