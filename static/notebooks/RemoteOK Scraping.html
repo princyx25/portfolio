@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>RemoteOK Scraping Notebook</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+            padding: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        h1, h2, h3 {
+            background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        pre {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        code {
+            color: #a5b4fc;
+        }
+        .section {
+            background: rgba(30, 41, 59, 0.6);
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(56, 189, 248, 0.1);
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin-bottom: 24px;
+        }
+        .back-link:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            color: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+    <a href="/dynamic-scraping" class="back-link">← Back to Dynamic Scraping</a>
+    <h1>RemoteOK Jobs Scraping Notebook</h1>
+    <div class="section">
+        <h2>1. Introduction</h2>
+        <p>This notebook demonstrates how to scrape remote job listings from RemoteOK using Selenium!</p>
+    </div>
+
+    <div class="section">
+        <h2>2. Import Required Libraries</h2>
+        <pre><code>from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.chrome.options import Options
+import csv
+import os
+import time</code></pre>
+    </div>
+
+    <div class="section">
+        <h2>3. Setup Chrome Driver</h2>
+        <pre><code>options = Options()
+options.add_argument("--start-maximized")
+# Optional: run in headless mode
+# options.add_argument("--headless=new")
+
+driver = webdriver.Chrome(options=options)
+driver.get("https://remoteok.com/")
+time.sleep(5)  # Wait for page to load</code></pre>
+    </div>
+
+    <div class="section">
+        <h2>4. Scrape Job Data</h2>
+        <pre><code>jobs = driver.find_elements(By.CSS_SELECTOR, ".job")
+data = []
+
+for job in jobs[:30]:
+    try:
+        title = job.find_element(By.CSS_SELECTOR, "h2").text
+        company = job.find_element(By.CSS_SELECTOR, "h3").text
+        location = job.find_element(By.CSS_SELECTOR, ".location").text
+        tags = [tag.text for tag in job.find_elements(By.CSS_SELECTOR, ".tag")]
+        
+        data.append({
+            "Title": title,
+            "Company": company,
+            "Location": location,
+            "Tags": ", ".join(tags)
+        })
+    except Exception as e:
+        print(f"Error parsing job: {e}")
+        continue
+
+driver.quit()</code></pre>
+    </div>
+
+    <div class="section">
+        <h2>5. Save Data to CSV</h2>
+        <pre><code>csv_path = os.path.join("static", "datasets", "remoteok_jobs.csv")
+
+with open(csv_path, "w", newline="", encoding="utf-8-sig") as file:
+    writer = csv.DictWriter(file, fieldnames=["Title", "Company", "Location", "Tags"])
+    writer.writeheader()
+    writer.writerows(data)
+
+print(f"Scraped {len(data)} jobs!")</code></pre>
+    </div>
+</body>
+</html>

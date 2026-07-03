@@ -24,7 +24,7 @@
     </header>
 
     <section class="scraping-header">
-        <a href="/web-scraping" class="back-button">
+        <a href="/web-scraping" class="back-link">
             ← Back to Web Scraping
         </a>
         <h1>API Projects</h1>
@@ -41,7 +41,7 @@
             </p>
             <div class="api-button-group vertical">
                 <a href="/api/crypto" class="api-card-btn">View Dataset</a>
-                <a href="/download/crypto" class="api-card-btn">Download CSV</a>
+                <a href="{{ url_for('static', filename='notebooks/Crypto API.html') }}" target="_blank" class="api-card-btn">View Notebook</a>
                 <a href="https://www.coingecko.com/en/api" target="_blank" class="api-card-btn">View API Website</a>
             </div>
         </div>
@@ -55,7 +55,7 @@
             </p>
             <div class="api-button-group vertical">
                 <a href="/api/countries" class="api-card-btn">View Dataset</a>
-                <a href="/download/countries" class="api-card-btn">Download CSV</a>
+                <a href="{{ url_for('static', filename='notebooks/Countries API.html') }}" target="_blank" class="api-card-btn">View Notebook</a>
                 <a href="https://restcountries.com/" target="_blank" class="api-card-btn">View API Website</a>
             </div>
         </div>
@@ -69,7 +69,7 @@
             </p>
             <div class="api-button-group vertical">
                 <a href="/api/dogs" class="api-card-btn">View Dataset</a>
-                <a href="/download/dogs" class="api-card-btn">Download CSV</a>
+                <a href="{{ url_for('static', filename='notebooks/Dog API.html') }}" target="_blank" class="api-card-btn">View Notebook</a>
                 <a href="https://thedogapi.com/" target="_blank" class="api-card-btn">View API Website</a>
             </div>
         </div>
@@ -83,7 +83,7 @@
             </p>
             <div class="api-button-group vertical">
                 <a href="/api/gyansetu" class="api-card-btn">View Dataset</a>
-                <a href="/download/gyansetu" class="api-card-btn">Download CSV</a>
+                <a href="{{ url_for('static', filename='notebooks/Gyan Setu API.html') }}" target="_blank" class="api-card-btn">View Notebook</a>
                 <a href="https://gyansetu.codroidhub.com/summer-registration" target="_blank" class="api-card-btn">View API Website</a>
             </div>
         </div>
@@ -97,7 +97,7 @@
             </p>
             <div class="api-button-group vertical">
                 <a href="/api/nasa" class="api-card-btn">View Dataset</a>
-                <a href="/download/nasa" class="api-card-btn">Download CSV</a>
+                <a href="{{ url_for('static', filename='notebooks/NASA API.html') }}" target="_blank" class="api-card-btn">View Notebook</a>
                 <a href="https://api.nasa.gov/" target="_blank" class="api-card-btn">View API Website</a>
             </div>
         </div>

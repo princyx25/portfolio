@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>IMDb Top 250 Scraping Notebook</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+            padding: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        h1, h2, h3 {
+            background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        pre {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        code {
+            color: #a5b4fc;
+        }
+        .section {
+            background: rgba(30, 41, 59, 0.6);
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(56, 189, 248, 0.1);
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin-bottom: 24px;
+        }
+        .back-link:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            color: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+    <a href="/dynamic-scraping" class="back-link">← Back to Dynamic Scraping</a>
+    <h1>IMDb Top 250 Movies Scraping Notebook</h1>
+    <div class="section">
+        <h2>1. Introduction</h2>
+        <p>This notebook demonstrates how to scrape the IMDb Top 250 movies list using Selenium!</p>
+    </div>
+
+    <div class="section">
+        <h2>2. Import Required Libraries</h2>
+        <pre><code>from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.chrome.options import Options
+import csv
+import os
+import time</code></pre>
+    </div>
+
+    <div class="section">
+        <h2>3. Setup Chrome Driver</h2>
+        <pre><code>options = Options()
+options.add_argument("--start-maximized")
+# Optional: run in headless mode
+# options.add_argument("--headless=new")
+
+driver = webdriver.Chrome(options=options)
+driver.get("https://www.imdb.com/chart/top/")
+time.sleep(5)  # Wait for page to load</code></pre>
+    </div>
+
+    <div class="section">
+        <h2>4. Scrape Movie Data</h2>
+        <pre><code>movies = driver.find_elements(By.CSS_SELECTOR, "li.ipc-metadata-list-summary-item")
+data = []
+
+for movie in movies[:50]:
+    try:
+        rank = movie.find_element(By.CSS_SELECTOR, "h3").text.split(".")[0]
+        title = movie.find_element(By.CSS_SELECTOR, "h3").text.split(".", 1)[1].strip()
+        year = movie.find_element(By.CSS_SELECTOR, ".sc-479faa3c-8").text
+        rating = movie.find_element(By.CSS_SELECTOR, ".ipc-rating-star--rating").text
+        
+        data.append({
+            "Rank": rank,
+            "Title": title,
+            "Year": year,
+            "Rating": rating
+        })
+    except Exception as e:
+        print(f"Error parsing movie: {e}")
+        continue
+
+driver.quit()</code></pre>
+    </div>
+
+    <div class="section">
+        <h2>5. Save Data to CSV</h2>
+        <pre><code>csv_path = os.path.join("static", "datasets", "imdb_top250.csv")
+
+with open(csv_path, "w", newline="", encoding="utf-8-sig") as file:
+    writer = csv.DictWriter(file, fieldnames=["Rank", "Title", "Year", "Rating"])
+    writer.writeheader()
+    writer.writerows(data)
+
+print(f"Scraped {len(data)} movies!")</code></pre>
+    </div>
+</body>
+</html>

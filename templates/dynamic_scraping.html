@@ -31,7 +31,7 @@
 
     <section class="scraping-header">
 
-        <a href="/web-scraping" class="back-button">
+        <a href="/web-scraping" class="back-link">
             ← Back to Web Scraping
         </a>
 
@@ -54,12 +54,8 @@
                 Extract product details, prices, reviews, and ratings from Amazon.
             </p>
             <div class="api-button-group vertical">
-                <!-- <div class="button-group"> -->
-                    <a href="/amazon-selenium-dataset" class="card-btn">
-                        View Dataset →
-                    </a>
-                <!-- </div> -->
-                <a href="{{ url_for('static', filename='notebooks/Amazon Scraping.html') }}" target="_blank"
+                <a href="/amazon-selenium-dataset" class="api-card-btn">View Dataset</a>
+                <a href="{{ url_for('static', filename='notebooks/Amazon_Dynamic_Scraping.html') }}" target="_blank"
                     class="api-card-btn">
                     View Notebook
                 </a>
@@ -77,8 +73,8 @@
                 Scrape book details, ratings, reviews, and authors from Goodreads.
             </p>
             <div class="api-button-group vertical">
-                <a href="/goodreads-selenium-dataset" class="card-btn">View Dataset →</a>
-                <a href="{{ url_for('static', filename='notebooks/Goodread Scraping.html') }}" target="_blank"
+                <a href="/goodreads-selenium-dataset" class="api-card-btn">View Dataset</a>
+                <a href="{{ url_for('static', filename='notebooks/Goodreads_Dynamic_Scraping.html') }}" target="_blank"
                     class="api-card-btn">
                     View Notebook
                 </a>
@@ -96,8 +92,8 @@
                 Extract product information, prices, and customer reviews from Flipkart.
             </p>
             <div class="api-button-group vertical">
-                <a href="/flipkart-selenium-dataset" class="card-btn">View Dataset →</a>
-                <a href="{{ url_for('static', filename='notebooks/Flipkart Scraping.html') }}" target="_blank"
+                <a href="/flipkart-selenium-dataset" class="api-card-btn">View Dataset</a>
+                <a href="{{ url_for('static', filename='notebooks/Flipkart_Dynamic_Scraping.html') }}" target="_blank"
                     class="api-card-btn">
                     View Notebook
                 </a>
@@ -116,7 +112,8 @@
             </p>
             <div class="api-button-group vertical">
                 <a href="/imdb-selenium-dataset" class="api-card-btn">View Dataset</a>
-                <a href="#" class="api-card-btn">
+                <a href="{{ url_for('static', filename='notebooks/IMDB_Dynamic_Scraping.html') }}" target="_blank"
+                    class="api-card-btn">
                     View Notebook
                 </a>
                 <a href="https://www.imdb.com/chart/top/" target="_blank" class="api-card-btn">
@@ -134,7 +131,8 @@
             </p>
             <div class="api-button-group vertical">
                 <a href="/remoteok-selenium-dataset" class="api-card-btn">View Dataset</a>
-                <a href="#" class="api-card-btn">
+                <a href="{{ url_for('static', filename='notebooks/RemoteOK_Dynamic_Scraping.html') }}" target="_blank"
+                    class="api-card-btn">
                     View Notebook
                 </a>
                 <a href="https://remoteok.com/" target="_blank" class="api-card-btn">
