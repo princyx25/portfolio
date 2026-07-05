@@ -1,5 +1,5 @@
 import csv
-from flask import Flask, render_template, send_from_directory
+from flask import Flask, render_template, send_from_directory, request, redirect, flash, session
 import os
 from io import StringIO
 import pandas as pd
@@ -19,6 +19,7 @@ fetch_gyansetu_data = safe_import('scrapers.gyansetu_api', 'fetch_gyansetu_data'
 fetch_nasa_data = safe_import('scrapers.nasa_scraper', 'fetch_nasa_data')
 
 app = Flask(__name__)
+app.secret_key = 'your-secret-key-here-change-in-production'
 
 # Global variables to store last fetched data for CSV download
 last_crypto_data = []
@@ -306,6 +307,23 @@ def remoteok_selenium_dataset():
         data = list(reader)
 
     return render_template("remoteok_dataset.html", data=data)
+
+# Contact Form Route
+@app.route("/contact", methods=["POST"])
+def contact():
+    name = request.form.get("name")
+    email = request.form.get("email")
+    message = request.form.get("message")
+
+    # Save the message to a file for now (you can set up email sending later)
+    with open("contact_messages.txt", "a", encoding="utf-8") as f:
+        f.write(f"Name: {name}\n")
+        f.write(f"Email: {email}\n")
+        f.write(f"Message: {message}\n")
+        f.write("-" * 50 + "\n")
+
+    flash("Thank you for your message! I will get back to you soon.", "success")
+    return redirect("/portfolio#contact")
 
 if __name__ == "__main__":
     app.run(debug=True)

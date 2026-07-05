@@ -17,9 +17,10 @@
             <h2 class="logo">Princy<span>Jaat</span></h2>
             <ul class="nav-links" id="navLinks">
                 <li><a href="/">Home</a></li>
-                <li><a href="/portfolio">Portfolio</a></li>
-                <li><a href="/learn-more">Learn More</a></li>
-                <li><a href="/web-scraping">Web Scraping</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact Me</a></li>
             </ul>
 
             <i class="ri-menu-line menu-icon" onclick="toggleMenu()"></i>
@@ -28,33 +29,23 @@
 
     <section class="hero" id="home">
         <div class="hero-text" style="animation: slideInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1);">
-            <span class="tag">👋 Hello, I am</span>
-            <div class="logo-section">
-                <a href="/" class="back-btn">← Home</a>
-                <h1 class="typewriter">Princy Jaat</h1>
-            </div>
+            <div class="hero-greeting">Hi, I'm</div>
+            <h1 class="typewriter">Princy Jaat</h1>
             <h2>Computer Science Student | Web Developer | AI Enthusiast</h2>
 
             <p>
-                I build modern, responsive and professional web applications using
-                Python, Flask, React, JavaScript and AI tools.
+                B.Tech CSE student at JMIETI. Passionate about DSA, web scraping, and building intelligent software
+                solutions.
             </p>
 
-            <div class="social-icons">
-                <a href="https://github.com/princyx25" target="_blank"><i class="ri-github-fill"></i></a>
-                <a href="https://www.linkedin.com/in/princy-jaat-3608a5388/" target="_blank"><i
-                        class="ri-linkedin-fill"></i></a>
-                <a href="mailto:princyjaat336@gmail.com"><i class="ri-mail-fill"></i></a>
-            </div>
-
             <div class="buttons">
-                <a href="#projects" class="btn primary">View Projects</a>
-                <a href="#contact" class="btn secondary">Contact Me</a>
+                <a href="/learn-more" class="btn primary">View Projects</a>
+                <a href="https://github.com/princyx25" target="_blank" class="btn primary">Visit GitHub</a>
             </div>
         </div>
 
         <div class="hero-image" style="animation: slideInRight 0.8s cubic-bezier(0.4, 0, 0.2, 1);">
-            <img src="{{ url_for('static', filename='images/princy7.jpeg') }}" alt="Princy Jaat" id="image">
+            <img src="{{ url_for('static', filename='images/princy6.png') }}" alt="Princy Jaat" id="image">
         </div>
     </section>
 
@@ -76,7 +67,7 @@
             <div class="card" style="animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;">JavaScript</div>
             <div class="card" style="animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;">Python</div>
             <div class="card" style="animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;">Flask</div>
-            <div class="card" style="animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;">React</div>
+            <div class="card" style="animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;">Java</div>
             <div class="card" style="animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;">Git & GitHub</div>
             <div class="card" style="animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;">AI Tools</div>
         </div>
@@ -87,7 +78,7 @@
 
         <div class="grid">
             <div class="project-card" style="animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;">
-                <i class="ri-money-rupee-circle-line"></i>
+                <i class="ri-bank-card-line"></i>
                 <h3>Fin Mentor AI</h3>
                 <p>AI-powered financial planning platform for savings, taxes and goals.</p>
                 <a href="https://finmentor-ai-blue.vercel.app/" target="_blank">Live Demo</a>
@@ -97,14 +88,14 @@
                 <i class="ri-car-line"></i>
                 <h3>Ride Demand Prediction</h3>
                 <p>ML-based system to predict ride demand and surge pricing.</p>
-                <a href="https://github.com/princyx25" target="_blank">GitHub</a>
+                <a href="https://ride-cast-ten.vercel.app/" target="_blank">Live Demo</a>
             </div>
 
             <div class="project-card" style="animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;">
                 <i class="ri-code-s-slash-line"></i>
                 <h3>Web Scraping Project</h3>
                 <p>Python project using Requests and BeautifulSoup to collect data.</p>
-                <a href="https://github.com/princyx25" target="_blank">GitHub</a>
+                <a href="https://github.com/princyx25/ai-ml-bootcamp" target="_blank">GitHub</a>
             </div>
         </div>
     </section>
@@ -112,19 +103,39 @@
     <section class="contact" id="contact">
         <h2 class="section-title" style="animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);">Contact Me</h2>
 
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div
+            style="max-width: 600px; margin: 0 auto 1.5rem; padding: 1rem 1.5rem; border-radius: 1rem; background: {% if category == 'success' %}rgba(34, 197, 94, 0.2){% else %}rgba(239, 68, 68, 0.2){% endif %}; border: 1px solid {% if category == 'success' %}rgba(34, 197, 94, 0.3){% else %}rgba(239, 68, 68, 0.3){% endif %}; color: #f8fafc; text-align: center;">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
         <div class="contact-box" style="animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;">
-            <p><i class="ri-mail-fill"></i> princyjaat336@gmail.com</p>
-            <p><i class="ri-linkedin-fill"></i>
-                <a href="https://www.linkedin.com/in/princy-jaat-3608a5388/" target="_blank">LinkedIn Profile</a>
-            </p>
-            <p><i class="ri-github-fill"></i>
-                <a href="https://github.com/princyx25" target="_blank">GitHub Profile</a>
-            </p>
+            <form id="contact-form" action="/contact" method="POST" class="contact-form">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit" class="btn primary" style="width: 100%; margin-top: 10px;">
+                    Send Message
+                </button>
+            </form>
         </div>
     </section>
 
-    <footer>
-        <p>© 2026 Princy Jaat | Built with Flask</p>
+    <footer class="modern-footer">
+        <div class="footer-content">
+            <div class="footer-social">
+                <a href="https://github.com/princyx25" target="_blank"><i class="ri-github-fill"></i></a>
+                <a href="https://www.linkedin.com/in/princy-jaat-3608a5388/" target="_blank"><i
+                        class="ri-linkedin-fill"></i></a>
+                <a href="mailto:princyjaat336@gmail.com"><i class="ri-mail-fill"></i></a>
+            </div>
+            <p class="copyright">© 2026 Princy Jaat| Build with Flask, HTML& CSS</p>
+        </div>
     </footer>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>

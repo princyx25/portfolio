@@ -18,15 +18,16 @@
 
             <ul class="nav-links">
                 <li><a href="/">Home</a></li>
-                <li><a href="/portfolio">Portfolio</a></li>
-                <li><a href="/learn-more">Learn More</a></li>
-                <li><a href="/web-scraping">Web Scraping</a></li>
+                <li><a href="/portfolio#about">About Me</a></li>
+                <li><a href="/portfolio#skills">Skills</a></li>
+                <li><a href="/portfolio#projects">Projects</a></li>
+                <li><a href="/portfolio#contact">Contact Me</a></li>
             </ul>
         </nav>
     </header>
 
     <section class="dataset-page">
-        <a href="/static-scraping" class="back-btn">
+        <a href="/static-scraping" class="back-link">
             ← Back to Static Projects
         </a>
         <h1>Old Reddit Dataset</h1>
@@ -57,8 +58,17 @@
                 <tbody>
                     {% for row in data %}
                     <tr>
-                        {% for value in row.values() %}
-                        <td>{{ value }}</td>
+                        {% for key, value in row.items() %}
+                            {% if key == 'Post Link' %}
+                                {% if value.startswith('/') %}
+                                    {% set full_url = 'https://www.reddit.com' + value %}
+                                {% else %}
+                                    {% set full_url = value %}
+                                {% endif %}
+                                <td><a href="{{ full_url }}" target="_blank">{{ value }}</a></td>
+                            {% else %}
+                                <td>{{ value }}</td>
+                            {% endif %}
                         {% endfor %}
                     </tr>
                     {% endfor %}
@@ -76,9 +86,17 @@
 
     </section>
 
-    <footer class="learn-footer">
-        <h2>Reddit Data Extraction Complete</h2>
-        <p>Designed and Developed by Princy Jaat</p>
+    <footer class="modern-footer">
+        <div class="footer-content">
+            <h2>Portfolio</h2>
+            <p>Full Stack Developer • Web Developer • AI Enthusiast</p>
+            <div class="footer-social">
+                <a href="https://github.com/princyx25" target="_blank"><i class="ri-github-fill"></i></a>
+                <a href="https://www.linkedin.com/in/princy-jaat-3608a5388/" target="_blank"><i class="ri-linkedin-fill"></i></a>
+                <a href="mailto:princyjaat336@gmail.com"><i class="ri-mail-fill"></i></a>
+            </div>
+            <p class="copyright">© 2026 All Rights Reserved</p>
+        </div>
     </footer>
 
 </body>
