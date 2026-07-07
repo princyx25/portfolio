@@ -16,15 +16,17 @@
         <nav class="navbar">
             <h2 class="logo">Princy<span>Jaat</span></h2>
 
-            <ul class="nav-links">
+            <ul class="nav-links" id="navLinks">
                 <li><a href="/">Home</a></li>
                 <li><a href="/portfolio#about">About Me</a></li>
                 <li><a href="/portfolio#skills">Skills</a></li>
                 <li><a href="/portfolio#projects">Projects</a></li>
                 <li><a href="/portfolio#contact">Contact Me</a></li>
             </ul>
+            <i class="ri-menu-line menu-icon" onclick="toggleMenu()"></i>
         </nav>
     </header>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 
     <section class="scraping-hero">
         <a href="/learn-more" class="back-link">← Back</a>
