@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Princy Jaat's six-week AI and Machine Learning internship journey.">
+
+    <title>AI/ML Internship Journey | Princy Jaat</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Journey CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/internship_journey.css') }}">
+</head>
+
+<body>
+
+    <!-- Decorative background -->
+    <div class="background-effects" aria-hidden="true">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="journey-navbar">
+        <a href="{{ url_for('home') }}" class="brand">
+            Princy<span>Jaat</span>
+        </a>
+
+        <a href="{{ url_for('portfolio') }}#journey" class="back-button">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Portfolio
+        </a>
+    </header>
+
+    <main>
+
+        <!-- Hero section -->
+        <section class="journey-hero">
+            <div class="hero-content">
+
+                <div class="hero-badge reveal">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    Six-Week Learning Experience
+                </div>
+
+                <h1 class="reveal">
+                    My AI/ML Internship
+                    <span>Journey</span>
+                </h1>
+
+                <p class="hero-description reveal">
+                    A six-week journey from understanding artificial
+                    intelligence fundamentals to building and deploying an
+                    AI-powered project using Python, Flask, machine learning
+                    and the Gemini API.
+                </p>
+
+                <div class="hero-meta reveal">
+                    <div class="meta-card">
+                        <i class="fa-solid fa-building"></i>
+
+                        <div>
+                            <span>Organization</span>
+                            <strong>Codroid Hub Pvt. Ltd.</strong>
+                        </div>
+                    </div>
+
+                    <div class="meta-card">
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                        <div>
+                            <span>Duration</span>
+                            <strong>6 Weeks</strong>
+                        </div>
+                    </div>
+
+                    <div class="meta-card">
+                        <i class="fa-solid fa-brain"></i>
+
+                        <div>
+                            <span>Domain</span>
+                            <strong>AI & Machine Learning</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#weekly-journey" class="explore-button reveal">
+                    Explore My Journey
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+            </div>
+
+            <div class="hero-visual reveal">
+                <div class="orbit-wrapper">
+
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+
+                    <div class="brain-card">
+                        <i class="fa-solid fa-brain"></i>
+                        <h3>Learn</h3>
+                        <span>Build • Analyse • Innovate</span>
+                    </div>
+
+                    <div class="floating-icon icon-python">
+                        <i class="fa-brands fa-python"></i>
+                    </div>
+
+                    <div class="floating-icon icon-code">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+
+                    <div class="floating-icon icon-chart">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <div class="floating-icon icon-robot">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Internship overview -->
+        <section class="overview-section">
+            <div class="section-heading reveal">
+                <span class="section-label">Internship Overview</span>
+
+                <h2>
+                    From AI Fundamentals to
+                    <span>Real-World Development</span>
+                </h2>
+
+                <p>
+                    Each week focused on a new area of artificial intelligence,
+                    data analysis, web development and machine learning.
+                </p>
+            </div>
+
+            <div class="overview-grid">
+                <article class="overview-card reveal">
+                    <div class="overview-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+
+                    <h3>Learning</h3>
+
+                    <p>
+                        Studied AI concepts, project cycles, Python libraries,
+                        web scraping, Flask, Power BI and machine learning.
+                    </p>
+                </article>
+
+                <article class="overview-card reveal">
+                    <div class="overview-icon">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+
+                    <h3>Development</h3>
+
+                    <p>
+                        Created data-processing scripts, scraped websites,
+                        developed Flask applications and built a portfolio.
+                    </p>
+                </article>
+
+                <article class="overview-card reveal">
+                    <div class="overview-icon">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+
+                    <h3>Implementation</h3>
+
+                    <p>
+                        Applied machine-learning concepts and integrated the
+                        Gemini API into a final AI-powered Flask project.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Weekly journey -->
+        <section class="weekly-section" id="weekly-journey">
+
+            <div class="section-heading reveal">
+                <span class="section-label">Weekly Progress</span>
+
+                <h2>
+                    My Six-Week
+                    <span>Learning Timeline</span>
+                </h2>
+
+                <p>
+                    A week-by-week overview of the skills, concepts and projects
+                    completed during the internship.
+                </p>
+            </div>
+
+            <div class="timeline">
+
+                <!-- Week 1 -->
+                <article class="timeline-item reveal">
+
+                    <div class="timeline-marker">
+                        <span>01</span>
+                    </div>
+
+                    <a href="{{ url_for('internship_week_detail', week_number=1) }}"
+                        class="week-card-link page-transition-link">
+
+                        <div class="week-card clickable-week-card">
+
+                            <div class="week-card-top">
+
+                                <div>
+                                    <span class="week-label">Week 1</span>
+                                    <h3>Introduction to Artificial Intelligence</h3>
+                                </div>
+
+                                <div class="week-icon">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+
+                            </div>
+
+                            <p class="week-description">
+                                    The first week focused on understanding the
+                                    fundamentals of artificial intelligence and how an
+                                    AI problem is converted into a structured and
+                                    achievable project.
+                            </p>
+
+ <div class="topic-grid">
+                                    <div class="topic">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        Introduction to Artificial Intelligence
+                                    </div>
+
+                                    <div class="topic">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        AI Problem Scoping
+                                    </div>
+
+                                    <div class="topic">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        AI Project Cycle
+                                    </div>
+
+                                    <div class="topic">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        Overview of Python Libraries
+                                    </div>
+
+                                    <div class="topic">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        Grok AI & ChatGPT Technology Blog
+                                    </div>
+
+                                    <div class="topic">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        Understanding AI Applications
+                                    </div>
+                                </div>
+
+                            <div class="week-highlight">
+
+                                <i class="fa-solid fa-key"></i>
+
+                                <div>
+
+                                    <span>Explore Week Details</span>
+
+                                    <strong>
+                                            Wrote an introductory blog explaining
+                                            Grok AI and its role in modern AI.
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="open-week-details">
+                                <span>Explore Week Details</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </article>
+
+
+                <!-- Week 2 -->
+                <article class="timeline-item reveal">
+
+                    <div class="timeline-marker">
+                        <span>02</span>
+                    </div>
+
+                    <a href="{{ url_for('internship_week_detail', week_number=2) }}"
+                        class="week-card-link page-transition-link">
+
+                        <div class="week-card clickable-week-card">
+
+                            <div class="week-card-top">
+
+                                <div>
+                                    <span class="week-label">Week 2</span>
+                                    <h3>Web Scraping and Data Collection</h3>
+                                </div>
+
+                                <div class="week-icon">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+
+                            </div>
+
+                            <p class="week-description">
+                                During the second week, I learned how to collect
+                                data from public websites, organise it into
+                                structured files and maintain project work using
+                                GitHub.
+                            </p>
+
+                            <div class="topic-grid">
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Web Scraping Fundamentals
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Beautiful Soup
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Requests Library
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Pandas DataFrames
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    CSV File Creation
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Git and GitHub Workflow
+                                </div>
+                            </div>
+
+                            <div class="week-highlight">
+
+                                <i class="fa-solid fa-key"></i>
+
+                                <div>
+
+                                    <span>Key Activity</span>
+
+                                    <strong>
+                                        Scraped multiple websites and stored the
+                                        collected information in structured datasets.
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="open-week-details">
+                                <span>Explore Week Details</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </article>
+
+                <!-- Week 3 -->
+                <article class="timeline-item reveal">
+
+                    <div class="timeline-marker">
+                        <span>03</span>
+                    </div>
+
+                    <a href="{{ url_for('internship_week_detail', week_number=3) }}"
+                        class="week-card-link page-transition-link">
+
+                        <div class="week-card clickable-week-card">
+
+                            <div class="week-card-top">
+
+                                <div>
+                                    <span class="week-label">Week 3</span>
+                                    <h3>Flask, Portfolio and Power B</h3>
+                                </div>
+
+                                <div class="week-icon">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+
+                            </div>
+
+                            <p class="week-description">
+                                The third week combined web development and data
+                                visualisation. I learned Flask and used it to build
+                                websites, including my personal portfolio.
+                            </p>
+
+                            <div class="topic-grid">
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Flask Fundamentals
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Flask Routes and Templates
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    HTML and CSS Integration
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Portfolio Development
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Power BI Fundamentals
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Data Cleaning
+                                </div>
+                            </div>
+
+                            <div class="week-highlight">
+
+                                <i class="fa-solid fa-key"></i>
+
+                                <div>
+
+                                    <span>Key Activity</span>
+
+                                    <strong>
+                                        Developed a responsive personal portfolio
+                                        using Python, Flask, HTML and CSS.
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="open-week-details">
+                                <span>Explore Week Details</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </article>
+
+                <!-- Week 4 -->
+                <article class="timeline-item reveal">
+
+                    <div class="timeline-marker">
+                        <span>04</span>
+                    </div>
+
+                    <a href="{{ url_for('internship_week_detail', week_number=4) }}"
+                                    <h3>Machine Learning Algorithms</h3>
+                                </div>
+
+                                <div class="week-icon">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+
+                            </div>
+
+                            <p class="week-description">
+                                In the fourth week, I explored supervised and
+                                unsupervised machine-learning algorithms and learned
+                                how models are trained, tested and evaluated.
+                            </p>
+
+                            <div class="topic-grid">
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Linear Regression
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Decision Tree Regression
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Logistic Regression
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Decision Tree Classification
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Random Forest
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Model Evaluation
+                                </div>
+                            </div>
+
+
+                            <div class="week-highlight">
+
+                                <i class="fa-solid fa-key"></i>
+
+                                <div>
+
+                                    <span>Key Activity</span>
+
+                                    <strong>
+                                        Practised regression and classification
+                                        algorithms using different datasets.
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="open-week-details">
+                                <span>Explore Week Details</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </article>
+
+                <!-- Week 5 -->
+                <article class="timeline-item reveal">
+
+                    <div class="timeline-marker">
+                        <span>05</span>
+                    </div>
+
+                    <a href="{{ url_for('internship_week_detail', week_number=5) }}"
+                        class="week-card-link page-transition-link">
+
+                        <div class="week-card clickable-week-card">
+
+                            <div class="week-card-top">
+
+                                <div>
+                                    <span class="week-label">Week 5</span>
+                                    <h3>Gemini API and AI Model Integration</h3>
+                                </div>
+
+                                <div class="week-icon">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+
+                            </div>
+
+                            <p class="week-description">
+                                The fifth week focused on connecting generative AI
+                                models with applications and understanding how APIs
+                                can be used to generate intelligent responses.
+                            </p>
+
+                            <div class="topic-grid">
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Gemini API Key Setup
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Environment Variables
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    API Requests and Responses
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Prompt Engineering
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Knowledge-Based Responses
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    AI Model Integration
+                                </div>
+                            </div>
+
+                            <div class="week-highlight">
+
+                                <i class="fa-solid fa-key"></i>
+
+                                <div>
+
+                                    <span>Key Activity</span>
+
+                                    <strong>
+                                        Integrated the Gemini API into Python
+                                        applications and tested AI-generated answers.
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="open-week-details">
+                                <span>Explore Week Details</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </article>
+
+
+
+                <!-- Week 6 -->
+                <article class="timeline-item reveal">
+
+                    <div class="timeline-marker">
+                        <span>06</span>
+                    </div>
+
+                    <a href="{{ url_for('internship_week_detail', week_number=6) }}"
+                        class="week-card-link page-transition-link">
+
+                        <div class="week-card clickable-week-card">
+
+                            <div class="week-card-top">
+
+                                <div>
+                                    <span class="week-label">Week 6</span>
+                                    <h3>Final AI Project Using Flask</h3>
+                                </div>
+
+                                <div class="week-icon">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+
+                            </div>
+
+                            <p class="week-description">
+                                In the final week, I combined the concepts learned
+                                throughout the internship to create an AI-powered
+                                project using Flask, Python and API integration.
+                            </p>
+
+                            <div class="topic-grid">
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Project Planning
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Flask Backend Development
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Responsive Frontend Design
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    AI API Integration
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Testing and Debugging
+                                </div>
+
+                                <div class="topic">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Final Project Presentation
+                                </div>
+                            </div>
+
+                            <div class="week-highlight">
+
+                                <i class="fa-solid fa-key"></i>
+
+                                <div>
+
+                                    <span>Final Achievement</span>
+
+                                    <strong>
+                                        Built an end-to-end AI-powered web
+                                        application using Python and Flask.
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="open-week-details">
+                                <span>Explore Week Details</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </article>
+            </div>
+        </section>
+
+        <!-- Skills gained -->
+        <section class="skills-gained-section">
+            <div class="section-heading reveal">
+                <span class="section-label">Skills Acquired</span>
+
+                <h2>
+                    Technologies and
+                    <span>Skills I Developed</span>
+                </h2>
+            </div>
+
+            <div class="skills-cloud">
+                <span class="skill-chip reveal">
+                    <i class="fa-brands fa-python"></i>
+                    Python
+                </span>
+
+                <span class="skill-chip reveal">
+                    <i class="fa-solid fa-flask"></i>
+                    Flask
+                </span>
+
+                <span class="skill-chip reveal">
+                    <i class="fa-solid fa-table"></i>
+                    Pandas
+                </span>
+
+                <span class="skill-chip reveal">
+                    <i class="fa-solid fa-spider"></i>
+                    Beautiful Soup
+                </span>
+
+                <span class="skill-chip reveal">
+                    <i class="fa-brands fa-github"></i>
+                    GitHub
+                </span>
+
+                <span class="skill-chip reveal">
+                    <i class="fa-solid fa-chart-column"></i>
+                    Power BI
+                </span>
+
+                <span class="skill-chip reveal">
+                    <i class="fa-solid fa-brain"></i>
+                    Machine Learning
+                </span>
+
+                <span class="skill-chip reveal">
+                    <i class="fa-solid fa-robot"></i>
+                    Gemini API
+                </span>
+
+                <span class="skill-chip reveal">
+                    <i class="fa-solid fa-database"></i>
+                    Data Cleaning
+                </span>
+
+                <span class="skill-chip reveal">
+                    <i class="fa-solid fa-code"></i>
+                    Web Development
+                </span>
+            </div>
+        </section>
+
+        <!-- Final message -->
+        <section class="journey-conclusion">
+            <div class="conclusion-card reveal">
+                <div class="conclusion-icon">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+
+                <span>Internship Reflection</span>
+
+                <h2>
+                    Six Weeks of Learning, Building and Growing
+                </h2>
+
+                <p>
+                    This internship strengthened my understanding of artificial
+                    intelligence, machine learning, data analysis and web
+                    development. It also gave me practical experience in
+                    transforming ideas into functional AI-powered applications.
+                </p>
+
+                <a href="{{ url_for('portfolio') }}#journey" class="back-button">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Portfolio
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="journey-footer">
+        <p>
+            Designed and developed by
+            <strong>Princy Jaat</strong>
+        </p>
+    </footer>
+
+    <script>
+        const revealElements = document.querySelectorAll(".reveal");
+
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+        revealElements.forEach((element) => {
+            revealObserver.observe(element);
+        });
+
+        // Smooth scroll for Explore button
+        document.querySelectorAll('a[href^="#"]').forEach((link) => {
+            link.addEventListener("click", function (event) {
+                const target = document.querySelector(
+                    this.getAttribute("href")
+                );
+
+                if (target) {
+                    event.preventDefault();
+
+                    target.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

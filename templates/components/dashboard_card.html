@@ -1,0 +1,32 @@
+{% from 'components/week_social_links.html' import static_link %}
+
+<article class="dashboard-card reveal">
+    <div class="dashboard-preview">
+        {% if dashboard.preview_image %}
+            <img
+                src="{{ url_for('static', filename=dashboard.preview_image) }}"
+                alt="{{ dashboard.title }} preview"
+                loading="lazy"
+            >
+        {% else %}
+            <div class="dashboard-placeholder">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard Preview</span>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="dashboard-content">
+        <span class="domain-badge">{{ dashboard.domain }}</span>
+        <h3>{{ dashboard.title }}</h3>
+        <p>{{ dashboard.description }}</p>
+
+        <div class="tech-tags">
+            {% for tool in dashboard.tools %}
+                <span class="tech-tag">{{ tool }}</span>
+            {% endfor %}
+        </div>
+
+        {{ static_link(dashboard.pdf_path, 'View Dashboard', 'fa-solid fa-chart-column', 'action-btn primary-action') }}
+    </div>
+</article>

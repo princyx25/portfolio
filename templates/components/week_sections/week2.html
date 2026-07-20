@@ -1,0 +1,81 @@
+{% from 'components/week_social_links.html' import social_link %}
+
+<section class="week-section" id="scraping-intro">
+    <div class="section-heading reveal">
+        <span>Web Scraping Overview</span>
+        <h2>Collecting, Cleaning and Storing Web Data</h2>
+        <p>{{ week.intro }}</p>
+    </div>
+</section>
+
+<section class="week-section" id="scraping-categories">
+    <div class="section-heading reveal">
+        <span>Scraping Methods</span>
+        <h2>Three Approaches to Data Collection</h2>
+    </div>
+
+    <div class="category-grid three-col">
+        {% for category in scraping_categories %}
+            <article class="category-card reveal">
+                <div class="detail-icon">
+                    <i class="{{ category.icon }}"></i>
+                </div>
+                <span class="type-badge type-{{ category.type | lower }}">{{ category.type }}</span>
+                <h3>{{ category.title }}</h3>
+                <p>{{ category.description }}</p>
+                <div class="tech-tags">
+                    {% for tech in category.technologies %}
+                        <span class="tech-tag">{{ tech }}</span>
+                    {% endfor %}
+                </div>
+                {% if not category.has_projects %}
+                    <span class="coming-soon-label">
+                        <i class="fa-solid fa-clock"></i>
+                        Projects Coming Soon
+                    </span>
+                {% else %}
+                    <span class="project-count">
+                        {{ category.projects | length }} project{{ 's' if category.projects | length != 1 else '' }}
+                    </span>
+                {% endif %}
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="week-section" id="scraping-gallery">
+    <div class="section-heading reveal">
+        <span>Project Gallery</span>
+        <h2>Websites Scraped</h2>
+        <p>
+            Each card represents a documented scraping project. Upload PDF or
+            project files to
+            <code>static/documents/web_scraping/</code>
+            to populate this gallery automatically.
+        </p>
+    </div>
+
+    {% if scraping_projects %}
+        <div class="project-grid">
+            {% for project in scraping_projects %}
+                {% include 'components/project_card.html' %}
+            {% endfor %}
+        </div>
+    {% else %}
+        {% with title='Projects Coming Soon', message='Add PDF or supported project files inside static/documents/web_scraping/static_scraping/, dynamic_scraping/ and api_scraping/.', icon='fa-solid fa-spider' %}
+            {% include 'components/empty_state.html' %}
+        {% endwith %}
+    {% endif %}
+</section>
+
+<section class="week-section" id="week-social">
+    <div class="section-heading reveal">
+        <span>Share & Connect</span>
+        <h2>Week 2 Social Links</h2>
+    </div>
+
+    <div class="social-actions reveal">
+        {{ social_link(week.github_url, 'fa-brands fa-github', 'Week 2 GitHub repository', 'social-action-btn') }}
+        {{ social_link(week.linkedin_url, 'fa-brands fa-linkedin-in', 'Week 2 LinkedIn post', 'social-action-btn') }}
+    </div>
+</section>

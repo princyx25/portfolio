@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Matriculation Journey | Princy Jaat</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/education_journey.css') }}">
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <header class="education-navbar">
+            <a href="{{ url_for('portfolio') }}" class="education-brand">
+                Princy<span>Jaat</span>
+            </a>
+
+            <a href="{{ url_for('portfolio') }}#journey" class="back-button transition-back">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Journey
+            </a>
+        </header>
+
+        <main>
+
+            <section class="education-hero">
+                <div>
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-book-open"></i>
+                        Matriculation Education
+                    </div>
+
+                    <h1>
+                        My Class X
+                        <span>Journey</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        My matriculation journey helped me build a strong academic foundation,
+                        develop curiosity for science and mathematics and understand the value
+                        of discipline, consistency and learning.
+                    </p>
+                    <div class="hero-information">
+                        <div class="info-chip">
+                            <i class="fa-solid fa-school"></i>
+                            Star Way Senior Secondary School
+                        </div>
+
+                        <div class="info-chip">
+                            <i class="fa-solid fa-calendar"></i>
+                            2021 – 2022
+                        </div>
+
+                        <div class="info-chip">
+                            <i class="fa-solid fa-book"></i>
+                            Class X
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="education-circle">
+                            <i class="fa-solid fa-school"></i>
+                        </div>
+                    </div>
+                    <section class="journey-content">
+
+                        <div class="section-heading reveal">
+                            <span>Foundation Years</span>
+
+                            <h2>
+                                Building My Academic Foundation
+                            </h2>
+
+                            <p>
+                                My matriculation journey helped me develop strong academic basics,
+                                logical thinking, discipline and an early interest in technology.
+                            </p>
+                        </div>
+
+                        <!-- Add your four cards here -->
+                        <div class="content-grid">
+
+                            <article class="content-card reveal">
+                                <div class="content-icon">
+                                    <i class="fa-solid fa-book"></i>
+                                </div>
+
+                                <h3>Academic Foundation</h3>
+
+                                <p>
+                                    Built a strong foundation in mathematics, science, languages
+                                    and general academic subjects.
+                                </p>
+                            </article>
+
+                            <article class="content-card reveal">
+                                <div class="content-icon">
+                                    <i class="fa-solid fa-computer"></i>
+                                </div>
+
+                                <h3>Interest in Computers</h3>
+
+                                <p>
+                                    Developed an early interest in computers, technology and how
+                                    digital systems work.
+                                </p>
+                            </article>
+
+                            <article class="content-card reveal">
+                                <div class="content-icon">
+                                    <i class="fa-solid fa-brain"></i>
+                                </div>
+
+                                <h3>Logical Thinking</h3>
+
+                                <p>
+                                    Improved analytical and logical thinking through mathematics
+                                    and science-based learning.
+                                </p>
+                            </article>
+
+                            <article class="content-card reveal">
+                                <div class="content-icon">
+                                    <i class="fa-solid fa-seedling"></i>
+                                </div>
+
+                                <h3>Personal Growth</h3>
+
+                                <p>
+                                    Learned discipline, responsibility, consistency and the value
+                                    of setting academic goals.
+                                </p>
+                            </article>
+
+                        </div>
+
+                    </section>
+                    <section class="reflection">
+                        <div class="reflection-card reveal">
+                            <i class="fa-solid fa-star"></i>
+
+                            <h2>An Important Academic Milestone</h2>
+
+                            <p>
+                                Senior secondary education prepared me for my B.Tech
+                                journey and helped me select Computer Science Engineering
+                                as my career path.
+                            </p>
+
+                            <a href="{{ url_for('portfolio') }}#journey" class="return-button transition-back">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                Return to My Journey
+                            </a>
+                        </div>
+                    </section>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/page_transitions.js') }}"></script>
+
+</body>
+
+</html>

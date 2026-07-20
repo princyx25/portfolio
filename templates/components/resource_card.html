@@ -1,0 +1,12 @@
+{% from 'components/week_social_links.html' import static_link %}
+
+<article class="resource-card reveal">
+    <div class="resource-card-icon">
+        <i class="{{ resource.icon | default('fa-solid fa-file-pdf') }}"></i>
+    </div>
+
+    <h3>{{ resource.title }}</h3>
+    <p>{{ resource.description }}</p>
+
+    {{ static_link(resource.path, 'Read Blog', 'fa-solid fa-book-open', 'action-btn primary-action') }}
+</article>

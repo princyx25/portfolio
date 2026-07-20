@@ -1,0 +1,174 @@
+{% from 'components/week_social_links.html' import social_link, action_button %}
+
+<section class="week-section" id="gemini-setup">
+    <div class="section-heading reveal">
+        <span>Gemini API Setup</span>
+        <h2>From API Key to Flask Integration</h2>
+        <p>
+            I followed a structured workflow to connect Google Gemini with a
+            Python Flask application safely.
+        </p>
+    </div>
+
+    <div class="steps-grid">
+        {% for step in gemini_setup_steps %}
+            <article class="step-card reveal">
+                <span class="step-number">{{ loop.index }}</span>
+                <p>{{ step }}</p>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="week-section" id="gemini-security">
+    <div class="section-heading reveal">
+        <span>Security First</span>
+        <h2>Protecting Sensitive API Keys</h2>
+    </div>
+
+    <article class="warning-card reveal">
+        <div class="warning-icon">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <ul>
+            {% for point in gemini_security_points %}
+                <li><i class="fa-solid fa-shield-halved"></i> {{ point }}</li>
+            {% endfor %}
+        </ul>
+    </article>
+</section>
+
+<section class="week-section" id="google-ai-studio">
+    <div class="section-heading reveal">
+        <span>Official Resource</span>
+        <h2>Google AI Studio</h2>
+    </div>
+
+    <article class="external-resource-card reveal">
+        <div class="detail-icon">
+            <i class="fa-brands fa-google"></i>
+        </div>
+        <h3>Google AI Studio</h3>
+        <p>
+            Create and manage Gemini API keys from the official Google AI
+            Studio workspace.
+        </p>
+        <a
+            href="{{ google_ai_studio_url }}"
+            class="action-btn primary-action"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            Open Google AI Studio
+        </a>
+    </article>
+</section>
+
+<section class="week-section" id="gemini-project">
+    <div class="section-heading reveal">
+        <span>Practice Project</span>
+        <h2>CSV + Gemini Q&amp;A Flask App</h2>
+        <p>
+            Source code lives in
+            <code>projects/gemini/</code>
+            and is not exposed through static URLs.
+        </p>
+    </div>
+
+    <article class="showcase-card reveal">
+        <div class="showcase-header">
+            <div class="detail-icon">
+                <i class="fa-solid fa-file-csv"></i>
+            </div>
+            <div>
+                <h3>{{ week.gemini_project.title }}</h3>
+                <p>
+                    Upload a CSV, summarise it with Pandas and ask Gemini
+                    questions based on the uploaded dataset context.
+                </p>
+            </div>
+        </div>
+
+        <div class="showcase-grid two-col">
+            <div>
+                <h4>Project Structure</h4>
+                <pre class="code-block"><code>projects/gemini/
+├── app.py
+├── requirements.txt
+├── README.md
+├── .env.example
+├── templates/
+│   └── index.html
+└── uploads/</code></pre>
+            </div>
+            <div>
+                <h4>Technologies</h4>
+                <div class="tech-tags">
+                    {% for tech in week.gemini_project.technologies %}
+                        <span class="tech-tag">{{ tech }}</span>
+                    {% endfor %}
+                </div>
+
+                <h4>Request Flow</h4>
+                <ul class="inline-list">
+                    <li><i class="fa-solid fa-circle-check"></i> Load API key from environment variables</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Summarise uploaded CSV with Pandas</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Send structured prompt to Gemini API</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Parse JSON response safely</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="code-snippet reveal">
+            <h4>Safe Environment Variable Usage</h4>
+            <pre class="code-block"><code>GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
+
+if not GEMINI_API_KEY:
+    return "Gemini API key was not found."</code></pre>
+        </div>
+
+        <div class="card-actions">
+            {{ action_button(week.gemini_project.github_url, 'View GitHub Repository', 'fa-brands fa-github', 'action-btn primary-action') }}
+            {% if week.gemini_project.readme_exists %}
+                <span class="action-btn">
+                    <i class="fa-solid fa-book"></i>
+                    README available in projects/gemini/
+                </span>
+            {% else %}
+                <span class="action-btn is-disabled" aria-disabled="true">
+                    <i class="fa-solid fa-book"></i>
+                    Documentation Coming Soon
+                </span>
+            {% endif %}
+        </div>
+    </article>
+</section>
+
+<section class="week-section" id="gemini-errors">
+    <div class="section-heading reveal">
+        <span>Troubleshooting</span>
+        <h2>Common Gemini Integration Errors</h2>
+    </div>
+
+    <div class="error-grid">
+        {% for error in gemini_common_errors %}
+            <article class="error-card reveal">
+                <h3>{{ error.title }}</h3>
+                <p>{{ error.description }}</p>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="week-section" id="week-social">
+    <div class="section-heading reveal">
+        <span>Share & Connect</span>
+        <h2>Week 5 Social Links</h2>
+    </div>
+
+    <div class="social-actions reveal">
+        {{ social_link(week.github_url, 'fa-brands fa-github', 'Week 5 GitHub repository', 'social-action-btn') }}
+        {{ social_link(week.linkedin_url, 'fa-brands fa-linkedin-in', 'Week 5 LinkedIn post', 'social-action-btn') }}
+    </div>
+</section>

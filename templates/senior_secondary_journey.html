@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Senior Secondary Journey | Princy Jaat</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/education_journey.css') }}"
+    >
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <header class="education-navbar">
+        <a href="{{ url_for('portfolio') }}" class="education-brand">
+            Princy<span>Jaat</span>
+        </a>
+
+        <a
+            href="{{ url_for('portfolio') }}#journey"
+            class="back-button transition-back"
+        >
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Journey
+        </a>
+    </header>
+
+    <main>
+
+        <section class="education-hero">
+            <div>
+                <div class="hero-badge">
+                    <i class="fa-solid fa-school"></i>
+                    Senior Secondary Education
+                </div>
+
+                <h1>
+                    My Class XII
+                    <span>Journey</span>
+                </h1>
+
+                <p class="hero-description">
+                    My senior secondary education strengthened my foundation
+                    in science and mathematics and increased my interest in
+                    technology, engineering and computer science.
+                </p>
+
+                <div class="hero-information">
+                    <div class="info-chip">
+                        <i class="fa-solid fa-school"></i>
+                        Star Way Senior Secondary School
+                    </div>
+
+                    <div class="info-chip">
+                        <i class="fa-solid fa-calendar"></i>
+                        2023 – 2024
+                    </div>
+
+                    <div class="info-chip">
+                        <i class="fa-solid fa-flask"></i>
+                        Science Stream
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="education-circle">
+                    <i class="fa-solid fa-school"></i>
+                </div>
+            </div>
+        </section>
+
+        <section class="journey-content">
+            <div class="section-heading reveal">
+                <span>Foundation Building</span>
+                <h2>A Step Toward Engineering</h2>
+
+                <p>
+                    This stage helped me strengthen my academic concepts,
+                    discipline, analytical thinking and career direction.
+                </p>
+            </div>
+
+            <div class="content-grid">
+
+                <article class="content-card reveal">
+                    <div class="content-icon">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+
+                    <h3>Mathematics</h3>
+
+                    <p>
+                        Developed stronger logical, analytical and
+                        problem-solving skills through mathematics.
+                    </p>
+                </article>
+
+                <article class="content-card reveal">
+                    <div class="content-icon">
+                        <i class="fa-solid fa-atom"></i>
+                    </div>
+
+                    <h3>Science Foundation</h3>
+
+                    <p>
+                        Studied scientific concepts that prepared me for
+                        engineering and technical education.
+                    </p>
+                </article>
+
+                <article class="content-card reveal">
+                    <div class="content-icon">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+
+                    <h3>Career Direction</h3>
+
+                    <p>
+                        Developed a stronger interest in computers, technology
+                        and Computer Science Engineering.
+                    </p>
+                </article>
+
+                <article class="content-card reveal">
+                    <div class="content-icon">
+                        <i class="fa-solid fa-user-clock"></i>
+                    </div>
+
+                    <h3>Discipline and Consistency</h3>
+
+                    <p>
+                        Learned the importance of regular study, time
+                        management and consistent academic effort.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="reflection">
+            <div class="reflection-card reveal">
+                <i class="fa-solid fa-star"></i>
+
+                <h2>An Important Academic Milestone</h2>
+
+                <p>
+                    Senior secondary education prepared me for my B.Tech
+                    journey and helped me select Computer Science Engineering
+                    as my career path.
+                </p>
+
+                <a
+                    href="{{ url_for('portfolio') }}#journey"
+                    class="return-button transition-back"
+                >
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Return to My Journey
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/page_transitions.js') }}"></script>
+
+</body>
+</html>

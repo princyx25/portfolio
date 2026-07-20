@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="description"
+        content="Detailed overview of Week {{ week_number }} of Princy Jaat's AI and Machine Learning internship."
+    >
+    <title>Week {{ week_number }} - {{ week.title }} | Princy Jaat</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/week_detail.css') }}"
+    >
+</head>
+<body class="week-detail-page" data-week="{{ week_number }}">
+
+<div class="page-wrapper">
+
+    <header class="week-navbar">
+        <a href="{{ url_for('portfolio') }}" class="brand page-transition-link">
+            Princy<span>Jaat</span>
+        </a>
+
+        <nav class="week-nav-actions" aria-label="Week page navigation">
+            <a
+                href="{{ url_for('internship_journey') }}#weekly-journey"
+                class="back-button transition-back"
+            >
+                <i class="fa-solid fa-arrow-left"></i>
+                <span class="nav-text">Back to Six-Week Journey</span>
+            </a>
+
+            <a
+                href="{{ url_for('portfolio') }}#journey"
+                class="back-button transition-back"
+            >
+                <i class="fa-solid fa-house"></i>
+                <span class="nav-text">Back to Portfolio</span>
+            </a>
+
+            {% from 'components/week_social_links.html' import social_link %}
+            {{ social_link(week.github_url if week.github_url and not week.github_url.startswith('UPDATE_') else profile_github, 'fa-brands fa-github', 'GitHub profile', 'social-icon-btn') }}
+            {{ social_link(week.linkedin_url if week.linkedin_url and not week.linkedin_url.startswith('UPDATE_') else profile_linkedin, 'fa-brands fa-linkedin-in', 'LinkedIn profile', 'social-icon-btn') }}
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="week-hero" id="week-hero">
+            <div class="hero-content">
+                <div class="week-badge">
+                    <i class="{{ week.icon }}"></i>
+                    Internship Week {{ week_number }}
+                </div>
+
+                <h1>{{ week.title }}</h1>
+                <h2>{{ week.subtitle }}</h2>
+                <p>{{ week.description }}</p>
+
+                {% if week.duration %}
+                    <p class="hero-meta-line">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        {{ week.duration }}
+                    </p>
+                {% endif %}
+
+                <div class="hero-actions">
+                    <a href="#week-learning" class="primary-button smooth-scroll">
+                        Explore My Learning
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+
+                    <a
+                        href="{{ url_for('internship_journey') }}#weekly-journey"
+                        class="secondary-button transition-back"
+                    >
+                        View All Weeks
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="week-number-circle">
+                    <span>WEEK</span>
+                    <strong>{{ "%02d"|format(week_number) }}</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="details-section" id="week-learning">
+            <div class="section-heading reveal">
+                <span>Week {{ week_number }} Overview</span>
+                <h2>What I Learned and Practised</h2>
+                <p>
+                    A detailed overview of the concepts, activities and skills
+                    completed during this week.
+                </p>
+            </div>
+
+            <div class="details-grid">
+                <article class="detail-card reveal">
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3>Topics Covered</h3>
+                    <ul>
+                        {% for topic in week.topics %}
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>{{ topic }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </article>
+
+                <article class="detail-card reveal">
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <h3>Practical Activities</h3>
+                    <ul>
+                        {% for activity in week.activities %}
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>{{ activity }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="skills-section">
+            <div class="section-heading reveal">
+                <span>Skills Developed</span>
+                <h2>Knowledge Gained During Week {{ week_number }}</h2>
+            </div>
+
+            <div class="skills-list">
+                {% for skill in week.skills %}
+                    <span class="skill-chip reveal">
+                        <i class="fa-solid fa-bolt"></i>
+                        {{ skill }}
+                    </span>
+                {% endfor %}
+            </div>
+        </section>
+
+        {% from 'components/week_social_links.html' import social_link, action_button %}
+
+        {% if week_number == 1 %}
+            {% include 'components/week_sections/week1.html' %}
+        {% elif week_number == 2 %}
+            {% include 'components/week_sections/week2.html' %}
+        {% elif week_number == 3 %}
+            {% include 'components/week_sections/week3.html' %}
+        {% elif week_number == 4 %}
+            {% include 'components/week_sections/week4.html' %}
+        {% elif week_number == 5 %}
+            {% include 'components/week_sections/week5.html' %}
+        {% elif week_number == 6 %}
+            {% include 'components/week_sections/week6.html' %}
+        {% endif %}
+
+        <section class="achievement-section" id="week-achievement">
+            <div class="achievement-card reveal">
+                <div class="achievement-icon">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+
+                <span>Week {{ week_number }} Achievement</span>
+                <h2>My Key Outcome</h2>
+                <p>{{ week.achievement }}</p>
+
+                <div class="week-navigation">
+                    {% if week_number > 1 %}
+                        <a
+                            href="{{ url_for('internship_week_detail', week_number=week_number - 1) }}"
+                            class="navigation-button page-transition-link"
+                        >
+                            <i class="fa-solid fa-arrow-left"></i>
+                            Previous Week
+                        </a>
+                    {% endif %}
+
+                    {% if week_number < 6 %}
+                        <a
+                            href="{{ url_for('internship_week_detail', week_number=week_number + 1) }}"
+                            class="navigation-button next-button page-transition-link"
+                        >
+                            Next Week
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    {% else %}
+                        <a
+                            href="{{ url_for('internship_journey') }}#weekly-journey"
+                            class="navigation-button next-button transition-back"
+                        >
+                            Complete Journey
+                            <i class="fa-solid fa-check"></i>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/page_transitions.js') }}"></script>
+{% if week_number == 4 %}
+<script src="{{ url_for('static', filename='js/week_detail.js') }}"></script>
+{% endif %}
+
+</body>
+</html>

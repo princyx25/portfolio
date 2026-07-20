@@ -1,0 +1,100 @@
+{% from 'components/week_social_links.html' import social_link %}
+
+<section class="week-section" id="ai-project-cycle">
+    <div class="section-heading reveal">
+        <span>AI Project Cycle</span>
+        <h2>From Problem Scoping to Continuous Improvement</h2>
+        <p>
+            Every successful AI project follows structured stages that turn a
+            business challenge into a measurable, deployable solution.
+        </p>
+    </div>
+
+    <div class="cycle-timeline">
+        {% for stage in ai_project_cycle %}
+            <article class="cycle-card reveal">
+                <div class="cycle-step">
+                    <span>{{ loop.index }}</span>
+                    <i class="{{ stage.icon }}"></i>
+                </div>
+
+                <h3>{{ stage.title }}</h3>
+
+                <dl class="cycle-details">
+                    <div>
+                        <dt>What it means</dt>
+                        <dd>{{ stage.meaning }}</dd>
+                    </div>
+                    <div>
+                        <dt>Why it is needed</dt>
+                        <dd>{{ stage.why }}</dd>
+                    </div>
+                    <div>
+                        <dt>What happens</dt>
+                        <dd>{{ stage.process }}</dd>
+                    </div>
+                    <div>
+                        <dt>Practical example</dt>
+                        <dd>{{ stage.example }}</dd>
+                    </div>
+                    <div>
+                        <dt>Main output</dt>
+                        <dd>{{ stage.output }}</dd>
+                    </div>
+                </dl>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="week-section" id="problem-scoping">
+    <div class="section-heading reveal">
+        <span>Problem Scoping</span>
+        <h2>Defining the AI Problem Clearly</h2>
+        <p>
+            Before building a model, I learned to answer the key questions that
+            shape a reliable AI project plan.
+        </p>
+    </div>
+
+    <div class="scoping-grid">
+        {% for item in problem_scoping %}
+            <article class="scoping-card reveal">
+                <div class="detail-icon">
+                    <i class="{{ item.icon }}"></i>
+                </div>
+                <h3>{{ item.question }}</h3>
+                <p>{{ item.answer }}</p>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="week-section" id="blogs">
+    <div class="section-heading reveal">
+        <span>Technical Blogs</span>
+        <h2>AI Backend Workflow Research</h2>
+        <p>
+            I wrote two introductory blogs comparing modern generative AI
+            systems and their backend workflows.
+        </p>
+    </div>
+
+    <div class="resource-grid two-col">
+        {% for resource in week.resources %}
+            {% include 'components/resource_card.html' %}
+        {% endfor %}
+    </div>
+</section>
+
+<section class="week-section" id="week-social">
+    <div class="section-heading reveal">
+        <span>Share & Connect</span>
+        <h2>Week 1 Social Links</h2>
+    </div>
+
+    <div class="social-actions reveal">
+        {{ social_link(week.github_url, 'fa-brands fa-github', 'Week 1 GitHub repository', 'social-action-btn') }}
+        {{ social_link(week.linkedin_url, 'fa-brands fa-linkedin-in', 'Week 1 LinkedIn post', 'social-action-btn') }}
+    </div>
+</section>

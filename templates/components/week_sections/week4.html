@@ -1,0 +1,88 @@
+{% from 'components/week_social_links.html' import social_link %}
+
+<section class="week-section" id="ml-gallery">
+    <div class="section-heading reveal">
+        <span>Algorithm Library</span>
+        <h2>Machine Learning Notebook Collection</h2>
+        <p>
+            {{ ml_notebooks | length }} notebooks scanned automatically from
+            <code>static/notebooks/machine_learning/</code>.
+        </p>
+    </div>
+
+    <div class="filter-bar reveal" id="notebook-filters">
+        <div class="filter-group">
+            <label for="notebook-search">Search algorithms</label>
+            <input
+                type="search"
+                id="notebook-search"
+                placeholder="Search by algorithm name..."
+                autocomplete="off"
+            >
+        </div>
+
+        <div class="filter-group">
+            <label for="notebook-category">Category</label>
+            <select id="notebook-category">
+                <option value="all">All Categories</option>
+                {% for key, label in {
+                    'regression': 'Regression',
+                    'classification': 'Classification',
+                    'clustering': 'Clustering',
+                    'association_rules': 'Association Rule Mining',
+                    'time_series': 'Time Series',
+                    'deep_learning': 'Deep Learning',
+                    'recommendation': 'Recommendation'
+                }.items() %}
+                    <option value="{{ key }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="notebook-sort">Sort</label>
+            <select id="notebook-sort">
+                <option value="az">Alphabetical (A–Z)</option>
+                <option value="za">Alphabetical (Z–A)</option>
+            </select>
+        </div>
+
+        <button type="button" class="secondary-button" id="clear-notebook-filters">
+            Clear Filters
+        </button>
+    </div>
+
+    <p class="filter-results reveal" id="notebook-result-count">
+        Showing {{ ml_notebooks | length }} algorithm{{ 's' if ml_notebooks | length != 1 else '' }}
+    </p>
+
+    {% if ml_notebooks %}
+        <div class="notebook-grid" id="notebook-grid">
+            {% for notebook in ml_notebooks %}
+                {% include 'components/notebook_card.html' %}
+            {% endfor %}
+        </div>
+
+        <div class="empty-state filter-empty-state is-hidden" id="notebook-empty-state">
+            <div class="empty-state-icon">
+                <i class="fa-solid fa-filter-circle-xmark"></i>
+            </div>
+            <h3>No algorithms match your filters</h3>
+            <p>Try a different search term or reset the category filter.</p>
+        </div>
+    {% else %}
+        {% include 'components/empty_state.html' %}
+    {% endif %}
+</section>
+
+<section class="week-section" id="week-social">
+    <div class="section-heading reveal">
+        <span>Share & Connect</span>
+        <h2>Week 4 Social Links</h2>
+    </div>
+
+    <div class="social-actions reveal">
+        {{ social_link(week.github_url, 'fa-brands fa-github', 'Week 4 GitHub repository', 'social-action-btn') }}
+        {{ social_link(week.linkedin_url, 'fa-brands fa-linkedin-in', 'Week 4 LinkedIn post', 'social-action-btn') }}
+    </div>
+</section>

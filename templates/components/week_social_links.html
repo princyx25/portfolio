@@ -1,0 +1,57 @@
+{% macro social_link(url, icon_class, label, css_class='social-icon-btn') %}
+    {% if url and not url.startswith('UPDATE_') and (url.startswith('http://') or url.startswith('https://')) %}
+        <a
+            href="{{ url }}"
+            class="{{ css_class }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="{{ label }}"
+        >
+            <i class="{{ icon_class }}"></i>
+        </a>
+    {% else %}
+        <span
+            class="{{ css_class }} is-disabled"
+            aria-label="{{ label }} — Link Coming Soon"
+            title="Link Coming Soon"
+        >
+            <i class="{{ icon_class }}"></i>
+        </span>
+    {% endif %}
+{% endmacro %}
+
+{% macro action_button(url, text, icon_class='', css_class='action-btn', disabled_text='Link Coming Soon') %}
+    {% if url and not url.startswith('UPDATE_') and (url.startswith('http://') or url.startswith('https://')) %}
+        <a
+            href="{{ url }}"
+            class="{{ css_class }}"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            {% if icon_class %}
+                <i class="{{ icon_class }}"></i>
+            {% endif %}
+            {{ text }}
+        </a>
+    {% else %}
+        <span class="{{ css_class }} is-disabled" aria-disabled="true">
+            {% if icon_class %}
+                <i class="{{ icon_class }}"></i>
+            {% endif %}
+            {{ disabled_text }}
+        </span>
+    {% endif %}
+{% endmacro %}
+
+{% macro static_link(path, text, icon_class='fa-solid fa-arrow-up-right-from-square', css_class='action-btn primary-action', download=false) %}
+    <a
+        href="{{ url_for('static', filename=path) }}"
+        class="{{ css_class }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        {% if download %}download{% endif %}
+    >
+        <i class="{{ icon_class }}"></i>
+        {{ text }}
+    </a>
+{% endmacro %}

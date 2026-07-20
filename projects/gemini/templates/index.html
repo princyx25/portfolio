@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSV + Gemini Q&A</title>
+<style>
+  /* ---- Basic page setup ---- */
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #0B1F3A, #123C63);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    color: #ffffff;
+  }
+
+  /* ---- The "glass card" look ---- */
+  .card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 30px 35px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  h1 {
+    color: #3BA4E8;
+    font-size: 24px;
+    margin-bottom: 5px;
+  }
+
+  p.subtitle {
+    color: #cfd8e3;
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 14px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  input[type="file"],
+  input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+  }
+
+  button {
+    background: #3BA4E8;
+    color: #0B1F3A;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #62b9f0;
+  }
+
+  .success {
+    color: #7CE38B;
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+
+  .error {
+    color: #ff8080;
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+
+  .answer-box {
+    margin-top: 20px;
+    background: rgba(0,0,0,0.25);
+    border-left: 4px solid #3BA4E8;
+    padding: 15px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    margin: 25px 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>📊 CSV + Gemini Q&A</h1>
+  <p class="subtitle">Upload a CSV file, then ask questions about it in plain English.</p>
+
+  {% if error %}
+    <div class="error">⚠️ {{ error }}</div>
+  {% endif %}
+
+  <!-- STEP 1: Upload form -->
+  <form action="/upload" method="post" enctype="multipart/form-data">
+    <label for="csv_file">Step 1: Upload your CSV file</label>
+    <input type="file" id="csv_file" name="csv_file" accept=".csv" required>
+    <button type="submit">Upload CSV</button>
+  </form>
+
+  {% if csv_uploaded %}
+    <div class="success">
+      ✅ CSV uploaded successfully{% if filename %} ({{ filename }}){% endif %}. You can now ask a question below.
+    </div>
+
+    <hr>
+
+    <!-- STEP 2: Question form -->
+    <form action="/ask" method="post">
+      <label for="question">Step 2: Ask a question about your data</label>
+      <input type="text" id="question" name="question"
+             placeholder="e.g. Which column has the most missing values?" required>
+      <button type="submit">Ask Gemini</button>
+    </form>
+  {% endif %}
+
+  {% if answer %}
+    <hr>
+    <label>🧠 Answer to: "{{ question }}"</label>
+    <div class="answer-box">{{ answer }}</div>
+  {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>B.Tech Journey | Princy Jaat</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/education_journey.css') }}"
+    >
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <header class="education-navbar">
+        <a href="{{ url_for('portfolio') }}" class="education-brand">
+            Princy<span>Jaat</span>
+        </a>
+
+        <a
+            href="{{ url_for('portfolio') }}#journey"
+            class="back-button transition-back"
+        >
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Journey
+        </a>
+    </header>
+
+    <main>
+
+        <section class="education-hero">
+            <div>
+                <div class="hero-badge">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    Higher Education Journey
+                </div>
+
+                <h1>
+                    My B.Tech
+                    <span>Journey</span>
+                </h1>
+
+                <p class="hero-description">
+                    My undergraduate journey in Computer Science Engineering
+                    at JMIETI, where I am developing skills in programming,
+                    artificial intelligence, machine learning, data structures
+                    and full-stack development.
+                </p>
+
+                <div class="hero-information">
+                    <div class="info-chip">
+                        <i class="fa-solid fa-building-columns"></i>
+                        JMIETI, Radaur
+                    </div>
+
+                    <div class="info-chip">
+                        <i class="fa-solid fa-calendar"></i>
+                        2024 – 2028
+                    </div>
+
+                    <div class="info-chip">
+                        <i class="fa-solid fa-code"></i>
+                        Computer Science Engineering
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="education-circle">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+            </div>
+        </section>
+
+        <section class="journey-content">
+            <div class="section-heading reveal">
+                <span>Academic Development</span>
+                <h2>Learning, Building and Growing</h2>
+
+                <p>
+                    My B.Tech journey combines academic subjects, technical
+                    learning, projects, internships and problem-solving
+                    practice.
+                </p>
+            </div>
+
+            <div class="content-grid">
+
+                <article class="content-card reveal">
+                    <div class="content-icon">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+
+                    <h3>Programming Skills</h3>
+
+                    <p>
+                        Learning Python, Java, JavaScript, HTML, CSS, Flask and
+                        modern full-stack development concepts.
+                    </p>
+                </article>
+
+                <article class="content-card reveal">
+                    <div class="content-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+
+                    <h3>AI and Machine Learning</h3>
+
+                    <p>
+                        Exploring data analysis, machine-learning algorithms,
+                        generative AI, model integration and AI-powered
+                        application development.
+                    </p>
+                </article>
+
+                <article class="content-card reveal">
+                    <div class="content-icon">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </div>
+
+                    <h3>Projects and Hackathons</h3>
+
+                    <p>
+                        Building practical projects and participating in
+                        hackathons to transform technical concepts into
+                        real-world solutions.
+                    </p>
+                </article>
+
+                <article class="content-card reveal">
+                    <div class="content-icon">
+                        <i class="fa-solid fa-code-branch"></i>
+                    </div>
+
+                    <h3>DSA and Problem Solving</h3>
+
+                    <p>
+                        Practising data structures, algorithms and coding
+                        problems to improve logical thinking and placement
+                        preparation.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="reflection">
+            <div class="reflection-card reveal">
+                <i class="fa-solid fa-rocket"></i>
+
+                <h2>My Goal</h2>
+
+                <p>
+                    My goal is to become a skilled AI/ML and software engineer
+                    who can build meaningful, scalable and intelligent
+                    applications.
+                </p>
+
+                <a
+                    href="{{ url_for('portfolio') }}#journey"
+                    class="return-button transition-back"
+                >
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Return to My Journey
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/page_transitions.js') }}"></script>
+
+</body>
+</html>

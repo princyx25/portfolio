@@ -6,8 +6,9 @@
     <title>Princy Jaat | Portfolio</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
@@ -18,6 +19,7 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="/">Home</a></li>
                 <li><a href="#about">About Me</a></li>
+                <li><a href="#journey">Journey</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact Me</a></li>
@@ -52,9 +54,191 @@
     <section class="about" id="about">
         <h2 class="section-title" style="animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);">About Me</h2>
         <p style="animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;">
-I am a B.Tech CSE student and AI/ML Engineering Intern passionate about building intelligent solutions using Artificial Intelligence and Machine Learning. I enjoy working on real-world AI projects, exploring Generative AI, and continuously improving my problem-solving skills through DSA. Along with AI, I also have experience in Full Stack Development and building modern web applications.
+            I am a B.Tech CSE student and AI/ML Engineering Intern passionate about building intelligent solutions using
+            Artificial Intelligence and Machine Learning. I enjoy working on real-world AI projects, exploring
+            Generative AI, and continuously improving my problem-solving skills through DSA. Along with AI, I also have
+            experience in Full Stack Development and building modern web applications.
 
         </p>
+    </section>
+
+    <!-- ==================== MY JOURNEY SECTION ==================== -->
+    <section class="journey-section" id="journey">
+        <div class="journey-container">
+
+            <div class="section-heading">
+                <span class="section-tag">Education & Experience</span>
+                <h2>My <span>Journey</span></h2>
+                <p>
+                    A timeline of my academic background and professional learning
+                    experiences.
+                </p>
+            </div>
+
+            <div class="journey-timeline">
+
+                <!-- AI/ML Internship -->
+                <div class="journey-item">
+                    <div class="journey-dot"></div>
+
+                    <a href="{{ url_for('internship_journey') }}" class="journey-card-link page-transition-link">
+                        <article class="journey-card clickable-journey-card">
+
+                            <div class="journey-card-header">
+                                <div class="journey-icon">
+                                    <i class="fa-solid fa-briefcase"></i>
+                                </div>
+
+                                <span class="journey-date">2026</span>
+                            </div>
+
+                            <h3>AI/ML Engineering Intern</h3>
+                            <h4>Codroid Hub Pvt. Ltd.</h4>
+
+                            <p>
+                                Completed a six-week AI/ML internship covering AI problem
+                                scoping, web scraping, Flask development, Power BI,
+                                machine learning, Gemini API integration and an AI-based
+                                final project.
+                            </p>
+
+                            <div class="journey-card-footer">
+                                <span class="journey-type experience-type">
+                                    Professional Experience
+                                </span>
+
+                                <span class="view-journey">
+                                    View Journey
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </span>
+                            </div>
+
+                        </article>
+                    </a>
+                </div>
+
+
+                <!-- B.Tech -->
+                <div class="journey-item">
+                    <div class="journey-dot"></div>
+
+                    <a href="{{ url_for('btech_journey') }}" class="journey-card-link page-transition-link">
+                        <article class="journey-card clickable-journey-card">
+
+                            <div class="journey-card-header">
+                                <div class="journey-icon">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </div>
+
+                                <span class="journey-date">2024 – 2028</span>
+                            </div>
+
+                            <h3>B.Tech in Computer Science Engineering</h3>
+                            <h4>JMIETI, Radaur</h4>
+
+                            <p>
+                                Currently pursuing a Bachelor of Technology in Computer
+                                Science Engineering and developing skills in AI/ML,
+                                Data Structures, Python, Java and Full-Stack Development.
+                            </p>
+
+                            <div class="journey-card-footer">
+                                <span class="journey-type education-type">
+                                    Higher Education
+                                </span>
+
+                                <span class="view-journey">
+                                    View Journey
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </span>
+                            </div>
+
+                        </article>
+                    </a>
+                </div>
+
+
+                <!-- Senior Secondary -->
+                <div class="journey-item">
+                    <div class="journey-dot"></div>
+
+                    <a href="{{ url_for('senior_secondary_journey') }}" class="journey-card-link page-transition-link">
+                        <article class="journey-card clickable-journey-card">
+
+                            <div class="journey-card-header">
+                                <div class="journey-icon">
+                                    <i class="fa-solid fa-school"></i>
+                                </div>
+
+                                <span class="journey-date">2023 – 2024</span>
+                            </div>
+
+                            <h3>Senior Secondary Education</h3>
+                            <h4>Star Way Senior Secondary School</h4>
+
+                            <p>
+                                Completed senior secondary education with a focus on
+                                science and mathematics, which strengthened my interest
+                                in technology and engineering.
+                            </p>
+
+                            <div class="journey-card-footer">
+                                <span class="journey-type education-type">
+                                    Class XII
+                                </span>
+
+                                <span class="view-journey">
+                                    View Journey
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </span>
+                            </div>
+
+                        </article>
+                    </a>
+                </div>
+
+
+                <!-- Matriculation -->
+                <div class="journey-item">
+                    <div class="journey-dot"></div>
+
+                    <a href="{{ url_for('matriculation_journey') }}" class="journey-card-link page-transition-link">
+                        <article class="journey-card clickable-journey-card">
+
+                            <div class="journey-card-header">
+                                <div class="journey-icon">
+                                    <i class="fa-solid fa-book-open"></i>
+                                </div>
+
+                                <span class="journey-date">2021 – 2022</span>
+                            </div>
+
+                            <h3>Matriculation</h3>
+                            <h4>Star Way Senior Secondary School</h4>
+
+                            <p>
+                                Completed matriculation while developing a strong
+                                foundation in science, mathematics and computer
+                                fundamentals.
+                            </p>
+
+                            <div class="journey-card-footer">
+                                <span class="journey-type education-type">
+                                    Class X
+                                </span>
+
+                                <span class="view-journey">
+                                    View Journey
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </span>
+                            </div>
+
+                        </article>
+                    </a>
+                </div>
+
+            </div>
+        </div>
     </section>
 
     <section class="skills" id="skills">
@@ -76,13 +260,13 @@ I am a B.Tech CSE student and AI/ML Engineering Intern passionate about building
         <h2 class="section-title" style="animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);">Projects</h2>
 
         <div class="grid">
-                        <div class="project-card" style="animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;">
+            <div class="project-card" style="animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;">
                 <i class="ri-code-s-slash-line"></i>
                 <h3>Web Scraping Project</h3>
                 <p>Python project using Requests and BeautifulSoup to collect data.</p>
                 <a href="https://github.com/princyx25/ai-ml-bootcamp" target="_blank">GitHub</a>
             </div>
-            
+
             <div class="project-card" style="animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;">
                 <i class="ri-car-line"></i>
                 <h3>Ride Demand Prediction</h3>
@@ -138,6 +322,7 @@ I am a B.Tech CSE student and AI/ML Engineering Intern passionate about building
     </footer>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/page_transitions.js') }}"></script>
 </body>
 
 </html>
