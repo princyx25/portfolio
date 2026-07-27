@@ -1,70 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Princy Jaat | Home</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/light_theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/premium-effects.css') }}">
 </head>
+
 <body>
 
-<header>
-    <nav class="navbar">
-        <h2 class="logo">Princy<span>Jaat</span></h2>
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Princy<span>Jaat</span></h2>
 
-        <ul class="nav-links" id="navLinks">
-            <li><a href="/">Home</a></li>
-            <li><a href="/portfolio#about">About Me</a></li>
-            <li><a href="/portfolio#skills">Skills</a></li>
-            <li><a href="/portfolio#projects">Projects</a></li>
-            <li><a href="/portfolio#contact">Contact Me</a></li>
-        </ul>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/" class="active">Home</a></li>
+                <li><a href="/portfolio#about">About Me</a></li>
+                <li><a href="/portfolio#skills">Skills</a></li>
+                <li><a href="/portfolio#projects">Projects</a></li>
+                <li><a href="/portfolio#contact">Contact Me</a></li>
+            </ul>
 
-        <i class="ri-menu-line menu-icon" onclick="toggleMenu()"></i>
-    </nav>
-</header>
+            <i class="ri-menu-line menu-icon" onclick="toggleMenu()"></i>
+        </nav>
+    </header>
 
-<script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 
-<section class="landing">
-        <div class="landing-text" style="animation: slideInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1);">
+    <div class="hero-content">
+
+        <div class="hero-left">
+
+            <div class="hero-badge">
+                👋 Hello, I'm
+            </div>
+
             <h1>
-                Hi, I'm <span class="typewriter">Princy Jaat</span>
+                <span>Princy Jaat</span>
             </h1>
 
-            <h2>
-                Computer Science Student & Web Developer
+            <h2 id="typing-text">
+                AI/ML Engineer
             </h2>
 
             <p>
-                I create modern, responsive and professional web applications using
-                Python, Flask, HTML, CSS, JavaScript and AI tools.
+                Passionate Computer Science student specializing in Artificial Intelligence,
+                Machine Learning and Full Stack Development. I build modern, interactive and AI-powered web
+                applications.
             </p>
 
-            <div class="landing-buttons">
-                <a href="/portfolio" class="btn primary">View Portfolio</a>
-                <a href="/learn-more" class="btn primary">Learn More</a>
+            <div class="hero-buttons">
+
+                <a href="/portfolio" class="btn primary">
+                    <i class="fas fa-briefcase"></i>
+                    View Portfolio
+                </a>
+
+                <a href="#journey" class="btn secondary">
+                    <i class="fas fa-graduation-cap"></i>
+                    Internship Journey
+                </a>
+
             </div>
+
         </div>
 
-        <div class="hero-image" style="animation: slideInRight 0.8s cubic-bezier(0.4, 0, 0.2, 1);">
-            <img src="{{ url_for('static', filename='images/princy7.jpeg') }}" alt="Princy Jaat" id="image">
-        </div>
-    </section>
+        <div class="hero-right">
 
-<footer class="modern-footer">
-    <div class="footer-content">
-        <p>AI Enthusiast • Full Stack Developer</p>
-        <div class="footer-social">
-            <a href="https://github.com/princyx25" target="_blank"><i class="ri-github-fill"></i></a>
-            <a href="https://www.linkedin.com/in/princy-jaat-3608a5388/" target="_blank"><i class="ri-linkedin-fill"></i></a>
-            <a href="mailto:princyjaat336@gmail.com"><i class="ri-mail-fill"></i></a>
+            <div class="hero-image-wrapper">
+
+                <img src="{{ url_for('static', filename='images/princy7.jpeg') }}">
+
+            </div>
+
         </div>
-        <p class="copyright">© 2026 All Rights Reserved</p>
+
     </div>
-</footer>
+    <script>
+        const words = [
+            "AI/ML Engineer",
+            "Problem Solver",
+            "Full Stack Developer",
+            "Python Developer"
+        ];
+
+        let i = 0;
+
+        const text = document.getElementById("typing-text");
+
+        setInterval(() => {
+
+            i = (i + 1) % words.length;
+
+            text.textContent = words[i];
+
+        }, 2200);
+// <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <script>
+    window.addEventListener("scroll", function () {
+
+    const nav = document.querySelector("header, .navbar");
+
+    if (!nav) return;
+
+    if (window.scrollY > 30) {
+        nav.classList.add("scrolled");
+    } else {
+        nav.classList.remove("scrolled");
+    }
+
+});
+    </script>
+    </script>
+
+    <footer class="modern-footer">
+        <div class="footer-content">
+            <p>AI Enthusiast • Full Stack Developer</p>
+            <div class="footer-social">
+                <a href="https://github.com/princyx25" target="_blank"><i class="ri-github-fill"></i></a>
+                <a href="https://www.linkedin.com/in/princy-jaat-3608a5388/" target="_blank"><i
+                        class="ri-linkedin-fill"></i></a>
+                <a href="mailto:princyjaat336@gmail.com"><i class="ri-mail-fill"></i></a>
+            </div>
+            <p class="copyright">© 2026 All Rights Reserved</p>
+        </div>
+    </footer>
 
 </body>
+
 </html>

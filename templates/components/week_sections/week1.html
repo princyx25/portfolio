@@ -1,100 +1,227 @@
-{% from 'components/week_social_links.html' import social_link %}
+{% from 'components/metric_card.html' import metric_card %}
 
-<section class="week-section" id="ai-project-cycle">
+<!-- =========================
+     AI PROJECT CYCLE
+========================= -->
+<section class="week-section compact-section" id="ai-project-cycle">
+
     <div class="section-heading reveal">
-        <span>AI Project Cycle</span>
-        <h2>From Problem Scoping to Continuous Improvement</h2>
+        <span class="section-label">
+            <i class="fa-solid fa-route"></i>
+            AI Project Cycle
+        </span>
+
+        <h2>Turning an idea into an AI solution</h2>
+
         <p>
-            Every successful AI project follows structured stages that turn a
-            business challenge into a measurable, deployable solution.
+            A seven-step process for planning, building and improving an AI project.
         </p>
     </div>
 
-    <div class="cycle-timeline">
+    <div class="metrics-grid reveal">
+        {{ metric_card(
+            'fa-solid fa-diagram-project',
+            '7',
+            'Project Stages',
+            'accent-blue'
+        ) }}
+
+        {{ metric_card(
+            'fa-solid fa-file-lines',
+            '2',
+            'Technical Blogs',
+            'accent-violet'
+        ) }}
+
+        {{ metric_card(
+            'fa-solid fa-bullseye',
+            '100%',
+            'Problem Focus',
+            'accent-cyan'
+        ) }}
+    </div>
+
+    <div class="ai-timeline">
         {% for stage in ai_project_cycle %}
-            <article class="cycle-card reveal">
-                <div class="cycle-step">
-                    <span>{{ loop.index }}</span>
+            <article class="ai-timeline-step reveal">
+
+                <span class="timeline-number">
+                    {{ "%02d"|format(loop.index) }}
+                </span>
+
+                <div class="ai-timeline-icon">
                     <i class="{{ stage.icon }}"></i>
                 </div>
 
-                <h3>{{ stage.title }}</h3>
-
-                <dl class="cycle-details">
-                    <div>
-                        <dt>What it means</dt>
-                        <dd>{{ stage.meaning }}</dd>
-                    </div>
-                    <div>
-                        <dt>Why it is needed</dt>
-                        <dd>{{ stage.why }}</dd>
-                    </div>
-                    <div>
-                        <dt>What happens</dt>
-                        <dd>{{ stage.process }}</dd>
-                    </div>
-                    <div>
-                        <dt>Practical example</dt>
-                        <dd>{{ stage.example }}</dd>
-                    </div>
-                    <div>
-                        <dt>Main output</dt>
-                        <dd>{{ stage.output }}</dd>
-                    </div>
-                </dl>
-            </article>
-        {% endfor %}
-    </div>
-</section>
-
-<section class="week-section" id="problem-scoping">
-    <div class="section-heading reveal">
-        <span>Problem Scoping</span>
-        <h2>Defining the AI Problem Clearly</h2>
-        <p>
-            Before building a model, I learned to answer the key questions that
-            shape a reliable AI project plan.
-        </p>
-    </div>
-
-    <div class="scoping-grid">
-        {% for item in problem_scoping %}
-            <article class="scoping-card reveal">
-                <div class="detail-icon">
-                    <i class="{{ item.icon }}"></i>
+                <div class="timeline-content">
+                    <h3>{{ stage.title }}</h3>
+                    <p>{{ stage.meaning }}</p>
                 </div>
-                <h3>{{ item.question }}</h3>
-                <p>{{ item.answer }}</p>
+
             </article>
         {% endfor %}
     </div>
+
 </section>
 
-<section class="week-section" id="blogs">
+
+<!-- =========================
+     AI VS ML VS DL
+========================= -->
+<section class="week-section compact-section" id="problem-scoping">
+
     <div class="section-heading reveal">
-        <span>Technical Blogs</span>
-        <h2>AI Backend Workflow Research</h2>
+        <span class="section-label">
+            <i class="fa-solid fa-brain"></i>
+            Core Concepts
+        </span>
+
+        <h2>AI, Machine Learning and Deep Learning</h2>
+
         <p>
-            I wrote two introductory blogs comparing modern generative AI
-            systems and their backend workflows.
+            A simple comparison of the three connected technologies.
         </p>
     </div>
 
-    <div class="resource-grid two-col">
-        {% for resource in week.resources %}
-            {% include 'components/resource_card.html' %}
-        {% endfor %}
+    <div class="comparison-grid">
+
+        <article class="comparison-card reveal">
+            <div class="comparison-icon ai-icon">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+
+            <span class="comparison-number">01</span>
+
+            <h3>Artificial Intelligence</h3>
+
+            <p>
+                Technology that enables machines to perform intelligent tasks.
+            </p>
+        </article>
+
+        <article class="comparison-card reveal">
+            <div class="comparison-icon ml-icon">
+                <i class="fa-solid fa-diagram-project"></i>
+            </div>
+
+            <span class="comparison-number">02</span>
+
+            <h3>Machine Learning</h3>
+
+            <p>
+                A branch of AI that learns useful patterns from data.
+            </p>
+        </article>
+
+        <article class="comparison-card reveal">
+            <div class="comparison-icon dl-icon">
+                <i class="fa-solid fa-network-wired"></i>
+            </div>
+
+            <span class="comparison-number">03</span>
+
+            <h3>Deep Learning</h3>
+
+            <p>
+                Advanced machine learning that uses layered neural networks.
+            </p>
+        </article>
+
     </div>
+
+    {% if problem_scoping %}
+        <div class="problem-scoping-header reveal">
+            <span>Problem Scoping Framework</span>
+
+            <h3>Important questions before building an AI project</h3>
+        </div>
+
+        <div class="problem-infographic-grid">
+            {% for item in problem_scoping %}
+                <article class="infographic-card reveal">
+
+                    <div class="infographic-icon">
+                        <i class="{{ item.icon }}"></i>
+                    </div>
+
+                    <div>
+                        <h4>{{ item.question }}</h4>
+                        <p>{{ item.answer }}</p>
+                    </div>
+
+                </article>
+            {% endfor %}
+        </div>
+    {% endif %}
+
 </section>
 
-<section class="week-section" id="week-social">
+
+<!-- =========================
+     TECHNICAL BLOGS
+========================= -->
+<section class="week-section compact-section blog-section" id="blogs">
+
     <div class="section-heading reveal">
-        <span>Share & Connect</span>
-        <h2>Week 1 Social Links</h2>
+        <span class="section-label">
+            <i class="fa-solid fa-book-open"></i>
+            Technical Blogs
+        </span>
+
+        <h2>Exploring modern AI systems</h2>
+
+        <p>
+            Technical blogs created during the first internship week.
+        </p>
     </div>
 
-    <div class="social-actions reveal">
-        {{ social_link(week.github_url, 'fa-brands fa-github', 'Week 1 GitHub repository', 'social-action-btn') }}
-        {{ social_link(week.linkedin_url, 'fa-brands fa-linkedin-in', 'Week 1 LinkedIn post', 'social-action-btn') }}
+    <div class="blogs-grid">
+
+        {% for resource in week.resources %}
+            <article class="blog-card reveal">
+
+                <div class="blog-card-top">
+
+                    <div class="blog-icon">
+                        {% if 'chatgpt' in resource.title|lower %}
+                            <i class="fa-solid fa-comments"></i>
+
+                        {% elif 'grok' in resource.title|lower %}
+                            <i class="fa-solid fa-robot"></i>
+
+                        {% elif resource.icon %}
+                            <i class="{{ resource.icon }}"></i>
+
+                        {% else %}
+                            <i class="fa-solid fa-file-pdf"></i>
+                        {% endif %}
+                    </div>
+
+                    <span class="blog-type">
+                        PDF Blog
+                    </span>
+
+                </div>
+
+                <div class="blog-content">
+                    <h3>{{ resource.title }}</h3>
+                    <p>{{ resource.description }}</p>
+                </div>
+
+                <a
+                    href="{{ url_for('static', filename=resource.path) }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="blog-button"
+                    aria-label="Read {{ resource.title }}"
+                >
+                    <span>Read Blog</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+
+            </article>
+        {% endfor %}
+
     </div>
+
 </section>

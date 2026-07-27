@@ -322,42 +322,64 @@ def scan_web_scraping_projects(app_root):
 def scan_powerbi_dashboards(app_root):
     folder = Path(app_root) / "static" / "dashboards" / "powerbi"
     image_folder = Path(app_root) / "static" / "images" / "powerbi"
+
     dashboards = []
 
-    if not folder.is_dir():
+    if not folder.exists():
         return dashboards
 
-    pdf_files = sorted(folder.glob("*.pdf"), key=lambda p: p.name.lower())
+    pdf_files = sorted(folder.glob("*.pdf"), key=lambda x: x.name.lower())
 
     for index, pdf_path in enumerate(pdf_files, start=1):
+
         stem = pdf_path.stem.strip()
-        if stem.lower() in {"power bi", "power bi dashboard"}:
-            title = f"Dashboard {index}"
-        elif re.fullmatch(r"power bi\s+\d+", stem, flags=re.IGNORECASE):
-            number = re.search(r"\d+", stem)
-            title = f"Dashboard {number.group()}" if number else f"Dashboard {index}"
+
+        if stem.lower() == "power bi":
+            title = "Dashboard 1"
+
+        elif re.fullmatch(r"power bi\s+\d+", stem, re.IGNORECASE):
+            number = re.search(r"\d+", stem).group()
+            title = f"Dashboard {number}"
+
         else:
             title = filename_to_title(pdf_path.name)
 
         preview_image = None
-        if image_folder.is_dir():
-            for ext in (".png", ".jpg", ".jpeg", ".webp"):
+
+        if image_folder.exists():
+
+            for ext in [".png", ".jpg", ".jpeg", ".webp"]:
+
                 candidate = image_folder / f"{stem}{ext}"
+
                 if candidate.exists():
                     preview_image = f"images/powerbi/{candidate.name}"
                     break
-                numbered = image_folder / f"dashboard_{index}{ext}"
-                if numbered.exists():
-                    preview_image = f"images/powerbi/{numbered.name}"
+
+                candidate = image_folder / f"dashboard_{index}{ext}"
+
+                if candidate.exists():
+                    preview_image = f"images/powerbi/{candidate.name}"
                     break
 
         dashboards.append({
+
             "title": title,
-            "domain": "Business Analytics",
+
+            "category": "Business Analytics",
+
             "description": "Interactive Power BI dashboard exported for portfolio review.",
-            "tools": ["Power BI", "DAX", "Excel/CSV", "Data Cleaning"],
-            "pdf_path": f"dashboards/powerbi/{pdf_path.name}",
-            "preview_image": preview_image,
+
+            "tools": [
+                "Power BI",
+                "DAX",
+                "Excel/CSV"
+            ],
+
+            "path": f"dashboards/powerbi/{pdf_path.name}",
+
+            "preview_image": preview_image
+
         })
 
     return dashboards
@@ -383,47 +405,97 @@ def _lookup_algorithm_meta(title):
 def scan_ml_notebooks(app_root):
     base = Path(app_root) / "static" / "notebooks" / "machine_learning"
     notebooks = []
-    html_root = Path(app_root) / "static" / "notebooks"
 
     if not base.is_dir():
         return notebooks
 
-    for category_dir in sorted(base.iterdir()):
+    for category_dir in sorted(
+        base.iterdir(),
+        key=lambda path: path.name.lower()
+    ):
         if not category_dir.is_dir():
             continue
 
         category_key = category_dir.name
-        category_label = CATEGORY_LABELS.get(category_key, filename_to_title(category_key))
 
-        ipynb_files = sorted(category_dir.glob("*.ipynb"), key=lambda p: p.name.lower())
+        category_label = CATEGORY_LABELS.get(
+            category_key,
+            filename_to_title(category_key)
+        )
 
-        for ipynb_path in ipynb_files:
-            title = filename_to_title(ipynb_path.name)
+        ipynb_files = {
+            file.stem.lower(): file
+            for file in category_dir.glob("*.ipynb")
+        }
+
+        html_files = {
+            file.stem.lower(): file
+            for file in category_dir.glob("*.html")
+        }
+
+        all_names = sorted(set(ipynb_files) | set(html_files))
+
+        for stem_key in all_names:
+            ipynb_path = ipynb_files.get(stem_key)
+            html_path = html_files.get(stem_key)
+
+            source_file = ipynb_path or html_path
+
+            if source_file is None:
+                continue
+
+            title = filename_to_title(source_file.name)
             meta = _lookup_algorithm_meta(title)
-            relative_notebook = f"notebooks/machine_learning/{category_key}/{ipynb_path.name}"
-            slug = slugify(title)
 
-            html_path = None
-            for candidate in html_root.glob("*.html"):
-                if slugify(filename_to_title(candidate.stem)) == slug:
-                    html_path = f"notebooks/{candidate.name}"
-                    break
+            notebook_relative_path = None
+            html_relative_path = None
+
+            if ipynb_path is not None:
+                notebook_relative_path = ipynb_path.relative_to(
+                    Path(app_root) / "static"
+                ).as_posix()
+
+            if html_path is not None:
+                html_relative_path = html_path.relative_to(
+                    Path(app_root) / "static"
+                ).as_posix()
 
             notebooks.append({
                 "name": title,
-                "slug": slug,
+                "slug": slugify(title),
                 "category": category_label,
                 "category_key": category_key,
                 "description": meta["description"],
                 "use_case": meta["use_case"],
                 "difficulty": meta["difficulty"],
                 "library": meta["library"],
-                "notebook_path": relative_notebook,
-                "html_path": html_path,
-                "dataset_note": "Dataset details available inside the notebook.",
+                "notebook_path": notebook_relative_path,
+                "html_path": html_relative_path,
+                "dataset_note": (
+                    "Dataset details are available inside the notebook."
+                ),
             })
 
-    return notebooks
+    return sorted(
+        notebooks,
+        key=lambda notebook: notebook["name"].lower()
+    )
+
+def scan_blogs(app_root):
+    folder = Path(app_root) / "static" / "documents" / "blogs"
+    blogs = []
+    if not folder.is_dir():
+        return blogs
+    for file_path in sorted(folder.glob("*.pdf"), key=lambda p: p.name.lower()):
+        relative_path = f"documents/blogs/{file_path.name}"
+        title = filename_to_title(file_path.name)
+        blogs.append({
+            "title": title,
+            "description": f"A technical blog about {title.lower()}.",
+            "path": relative_path,
+            "icon": "fa-solid fa-robot" if "grok" in title.lower() or "chatgpt" in title.lower() else "fa-solid fa-book-open"
+        })
+    return blogs
 
 
 def resolve_faqflow_screenshots(app_root):

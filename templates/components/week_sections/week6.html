@@ -1,202 +1,667 @@
-{% from 'components/week_social_links.html' import social_link, action_button %}
+{% set project = week.get('faqflow_project', {}) %}
 
-<section class="week-section" id="faqflow-hero">
-    <div class="section-heading reveal">
-        <span>Final Project</span>
-        <h2>{{ week.faqflow.name }}</h2>
-        <p>{{ week.faqflow.tagline }}</p>
+<!-- =====================================================
+     1. PROJECT OVERVIEW
+===================================================== -->
+<section class="week-section faqflow-overview-section" id="faqflow-overview">
+
+    <div class="faqflow-overview-card reveal">
+
+        <div class="faqflow-overview-content">
+
+            <span class="section-label">
+                <i class="fa-solid fa-robot"></i>
+                Final Internship Project
+            </span>
+
+            <h2>FAQFlow AI</h2>
+
+            <h3>AI-Powered FAQ and Customer Support Platform</h3>
+
+            <p>
+                FAQFlow AI helps businesses create an intelligent support chatbot
+                using their own company data. A company can upload FAQ files,
+                train the system and add the chatbot to its website.
+            </p>
+
+            <p>
+                The platform reduces repetitive customer-support work by answering
+                common questions instantly and storing recent customer queries for
+                future analysis.
+            </p>
+
+            <div class="faqflow-stats">
+
+                <div>
+                    <strong>01</strong>
+                    <span>Complete AI Project</span>
+                </div>
+
+                <div>
+                    <strong>3+</strong>
+                    <span>Data Formats</span>
+                </div>
+
+                <div>
+                    <strong>24/7</strong>
+                    <span>Customer Support</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="faqflow-overview-visual" aria-hidden="true">
+
+            <div class="faqflow-core">
+                <i class="fa-solid fa-comments"></i>
+            </div>
+
+            <span class="faqflow-floating-tag faq-tag-one">
+                <i class="fa-solid fa-file-csv"></i>
+                CSV Upload
+            </span>
+
+            <span class="faqflow-floating-tag faq-tag-two">
+                <i class="fa-solid fa-brain"></i>
+                AI Answers
+            </span>
+
+            <span class="faqflow-floating-tag faq-tag-three">
+                <i class="fa-solid fa-code"></i>
+                Embed Widget
+            </span>
+
+            <span class="faqflow-floating-tag faq-tag-four">
+                <i class="fa-solid fa-chart-line"></i>
+                Analytics
+            </span>
+
+        </div>
+
     </div>
 
-    <article class="showcase-card hero-showcase reveal">
-        <div class="status-row">
-            <span class="status-badge status-{{ week.faqflow.status | lower | replace(' ', '-') }}">
-                {{ week.faqflow.status }}
-            </span>
-            <span class="meta-pill">
-                <i class="fa-solid fa-bullseye"></i>
-                {{ week.faqflow.goal }}
-            </span>
-        </div>
-
-        <p>{{ week.faqflow.summary }}</p>
-
-        <div class="tech-tags">
-            {% for tech in week.faqflow.technologies %}
-                <span class="tech-tag">{{ tech }}</span>
-            {% endfor %}
-        </div>
-
-        <div class="card-actions">
-            {{ action_button(week.github_url, 'View GitHub Repository', 'fa-brands fa-github', 'action-btn primary-action') }}
-            {{ action_button(week.faqflow.live_url, 'View Live Project', 'fa-solid fa-globe') }}
-            {{ action_button(week.faqflow.docs_url, 'View Documentation', 'fa-solid fa-book') }}
-            {{ action_button(week.linkedin_url, 'View LinkedIn Post', 'fa-brands fa-linkedin-in') }}
-        </div>
-    </article>
 </section>
 
+
+<!-- =====================================================
+     2. PROBLEM SOLVED
+===================================================== -->
 <section class="week-section" id="faqflow-problem">
+
     <div class="section-heading reveal">
         <span>Problem Statement</span>
-        <h2>Why FAQFlow AI Matters</h2>
+
+        <h2>Why FAQFlow AI was created</h2>
+
+        <p>
+            Many businesses repeatedly answer the same customer questions through
+            calls, messages and emails.
+        </p>
     </div>
 
-    <div class="info-grid two-col">
-        <article class="info-card reveal">
-            <p>Companies store business information and FAQs across different files and formats.</p>
+    <div class="faqflow-problem-grid">
+
+        <article class="faqflow-problem-card reveal">
+
+            <div class="faqflow-problem-icon problem-icon">
+                <i class="fa-solid fa-circle-exclamation"></i>
+            </div>
+
+            <span>Before FAQFlow AI</span>
+
+            <h3>Manual Customer Support</h3>
+
+            <ul>
+                <li>
+                    <i class="fa-solid fa-xmark"></i>
+                    Repetitive customer questions
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-xmark"></i>
+                    Slow response time
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-xmark"></i>
+                    Support unavailable outside working hours
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-xmark"></i>
+                    Difficult to analyse customer queries
+                </li>
+            </ul>
+
         </article>
-        <article class="info-card reveal">
-            <p>Manual FAQ management takes time and becomes difficult to maintain at scale.</p>
+
+        <article class="faqflow-problem-card reveal">
+
+            <div class="faqflow-problem-icon solution-icon">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+
+            <span>With FAQFlow AI</span>
+
+            <h3>Automated AI Support</h3>
+
+            <ul>
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Instant answers from company data
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Available at any time
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Easy website chatbot integration
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Query history and analytics
+                </li>
+            </ul>
+
         </article>
-        <article class="info-card reveal">
-            <p>Traditional FAQ pages may not answer natural-language customer questions effectively.</p>
-        </article>
-        <article class="info-card reveal">
-            <p>Businesses need an embeddable AI chatbot trained on their own company information.</p>
-        </article>
+
     </div>
+
 </section>
 
-<section class="week-section" id="faqflow-users">
+
+<!-- =====================================================
+     3. APPLICATION WORKFLOW
+===================================================== -->
+<section class="week-section faqflow-workflow-section" id="faqflow-workflow">
+
     <div class="section-heading reveal">
-        <span>Target Users</span>
-        <h2>Who Benefits from FAQFlow AI</h2>
+        <span>Platform Workflow</span>
+
+        <h2>How FAQFlow AI works</h2>
+
+        <p>
+            The platform follows a simple process from company registration to
+            chatbot deployment.
+        </p>
     </div>
 
-    <div class="user-grid">
-        {% for user in week.faqflow.target_users %}
-            <span class="user-chip reveal">
-                <i class="fa-solid fa-user"></i>
-                {{ user }}
-            </span>
-        {% endfor %}
+    <div class="faqflow-workflow-grid">
+
+        <article class="faqflow-workflow-card reveal">
+            <span>01</span>
+
+            <div class="faqflow-workflow-icon">
+                <i class="fa-solid fa-building"></i>
+            </div>
+
+            <h3>Company Registration</h3>
+
+            <p>
+                A company creates an account and accesses its private dashboard.
+            </p>
+        </article>
+
+        <article class="faqflow-workflow-card reveal">
+            <span>02</span>
+
+            <div class="faqflow-workflow-icon">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+
+            <h3>Upload Business Data</h3>
+
+            <p>
+                FAQ files, CSV data, Excel sheets or text documents are uploaded.
+            </p>
+        </article>
+
+        <article class="faqflow-workflow-card reveal">
+            <span>03</span>
+
+            <div class="faqflow-workflow-icon">
+                <i class="fa-solid fa-database"></i>
+            </div>
+
+            <h3>Process and Store Data</h3>
+
+            <p>
+                Flask reads the uploaded content and stores useful FAQ information.
+            </p>
+        </article>
+
+        <article class="faqflow-workflow-card reveal">
+            <span>04</span>
+
+            <div class="faqflow-workflow-icon">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+
+            <h3>Find the Best Answer</h3>
+
+            <p>
+                The system searches the company data and selects relevant context.
+            </p>
+        </article>
+
+        <article class="faqflow-workflow-card reveal">
+            <span>05</span>
+
+            <div class="faqflow-workflow-icon">
+                <i class="fa-solid fa-message"></i>
+            </div>
+
+            <h3>Generate Response</h3>
+
+            <p>
+                The chatbot returns a clear answer based on the available knowledge.
+            </p>
+        </article>
+
+        <article class="faqflow-workflow-card reveal">
+            <span>06</span>
+
+            <div class="faqflow-workflow-icon">
+                <i class="fa-solid fa-code"></i>
+            </div>
+
+            <h3>Embed on Website</h3>
+
+            <p>
+                The generated widget code can be added to the company website.
+            </p>
+        </article>
+
     </div>
+
 </section>
 
+
+<!-- =====================================================
+     4. CORE FEATURES
+===================================================== -->
 <section class="week-section" id="faqflow-features">
+
     <div class="section-heading reveal">
-        <span>Features</span>
-        <h2>Planned Platform Capabilities</h2>
+        <span>Core Features</span>
+
+        <h2>Main capabilities of FAQFlow AI</h2>
+
         <p>
-            Feature labels reflect the current project roadmap. Update statuses
-            after inspecting
-            <code>projects/faqflow_ai/</code>.
+            These features make the platform useful for real business support.
         </p>
     </div>
 
-    <div class="feature-grid">
-        {% for feature in week.faqflow.features %}
-            <article class="feature-card reveal">
-                <span class="feature-status status-{{ feature.status | lower | replace(' ', '-') }}">
-                    {{ feature.status }}
-                </span>
-                <h3>{{ feature.name }}</h3>
-            </article>
-        {% endfor %}
+    <div class="faqflow-feature-grid">
+
+        <article class="faqflow-feature-card reveal">
+            <div class="faqflow-feature-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <h3>Secure Authentication</h3>
+
+            <p>
+                Separate registration and login system for every company account.
+            </p>
+        </article>
+
+        <article class="faqflow-feature-card reveal">
+            <div class="faqflow-feature-icon">
+                <i class="fa-solid fa-file-arrow-up"></i>
+            </div>
+
+            <h3>Multiple File Uploads</h3>
+
+            <p>
+                Supports structured business data through CSV, Excel and text files.
+            </p>
+        </article>
+
+        <article class="faqflow-feature-card reveal">
+            <div class="faqflow-feature-icon">
+                <i class="fa-solid fa-comments"></i>
+            </div>
+
+            <h3>AI FAQ Chatbot</h3>
+
+            <p>
+                Answers customer questions using the uploaded company knowledge.
+            </p>
+        </article>
+
+        <article class="faqflow-feature-card reveal">
+            <div class="faqflow-feature-icon">
+                <i class="fa-solid fa-code"></i>
+            </div>
+
+            <h3>Website Widget</h3>
+
+            <p>
+                Provides reusable embed code for adding the chatbot to another site.
+            </p>
+        </article>
+
+        <article class="faqflow-feature-card reveal">
+            <div class="faqflow-feature-icon">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+
+            <h3>Recent Query History</h3>
+
+            <p>
+                Stores customer questions and responses for future review.
+            </p>
+        </article>
+
+        <article class="faqflow-feature-card reveal">
+            <div class="faqflow-feature-icon">
+                <i class="fa-solid fa-chart-column"></i>
+            </div>
+
+            <h3>Dashboard Analytics</h3>
+
+            <p>
+                Shows useful activity statistics and frequently asked questions.
+            </p>
+        </article>
+
     </div>
+
 </section>
 
-<section class="week-section" id="faqflow-workflow">
-    <div class="section-heading reveal">
-        <span>Workflow</span>
-        <h2>How FAQFlow AI Works</h2>
-    </div>
 
-    <div class="workflow-timeline">
-        {% for step in week.faqflow.workflow %}
-            <article class="workflow-item reveal">
-                <span class="workflow-step">{{ loop.index }}</span>
-                <p>{{ step }}</p>
-            </article>
-        {% endfor %}
-    </div>
-</section>
+<!-- =====================================================
+     5. TECHNOLOGY STACK
+===================================================== -->
+<section class="week-section faqflow-tech-section" id="faqflow-technologies">
 
-<section class="week-section" id="faqflow-screenshots">
     <div class="section-heading reveal">
-        <span>Screenshots</span>
-        <h2>Application Preview</h2>
+        <span>Technology Stack</span>
+
+        <h2>Tools used to build FAQFlow AI</h2>
+
         <p>
-            Upload screenshots to
-            <code>static/images/projects/faqflow_ai/</code>
-            using the recommended filenames below.
+            The platform combines backend development, databases and AI processing.
         </p>
     </div>
 
-    <div class="screenshot-grid">
-        {% for shot in faqflow_screenshots %}
-            <article class="screenshot-card reveal">
-                {% if shot.path %}
-                    <img
-                        src="{{ url_for('static', filename=shot.path) }}"
-                        alt="{{ shot.alt }}"
-                        loading="lazy"
-                    >
+    {% set technologies = project.get(
+    'technologies',
+    [
+    'Python',
+    'Flask',
+    'SQLite',
+    'Pandas',
+    'Scikit-learn',
+    'Gemini API',
+    'HTML',
+    'CSS',
+    'JavaScript'
+    ]
+    ) %}
+
+    <div class="faqflow-tech-grid">
+
+        {% for technology in technologies %}
+
+        <article class="faqflow-tech-card reveal">
+
+            <div class="faqflow-tech-icon">
+
+                {% if technology|lower == 'python' %}
+                <i class="fa-brands fa-python"></i>
+
+                {% elif technology|lower == 'flask' %}
+                <i class="fa-solid fa-flask"></i>
+
+                {% elif 'sqlite' in technology|lower %}
+                <i class="fa-solid fa-database"></i>
+
+                {% elif 'pandas' in technology|lower %}
+                <i class="fa-solid fa-table"></i>
+
+                {% elif 'gemini' in technology|lower %}
+                <i class="fa-solid fa-brain"></i>
+
+                {% elif 'html' in technology|lower %}
+                <i class="fa-brands fa-html5"></i>
+
+                {% elif 'css' in technology|lower %}
+                <i class="fa-brands fa-css3-alt"></i>
+
+                {% elif 'javascript' in technology|lower %}
+                <i class="fa-brands fa-js"></i>
+
                 {% else %}
-                    <!-- Upload {{ shot.filename }} to static/images/projects/faqflow_ai/ -->
-                    <div class="screenshot-placeholder">
-                        <i class="fa-solid fa-image"></i>
-                        <strong>{{ shot.title }}</strong>
-                        <span>{{ shot.filename }}</span>
-                    </div>
+                <i class="fa-solid fa-cube"></i>
                 {% endif %}
-                <h3>{{ shot.title }}</h3>
-            </article>
+
+            </div>
+
+            <h3>{{ technology }}</h3>
+
+        </article>
+
         {% endfor %}
+
     </div>
+
 </section>
 
-<section class="week-section" id="faqflow-challenges">
+<!-- =====================================================
+     7. CHALLENGES AND SOLUTIONS
+===================================================== -->
+<section class="week-section faqflow-challenges-section" id="faqflow-challenges">
+
     <div class="section-heading reveal">
-        <span>Challenges & Solutions</span>
-        <h2>Engineering Decisions</h2>
+        <span>Development Challenges</span>
+
+        <h2>Important problems solved during development</h2>
+
+        <p>
+            These challenges improved my understanding of Flask, AI and data handling.
+        </p>
     </div>
 
-    <div class="challenge-grid">
-        {% for item in week.faqflow.challenges %}
-            <article class="challenge-card reveal">
-                <h3>{{ item.title }}</h3>
-                <p>{{ item.solution }}</p>
-            </article>
-        {% endfor %}
+    <div class="faqflow-challenge-grid">
+
+        <article class="faqflow-challenge-card reveal">
+            <span>01</span>
+
+            <h3>Different File Structures</h3>
+
+            <p>
+                Uploaded datasets did not always contain the same column names.
+            </p>
+
+            <div>
+                <i class="fa-solid fa-check"></i>
+                Added flexible column detection and file validation.
+            </div>
+        </article>
+
+        <article class="faqflow-challenge-card reveal">
+            <span>02</span>
+
+            <h3>Finding Relevant Answers</h3>
+
+            <p>
+                The chatbot needed to select the FAQ closest to the user’s question.
+            </p>
+
+            <div>
+                <i class="fa-solid fa-check"></i>
+                Used text similarity and relevant context selection.
+            </div>
+        </article>
+
+        <article class="faqflow-challenge-card reveal">
+            <span>03</span>
+
+            <h3>Unknown Questions</h3>
+
+            <p>
+                Some questions were not related to the company data.
+            </p>
+
+            <div>
+                <i class="fa-solid fa-check"></i>
+                Added safe fallback responses for unsupported queries.
+            </div>
+        </article>
+
+        <article class="faqflow-challenge-card reveal">
+            <span>04</span>
+
+            <h3>Website Integration</h3>
+
+            <p>
+                The chatbot needed to work when embedded on another website.
+            </p>
+
+            <div>
+                <i class="fa-solid fa-check"></i>
+                Created reusable JavaScript widget integration.
+            </div>
+        </article>
+
+        <article class="faqflow-challenge-card reveal">
+            <span>05</span>
+
+            <h3>Database Management</h3>
+
+            <p>
+                Users, FAQs, companies and queries needed organised storage.
+            </p>
+
+            <div>
+                <i class="fa-solid fa-check"></i>
+                Used structured SQLite models and relationships.
+            </div>
+        </article>
+
+        <article class="faqflow-challenge-card reveal">
+            <span>06</span>
+
+            <h3>Deployment Configuration</h3>
+
+            <p>
+                Environment variables and file paths differed after deployment.
+            </p>
+
+            <div>
+                <i class="fa-solid fa-check"></i>
+                Used secure environment configuration and production-safe paths.
+            </div>
+        </article>
+
     </div>
+
 </section>
 
-<section class="week-section" id="faqflow-result">
+
+<!-- =====================================================
+     8. LEARNING OUTCOMES
+===================================================== -->
+<section class="week-section" id="faqflow-learning">
+
     <div class="section-heading reveal">
-        <span>Final Result</span>
-        <h2>What Was Achieved</h2>
+        <span>Learning Outcomes</span>
+
+        <h2>Skills developed through FAQFlow AI</h2>
+
+        <p>
+            The final project combined everything learned during the internship.
+        </p>
     </div>
 
-    <article class="result-card reveal">
-        <p>{{ week.faqflow.result }}</p>
-    </article>
+    <div class="faqflow-learning-grid">
+
+        <article class="faqflow-learning-card reveal">
+            <span>01</span>
+            <i class="fa-solid fa-layer-group"></i>
+            <h3>Full-Stack Development</h3>
+            <p>Connecting frontend pages with Flask routes and database logic.</p>
+        </article>
+
+        <article class="faqflow-learning-card reveal">
+            <span>02</span>
+            <i class="fa-solid fa-brain"></i>
+            <h3>AI Integration</h3>
+            <p>Combining company data with AI-generated customer responses.</p>
+        </article>
+
+        <article class="faqflow-learning-card reveal">
+            <span>03</span>
+            <i class="fa-solid fa-database"></i>
+            <h3>Database Design</h3>
+            <p>Managing users, companies, FAQs and customer query records.</p>
+        </article>
+
+        <article class="faqflow-learning-card reveal">
+            <span>04</span>
+            <i class="fa-solid fa-file-arrow-up"></i>
+            <h3>File Processing</h3>
+            <p>Reading and validating CSV, Excel and text-based business files.</p>
+        </article>
+
+        <article class="faqflow-learning-card reveal">
+            <span>05</span>
+            <i class="fa-solid fa-code"></i>
+            <h3>Widget Development</h3>
+            <p>Creating reusable chatbot code for external websites.</p>
+        </article>
+
+        <article class="faqflow-learning-card reveal">
+            <span>06</span>
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <h3>Deployment</h3>
+            <p>Preparing a Flask AI application for live production hosting.</p>
+        </article>
+
+    </div>
+
 </section>
 
-<section class="week-section" id="faqflow-future">
-    <div class="section-heading reveal">
-        <span>Future Improvements</span>
-        <h2>Next Steps for FAQFlow AI</h2>
-    </div>
 
-    <div class="future-grid">
-        {% for item in week.faqflow.future_improvements %}
-            <span class="future-chip reveal">
-                <i class="fa-solid fa-arrow-trend-up"></i>
-                {{ item }}
+<!-- =====================================================
+     9. PROJECT LINKS
+===================================================== -->
+<section class="week-section faqflow-links-section" id="faqflow-links">
+
+    <a
+        href="https://faq-flow-gztg.onrender.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="faqflow-card-link reveal"
+    >
+
+        <div class="faqflow-links-card">
+
+            <span class="section-label">
+                <i class="fa-solid fa-rocket"></i>
+                Explore the Project
             </span>
-        {% endfor %}
-    </div>
-</section>
 
-<section class="week-section" id="week-social">
-    <div class="section-heading reveal">
-        <span>Share & Connect</span>
-        <h2>Week 6 Social Links</h2>
-    </div>
+            <h2>View FAQFlow AI</h2>
 
-    <div class="social-actions reveal">
-        {{ social_link(week.github_url, 'fa-brands fa-github', 'FAQFlow AI GitHub repository', 'social-action-btn') }}
-        {{ social_link(week.linkedin_url, 'fa-brands fa-linkedin-in', 'FAQFlow AI LinkedIn post', 'social-action-btn') }}
-    </div>
+            <p>
+                Click anywhere on this card to open the live FAQFlow AI project.
+            </p>
+
+            <div class="project-footer">
+                <span>Open Live Project</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </div>
+
+        </div>
+
+    </a>
+
 </section>

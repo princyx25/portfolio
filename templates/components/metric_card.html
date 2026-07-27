@@ -1,0 +1,11 @@
+{% macro metric_card(icon, value, label, accent='') %}
+<article class="metric-card reveal {{ accent }}">
+    <div class="metric-icon">
+        <i class="{{ icon }}"></i>
+    </div>
+    <div class="metric-body">
+        <strong>{{ value }}</strong>
+        <span>{{ label }}</span>
+    </div>
+</article>
+{% endmacro %}

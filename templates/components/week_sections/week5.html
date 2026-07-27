@@ -1,174 +1,735 @@
-{% from 'components/week_social_links.html' import social_link, action_button %}
+{% set project = week.get('gemini_project', {}) %}
 
-<section class="week-section" id="gemini-setup">
-    <div class="section-heading reveal">
-        <span>Gemini API Setup</span>
-        <h2>From API Key to Flask Integration</h2>
-        <p>
-            I followed a structured workflow to connect Google Gemini with a
-            Python Flask application safely.
-        </p>
-    </div>
+<!-- =====================================================
+     1. PROJECT OVERVIEW
+===================================================== -->
+<section class="week-section gemini-overview-section" id="gemini-overview">
 
-    <div class="steps-grid">
-        {% for step in gemini_setup_steps %}
-            <article class="step-card reveal">
-                <span class="step-number">{{ loop.index }}</span>
-                <p>{{ step }}</p>
-            </article>
-        {% endfor %}
-    </div>
-</section>
+    <div class="gemini-overview-card reveal">
 
-<section class="week-section" id="gemini-security">
-    <div class="section-heading reveal">
-        <span>Security First</span>
-        <h2>Protecting Sensitive API Keys</h2>
-    </div>
+        <div class="gemini-overview-content">
 
-    <article class="warning-card reveal">
-        <div class="warning-icon">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-        </div>
-        <ul>
-            {% for point in gemini_security_points %}
-                <li><i class="fa-solid fa-shield-halved"></i> {{ point }}</li>
-            {% endfor %}
-        </ul>
-    </article>
-</section>
+            <span class="section-label">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                Gemini API Project
+            </span>
 
-<section class="week-section" id="google-ai-studio">
-    <div class="section-heading reveal">
-        <span>Official Resource</span>
-        <h2>Google AI Studio</h2>
-    </div>
+            <h2>Building an AI-powered CSV Question Answering Application</h2>
 
-    <article class="external-resource-card reveal">
-        <div class="detail-icon">
-            <i class="fa-brands fa-google"></i>
-        </div>
-        <h3>Google AI Studio</h3>
-        <p>
-            Create and manage Gemini API keys from the official Google AI
-            Studio workspace.
-        </p>
-        <a
-            href="{{ google_ai_studio_url }}"
-            class="action-btn primary-action"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            Open Google AI Studio
-        </a>
-    </article>
-</section>
+            <p>
+                During Week 5, I learned how to connect the Gemini API with a
+                Flask application. The application allows users to upload a CSV
+                file, ask questions about its data and receive an AI-generated
+                response.
+            </p>
 
-<section class="week-section" id="gemini-project">
-    <div class="section-heading reveal">
-        <span>Practice Project</span>
-        <h2>CSV + Gemini Q&amp;A Flask App</h2>
-        <p>
-            Source code lives in
-            <code>projects/gemini/</code>
-            and is not exposed through static URLs.
-        </p>
-    </div>
+            <p>
+                The Flask backend reads the uploaded dataset, prepares useful
+                context and sends the user’s question to Gemini for processing.
+            </p>
 
-    <article class="showcase-card reveal">
-        <div class="showcase-header">
-            <div class="detail-icon">
-                <i class="fa-solid fa-file-csv"></i>
-            </div>
-            <div>
-                <h3>{{ week.gemini_project.title }}</h3>
-                <p>
-                    Upload a CSV, summarise it with Pandas and ask Gemini
-                    questions based on the uploaded dataset context.
-                </p>
-            </div>
-        </div>
+            <div class="gemini-overview-stats">
 
-        <div class="showcase-grid two-col">
-            <div>
-                <h4>Project Structure</h4>
-                <pre class="code-block"><code>projects/gemini/
-├── app.py
-├── requirements.txt
-├── README.md
-├── .env.example
-├── templates/
-│   └── index.html
-└── uploads/</code></pre>
-            </div>
-            <div>
-                <h4>Technologies</h4>
-                <div class="tech-tags">
-                    {% for tech in week.gemini_project.technologies %}
-                        <span class="tech-tag">{{ tech }}</span>
-                    {% endfor %}
+                <div>
+                    <strong>01</strong>
+                    <span>AI Project</span>
                 </div>
 
-                <h4>Request Flow</h4>
-                <ul class="inline-list">
-                    <li><i class="fa-solid fa-circle-check"></i> Load API key from environment variables</li>
-                    <li><i class="fa-solid fa-circle-check"></i> Summarise uploaded CSV with Pandas</li>
-                    <li><i class="fa-solid fa-circle-check"></i> Send structured prompt to Gemini API</li>
-                    <li><i class="fa-solid fa-circle-check"></i> Parse JSON response safely</li>
-                </ul>
+                <div>
+                    <strong>06+</strong>
+                    <span>Technologies</span>
+                </div>
+
+                <div>
+                    <strong>100%</strong>
+                    <span>Flask Integration</span>
+                </div>
+
             </div>
+
         </div>
 
-        <div class="code-snippet reveal">
-            <h4>Safe Environment Variable Usage</h4>
-            <pre class="code-block"><code>GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
+        <div class="gemini-overview-visual" aria-hidden="true">
 
-if not GEMINI_API_KEY:
-    return "Gemini API key was not found."</code></pre>
+            <div class="gemini-core">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+
+            <span class="gemini-floating-tag tag-python">
+                <i class="fa-brands fa-python"></i>
+                Python
+            </span>
+
+            <span class="gemini-floating-tag tag-flask">
+                <i class="fa-solid fa-flask"></i>
+                Flask
+            </span>
+
+            <span class="gemini-floating-tag tag-api">
+                <i class="fa-solid fa-plug"></i>
+                Gemini API
+            </span>
+
+            <span class="gemini-floating-tag tag-csv">
+                <i class="fa-solid fa-file-csv"></i>
+                CSV
+            </span>
+
         </div>
 
-        <div class="card-actions">
-            {{ action_button(week.gemini_project.github_url, 'View GitHub Repository', 'fa-brands fa-github', 'action-btn primary-action') }}
-            {% if week.gemini_project.readme_exists %}
-                <span class="action-btn">
-                    <i class="fa-solid fa-book"></i>
-                    README available in projects/gemini/
-                </span>
-            {% else %}
-                <span class="action-btn is-disabled" aria-disabled="true">
-                    <i class="fa-solid fa-book"></i>
-                    Documentation Coming Soon
-                </span>
-            {% endif %}
-        </div>
-    </article>
-</section>
-
-<section class="week-section" id="gemini-errors">
-    <div class="section-heading reveal">
-        <span>Troubleshooting</span>
-        <h2>Common Gemini Integration Errors</h2>
     </div>
 
-    <div class="error-grid">
-        {% for error in gemini_common_errors %}
-            <article class="error-card reveal">
-                <h3>{{ error.title }}</h3>
-                <p>{{ error.description }}</p>
+</section>
+
+
+<!-- =====================================================
+     2. APPLICATION WORKFLOW
+===================================================== -->
+<section class="week-section" id="gemini-workflow">
+
+    <div class="section-heading reveal">
+        <span>Application Workflow</span>
+
+        <h2>How the AI application processes a question</h2>
+
+        <p>
+            The application follows a clear workflow from file upload to the
+            final AI-generated answer.
+        </p>
+    </div>
+
+    <div class="gemini-workflow-grid">
+
+        <article class="gemini-workflow-step reveal">
+            <span class="workflow-step-number">01</span>
+
+            <div class="workflow-step-icon">
+                <i class="fa-solid fa-file-arrow-up"></i>
+            </div>
+
+            <h3>Upload CSV File</h3>
+
+            <p>
+                The user uploads a structured CSV dataset through the Flask interface.
+            </p>
+        </article>
+
+        <article class="gemini-workflow-step reveal">
+            <span class="workflow-step-number">02</span>
+
+            <div class="workflow-step-icon">
+                <i class="fa-solid fa-table"></i>
+            </div>
+
+            <h3>Read Dataset</h3>
+
+            <p>
+                Pandas reads the file and prepares a useful summary of the uploaded data.
+            </p>
+        </article>
+
+        <article class="gemini-workflow-step reveal">
+            <span class="workflow-step-number">03</span>
+
+            <div class="workflow-step-icon">
+                <i class="fa-solid fa-keyboard"></i>
+            </div>
+
+            <h3>Ask a Question</h3>
+
+            <p>
+                The user enters a natural-language question related to the dataset.
+            </p>
+        </article>
+
+        <article class="gemini-workflow-step reveal">
+            <span class="workflow-step-number">04</span>
+
+            <div class="workflow-step-icon">
+                <i class="fa-solid fa-code"></i>
+            </div>
+
+            <h3>Build the Prompt</h3>
+
+            <p>
+                Flask combines the dataset context and the question into a structured prompt.
+            </p>
+        </article>
+
+        <article class="gemini-workflow-step reveal">
+            <span class="workflow-step-number">05</span>
+
+            <div class="workflow-step-icon">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+
+            <h3>Gemini Processing</h3>
+
+            <p>
+                The Gemini model analyses the prompt and generates a contextual response.
+            </p>
+        </article>
+
+        <article class="gemini-workflow-step reveal">
+            <span class="workflow-step-number">06</span>
+
+            <div class="workflow-step-icon">
+                <i class="fa-solid fa-message"></i>
+            </div>
+
+            <h3>Display the Answer</h3>
+
+            <p>
+                The generated response is returned to the Flask page and shown to the user.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     3. GEMINI FEATURES
+===================================================== -->
+<section class="week-section gemini-features-section" id="gemini-features">
+
+    <div class="section-heading reveal">
+        <span>Core Features</span>
+
+        <h2>Features implemented in the Gemini application</h2>
+
+        <p>
+            The project combines AI integration, backend processing and a simple
+            user-friendly interface.
+        </p>
+    </div>
+
+    <div class="gemini-feature-grid">
+
+        <article class="gemini-feature-card reveal">
+            <div class="gemini-feature-icon">
+                <i class="fa-solid fa-file-csv"></i>
+            </div>
+
+            <h3>CSV Upload</h3>
+
+            <p>
+                Users can upload structured CSV datasets directly from the application.
+            </p>
+        </article>
+
+        <article class="gemini-feature-card reveal">
+            <div class="gemini-feature-icon">
+                <i class="fa-solid fa-comments"></i>
+            </div>
+
+            <h3>Natural-Language Questions</h3>
+
+            <p>
+                Users can ask questions in simple language instead of writing code.
+            </p>
+        </article>
+
+        <article class="gemini-feature-card reveal">
+            <div class="gemini-feature-icon">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+
+            <h3>Context-Aware Answers</h3>
+
+            <p>
+                Gemini receives dataset information so its responses remain relevant.
+            </p>
+        </article>
+
+        <article class="gemini-feature-card reveal">
+            <div class="gemini-feature-icon">
+                <i class="fa-solid fa-code-branch"></i>
+            </div>
+
+            <h3>Prompt Engineering</h3>
+
+            <p>
+                Structured prompts guide Gemini to produce clear and useful answers.
+            </p>
+        </article>
+
+        <article class="gemini-feature-card reveal">
+            <div class="gemini-feature-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+
+            <h3>Fast Response Generation</h3>
+
+            <p>
+                The API processes questions and returns answers within the same workflow.
+            </p>
+        </article>
+
+        <article class="gemini-feature-card reveal">
+            <div class="gemini-feature-icon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+
+            <h3>Error Handling</h3>
+
+            <p>
+                Friendly messages are shown when uploads or API requests fail.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     4. PROJECT SCREENSHOTS
+===================================================== -->
+<section class="week-section" id="gemini-screenshots">
+
+    <div class="section-heading reveal">
+        <span>Application Preview</span>
+
+        <h2>Gemini project interface</h2>
+
+        <p>
+            Add your real screenshots later inside
+            <code>static/images/projects/gemini/</code>.
+        </p>
+    </div>
+
+    <div class="gemini-screenshot-grid">
+
+        <article class="gemini-screenshot-card reveal">
+
+            <div class="gemini-screenshot-placeholder">
+                <i class="fa-solid fa-file-arrow-up"></i>
+
+                <span>Upload Interface</span>
+            </div>
+
+            <div class="gemini-screenshot-info">
+                <h3>CSV Upload Screen</h3>
+
+                <p>
+                    Interface used to upload and validate the dataset.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="gemini-screenshot-card reveal">
+
+            <div class="gemini-screenshot-placeholder">
+                <i class="fa-solid fa-keyboard"></i>
+
+                <span>Question Interface</span>
+            </div>
+
+            <div class="gemini-screenshot-info">
+                <h3>Question Input Screen</h3>
+
+                <p>
+                    Users enter questions related to the uploaded data.
+                </p>
+            </div>
+
+        </article>
+
+        <article class="gemini-screenshot-card reveal">
+
+            <div class="gemini-screenshot-placeholder">
+                <i class="fa-solid fa-message"></i>
+
+                <span>AI Response</span>
+            </div>
+
+            <div class="gemini-screenshot-info">
+                <h3>Generated Answer</h3>
+
+                <p>
+                    Gemini’s response is displayed in a readable format.
+                </p>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     5. PROJECT CODE STRUCTURE
+===================================================== -->
+<section class="week-section code-structure-section" id="gemini-code-structure">
+
+    <div class="section-heading reveal">
+        <span>Project Architecture</span>
+
+        <h2>Organising the Gemini Flask application</h2>
+
+        <p>
+            The application follows a simple Flask structure that separates
+            backend code, templates and uploaded files.
+        </p>
+    </div>
+
+    <div class="gemini-code-layout reveal">
+
+        <div class="code-window-header">
+            <span></span>
+            <span></span>
+            <span></span>
+
+            <strong>gemini-project</strong>
+        </div>
+
+        <div class="code-tree">
+
+            <div class="code-tree-line root-line">
+                <i class="fa-solid fa-folder-open"></i>
+                <strong>projects/gemini/</strong>
+            </div>
+
+            <div class="code-tree-line level-one">
+                <i class="fa-brands fa-python"></i>
+                <span>app.py</span>
+                <small>Flask routes and Gemini integration</small>
+            </div>
+
+            <div class="code-tree-line level-one">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>.env</span>
+                <small>Environment configuration</small>
+            </div>
+
+            <div class="code-tree-line level-one">
+                <i class="fa-solid fa-file"></i>
+                <span>.env.example</span>
+                <small>Safe configuration example</small>
+            </div>
+
+            <div class="code-tree-line level-one">
+                <i class="fa-solid fa-folder"></i>
+                <span>templates/</span>
+                <small>HTML interface files</small>
+            </div>
+
+            <div class="code-tree-line level-two">
+                <i class="fa-brands fa-html5"></i>
+                <span>index.html</span>
+                <small>Main application page</small>
+            </div>
+
+            <div class="code-tree-line level-one">
+                <i class="fa-solid fa-folder"></i>
+                <span>uploads/</span>
+                <small>Temporarily stores uploaded CSV files</small>
+            </div>
+
+            <div class="code-tree-line level-one">
+                <i class="fa-solid fa-file-code"></i>
+                <span>requirements.txt</span>
+                <small>Required Python packages</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     6. TECHNOLOGIES USED
+===================================================== -->
+<section class="week-section" id="gemini-technologies">
+
+    <div class="section-heading reveal">
+        <span>Technology Stack</span>
+
+        <h2>Tools used to build the application</h2>
+
+        <p>
+            The project combines Python web development, data processing and
+            generative AI.
+        </p>
+    </div>
+
+    <div class="gemini-tech-grid">
+
+        {% set technologies = project.get(
+            'technologies',
+            [
+                'Python',
+                'Flask',
+                'Pandas',
+                'Gemini API',
+                'Requests',
+                'HTML',
+                'CSS',
+                'JSON'
+            ]
+        ) %}
+
+        {% for technology in technologies %}
+
+            <article class="gemini-tech-card reveal">
+
+                <div class="gemini-tech-icon">
+
+                    {% if technology|lower == 'python' %}
+                        <i class="fa-brands fa-python"></i>
+
+                    {% elif technology|lower == 'flask' %}
+                        <i class="fa-solid fa-flask"></i>
+
+                    {% elif 'pandas' in technology|lower %}
+                        <i class="fa-solid fa-table"></i>
+
+                    {% elif 'gemini' in technology|lower %}
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    {% elif 'html' in technology|lower %}
+                        <i class="fa-brands fa-html5"></i>
+
+                    {% elif 'css' in technology|lower %}
+                        <i class="fa-brands fa-css3-alt"></i>
+
+                    {% elif 'json' in technology|lower %}
+                        <i class="fa-solid fa-code"></i>
+
+                    {% else %}
+                        <i class="fa-solid fa-cube"></i>
+                    {% endif %}
+
+                </div>
+
+                <h3>{{ technology }}</h3>
+
             </article>
+
         {% endfor %}
+
     </div>
+
 </section>
 
-<section class="week-section" id="week-social">
+
+<!-- =====================================================
+     7. CHALLENGES FACED
+===================================================== -->
+<section class="week-section challenges-section" id="gemini-challenges">
+
     <div class="section-heading reveal">
-        <span>Share & Connect</span>
-        <h2>Week 5 Social Links</h2>
+        <span>Development Challenges</span>
+
+        <h2>Problems solved while building the project</h2>
+
+        <p>
+            Each challenge helped me understand AI integration and Flask
+            development more clearly.
+        </p>
     </div>
 
-    <div class="social-actions reveal">
-        {{ social_link(week.github_url, 'fa-brands fa-github', 'Week 5 GitHub repository', 'social-action-btn') }}
-        {{ social_link(week.linkedin_url, 'fa-brands fa-linkedin-in', 'Week 5 LinkedIn post', 'social-action-btn') }}
+    <div class="gemini-challenge-grid">
+
+        <article class="gemini-challenge-card reveal">
+            <span class="challenge-number">01</span>
+
+            <h3>API Authentication</h3>
+
+            <p>
+                Loading the Gemini key correctly without placing it directly in
+                application code.
+            </p>
+
+            <div class="challenge-solution">
+                <i class="fa-solid fa-check"></i>
+
+                <span>
+                    Used environment variables and a separate configuration file.
+                </span>
+            </div>
+        </article>
+
+        <article class="gemini-challenge-card reveal">
+            <span class="challenge-number">02</span>
+
+            <h3>Dataset Context</h3>
+
+            <p>
+                Passing enough CSV information to Gemini without sending an
+                unnecessarily large prompt.
+            </p>
+
+            <div class="challenge-solution">
+                <i class="fa-solid fa-check"></i>
+
+                <span>
+                    Prepared a compact dataset summary using Pandas.
+                </span>
+            </div>
+        </article>
+
+        <article class="gemini-challenge-card reveal">
+            <span class="challenge-number">03</span>
+
+            <h3>Prompt Quality</h3>
+
+            <p>
+                Generic prompts sometimes produced unclear or unrelated answers.
+            </p>
+
+            <div class="challenge-solution">
+                <i class="fa-solid fa-check"></i>
+
+                <span>
+                    Added clear instructions, dataset context and the exact question.
+                </span>
+            </div>
+        </article>
+
+        <article class="gemini-challenge-card reveal">
+            <span class="challenge-number">04</span>
+
+            <h3>Response Parsing</h3>
+
+            <p>
+                API responses needed to be checked before displaying generated text.
+            </p>
+
+            <div class="challenge-solution">
+                <i class="fa-solid fa-check"></i>
+
+                <span>
+                    Added safe response extraction and fallback messages.
+                </span>
+            </div>
+        </article>
+
+        <article class="gemini-challenge-card reveal">
+            <span class="challenge-number">05</span>
+
+            <h3>File Validation</h3>
+
+            <p>
+                Users could upload an unsupported or invalid file.
+            </p>
+
+            <div class="challenge-solution">
+                <i class="fa-solid fa-check"></i>
+
+                <span>
+                    Checked file extensions and handled CSV reading errors.
+                </span>
+            </div>
+        </article>
+
+        <article class="gemini-challenge-card reveal">
+            <span class="challenge-number">06</span>
+
+            <h3>User-Friendly Errors</h3>
+
+            <p>
+                Raw technical exceptions should not appear directly in the interface.
+            </p>
+
+            <div class="challenge-solution">
+                <i class="fa-solid fa-check"></i>
+
+                <span>
+                    Returned clear messages when the API or upload process failed.
+                </span>
+            </div>
+        </article>
+
     </div>
+
+</section>
+
+
+<!-- =====================================================
+     8. WHAT I LEARNED
+===================================================== -->
+<section class="week-section learning-outcomes-section" id="gemini-learning">
+
+    <div class="section-heading reveal">
+        <span>Learning Outcomes</span>
+
+        <h2>Skills developed during Week 5</h2>
+
+        <p>
+            This project helped me understand how an AI model connects with a
+            real web application.
+        </p>
+    </div>
+
+    <div class="gemini-learning-grid">
+
+        <article class="gemini-learning-card reveal">
+            <span>01</span>
+
+            <div>
+                <i class="fa-solid fa-plug"></i>
+                <h3>API Integration</h3>
+                <p>Connecting an external AI service with a Flask backend.</p>
+            </div>
+        </article>
+
+        <article class="gemini-learning-card reveal">
+            <span>02</span>
+
+            <div>
+                <i class="fa-solid fa-pen-ruler"></i>
+                <h3>Prompt Engineering</h3>
+                <p>Creating structured prompts that generate useful responses.</p>
+            </div>
+        </article>
+
+        <article class="gemini-learning-card reveal">
+            <span>03</span>
+
+            <div>
+                <i class="fa-solid fa-file-csv"></i>
+                <h3>CSV Processing</h3>
+                <p>Reading, validating and summarising datasets with Pandas.</p>
+            </div>
+        </article>
+
+        <article class="gemini-learning-card reveal">
+            <span>04</span>
+
+            <div>
+                <i class="fa-solid fa-route"></i>
+                <h3>Flask Routing</h3>
+                <p>Handling uploads, questions and responses through Flask routes.</p>
+            </div>
+        </article>
+
+        <article class="gemini-learning-card reveal">
+            <span>05</span>
+
+            <div>
+                <i class="fa-solid fa-code"></i>
+                <h3>JSON Handling</h3>
+                <p>Reading and validating structured API response data.</p>
+            </div>
+        </article>
+
+        <article class="gemini-learning-card reveal">
+            <span>06</span>
+
+            <div>
+                <i class="fa-solid fa-bug-slash"></i>
+                <h3>Error Handling</h3>
+                <p>Managing API, upload and network failures safely.</p>
+            </div>
+        </article>
+
+    </div>
+
 </section>

@@ -1,130 +1,118 @@
-{% from 'components/week_social_links.html' import social_link, action_button %}
+<section class="week-section compact-section" id="powerbi-gallery">
 
-<section class="week-section" id="flask-learning">
     <div class="section-heading reveal">
-        <span>Flask Fundamentals</span>
-        <h2>Building Web Applications with Python</h2>
+        <span class="section-label">
+            <i class="fa-solid fa-chart-column"></i>
+            Power BI Gallery
+        </span>
+
+        <h2>Power BI Dashboards</h2>
+
         <p>
-            I learned how Flask connects routes, templates, static assets and
-            forms into a complete web application.
+            Click any dashboard card to open its complete PDF.
         </p>
     </div>
 
-    <div class="learning-grid">
-        {% for item in flask_learning %}
-            <article class="learning-card reveal">
-                <div class="detail-icon">
-                    <i class="{{ item.icon }}"></i>
+    {% set powerbi_dashboards = [
+        {
+            "title": "HR Analytics Dashboard ",
+            "domain": "Business Analytics",
+            "description": "Interactive Power BI dashboard created for data analysis and portfolio presentation.",
+            "tools": ["Power BI", "DAX", "Excel/CSV"],
+            "pdf_path": "dashboards/powerbi/Power BI 2.pdf"
+        },
+        {
+            "title": "Hospital Management Dashboard",
+            "domain": "Data Analytics",
+            "description": "Professional dashboard showing important insights through charts, KPIs and visual reports.",
+            "tools": ["Power BI", "DAX", "Data Cleaning"],
+            "pdf_path": "dashboards/powerbi/Power BI 3.pdf"
+        },
+        {
+            "title": "Student Performance Dashboard",
+            "domain": "Performance Analysis",
+            "description": "Dashboard designed to present key performance indicators and business trends clearly.",
+            "tools": ["Power BI", "DAX", "Excel/CSV"],
+            "pdf_path": "dashboards/powerbi/Power BI 4.pdf"
+        },
+        {
+            "title": "E-Commerce Sales Dashboard ",
+            "domain": "Reporting",
+            "description": "Visual report created to simplify complex data and support better decision-making.",
+            "tools": ["Power BI", "Charts", "Data Modelling"],
+            "pdf_path": "dashboards/powerbi/Power BI 5.pdf"
+        },
+        {
+            "title": "Banking Analytics Dashboard",
+            "domain": "Data Visualization",
+            "description": "A professional Power BI dashboard containing interactive visuals and useful business insights.",
+            "tools": ["Power BI", "DAX", "Analytics"],
+            "pdf_path": "dashboards/powerbi/Power BI 6.pdf"
+        },
+        {
+            "title": "Retail Sales Dashboard",
+            "domain": "Dashboard Project",
+            "description": "Complete Power BI dashboard project created using cleaned datasets and interactive visuals.",
+            "tools": ["Power BI", "Excel", "Data Analysis"],
+            "pdf_path": "dashboards/powerbi/Power BI.pdf"
+        }
+    ] %}
+
+    <div class="dashboard-grid-simple">
+
+        {% for dashboard in powerbi_dashboards %}
+
+            <a
+                href="{{ url_for('static', filename=dashboard['pdf_path']) }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="dashboard-card-simple reveal"
+                aria-label="Open {{ dashboard['title'] }}"
+            >
+
+                <div class="dashboard-card-top-simple">
+
+                    <div class="dashboard-main-icon">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+
+                    <span class="dashboard-number">
+                        {{ "%02d"|format(loop.index) }}
+                    </span>
+
                 </div>
-                <h3>{{ item.title }}</h3>
-                <p>{{ item.description }}</p>
-            </article>
-        {% endfor %}
-    </div>
-</section>
 
-<section class="week-section" id="portfolio-project">
-    <div class="section-heading reveal">
-        <span>Portfolio Project</span>
-        <h2>Personal Flask Portfolio Website</h2>
-    </div>
+                <div class="dashboard-card-title-row">
 
-    <article class="showcase-card reveal">
-        <div class="showcase-header">
-            <div class="detail-icon">
-                <i class="fa-solid fa-briefcase"></i>
-            </div>
-            <div>
-                <h3>{{ week.portfolio_project.title }}</h3>
-                <p>{{ week.portfolio_project.purpose }}</p>
-            </div>
-        </div>
+                    <h3>{{ dashboard['title'] }}</h3>
 
-        <div class="showcase-grid">
-            <div>
-                <h4>Technologies</h4>
-                <div class="tech-tags">
-                    {% for tech in week.portfolio_project.technologies %}
-                        <span class="tech-tag">{{ tech }}</span>
-                    {% endfor %}
+                    <span class="dashboard-category-simple">
+                        {{ dashboard['domain'] }}
+                    </span>
+
                 </div>
-            </div>
-            <div>
-                <h4>Main Sections</h4>
-                <ul class="inline-list">
-                    {% for section in week.portfolio_project.sections %}
-                        <li><i class="fa-solid fa-circle-check"></i> {{ section }}</li>
-                    {% endfor %}
-                </ul>
-            </div>
-            <div>
-                <h4>Design</h4>
-                <p>Responsive layout with dark navy, blue and purple portfolio theme.</p>
-            </div>
-        </div>
 
-        <div class="card-actions">
-            {{ action_button(week.portfolio_project.live_url, 'View Live Project', 'fa-solid fa-globe', 'action-btn primary-action') }}
-            {{ action_button(week.portfolio_project.github_url, 'View GitHub', 'fa-brands fa-github') }}
-            <a href="{{ url_for('portfolio') }}" class="action-btn page-transition-link">
-                <i class="fa-solid fa-arrow-right"></i>
-                Open Portfolio
+                <p>
+                    {{ dashboard['description'] }}
+                </p>
+
+                <div class="dashboard-tools-simple">
+
+                    {% for tool in dashboard['tools'][:3] %}
+                        <span>{{ tool }}</span>
+                    {% endfor %}
+
+                </div>
+
+                <div class="dashboard-open-simple">
+                    <span>View Dashboard</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+
             </a>
-        </div>
-    </article>
-</section>
 
-<section class="week-section" id="data-cleaning">
-    <div class="section-heading reveal">
-        <span>Data Cleaning</span>
-        <h2>Preparing Data for Power BI</h2>
-    </div>
-
-    <div class="workflow-grid">
-        {% for step in data_cleaning_steps %}
-            <article class="workflow-card reveal">
-                <div class="workflow-step">{{ loop.index }}</div>
-                <div class="detail-icon">
-                    <i class="{{ step.icon }}"></i>
-                </div>
-                <h3>{{ step.title }}</h3>
-                <p>{{ step.description }}</p>
-            </article>
         {% endfor %}
-    </div>
-</section>
 
-<section class="week-section" id="powerbi-gallery">
-    <div class="section-heading reveal">
-        <span>Power BI Dashboards</span>
-        <h2>Interactive Dashboard Gallery</h2>
-        <p>
-            Dashboard PDFs are scanned automatically from
-            <code>static/dashboards/powerbi/</code>.
-            Optional preview images can be added to
-            <code>static/images/powerbi/</code>.
-        </p>
     </div>
 
-    {% if powerbi_dashboards %}
-        <div class="dashboard-grid">
-            {% for dashboard in powerbi_dashboards %}
-                {% include 'components/dashboard_card.html' %}
-            {% endfor %}
-        </div>
-    {% else %}
-        {% include 'components/empty_state.html' %}
-    {% endif %}
-</section>
-
-<section class="week-section" id="week-social">
-    <div class="section-heading reveal">
-        <span>Share & Connect</span>
-        <h2>Week 3 Social Links</h2>
-    </div>
-
-    <div class="social-actions reveal">
-        {{ social_link(week.github_url, 'fa-brands fa-github', 'Week 3 GitHub repository', 'social-action-btn') }}
-        {{ social_link(week.linkedin_url, 'fa-brands fa-linkedin-in', 'Week 3 LinkedIn post', 'social-action-btn') }}
-    </div>
 </section>

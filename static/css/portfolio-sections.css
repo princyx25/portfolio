@@ -1,0 +1,687 @@
+/* =====================================================
+   PORTFOLIO SECTIONS
+===================================================== */
+
+.about,
+.skills,
+.projects,
+.cert-showcase-section,
+.contact{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.about::before,
+.skills::before,
+.projects::before,
+.cert-showcase-section::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:350px;
+    height:350px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        rgba(37,99,235,.08),
+        transparent 70%
+    );
+
+    top:-120px;
+    right:-120px;
+
+    pointer-events:none;
+
+}
+
+.about::after,
+.projects::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:280px;
+    height:280px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        rgba(124,58,237,.08),
+        transparent 70%
+    );
+
+    left:-100px;
+    bottom:-100px;
+
+    pointer-events:none;
+
+}
+
+/* ==========================================
+   SECTION TITLE
+========================================== */
+
+.section-title{
+
+    position:relative;
+
+    text-align:center;
+
+    margin-bottom:65px;
+
+    font-size:2.8rem;
+
+    font-weight:800;
+
+    color:#0f172a;
+
+}
+
+.section-title::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:-18px;
+
+    transform:translateX(-50%);
+
+    width:90px;
+
+    height:5px;
+
+    border-radius:20px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #2563eb,
+        #7c3aed
+    );
+
+}
+
+/* ==========================================
+   ABOUT
+========================================== */
+
+.about{
+
+    max-width:1100px;
+
+    margin:auto;
+
+}
+
+.about p{
+
+    max-width:850px;
+
+    margin:auto;
+
+    text-align:center;
+
+    line-height:2;
+
+    color:#64748b;
+
+    font-size:1.08rem;
+
+}
+
+/* ==========================================
+   GRID
+========================================== */
+
+.grid{
+
+    display:grid;
+
+    gap:32px;
+
+}
+
+/* ==========================================
+   COMMON CARD
+========================================== */
+
+.card,
+.project-card,
+.cert-showcase-card{
+
+    border-radius:22px;
+
+    transition:.35s;
+
+}
+
+.card:hover,
+.project-card:hover,
+.cert-showcase-card:hover{
+
+    transform:translateY(-8px);
+
+}
+/* =========================================
+   ATTRACTIVE PROJECT CARDS
+========================================= */
+
+.projects .grid,
+.projects-grid,
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:28px;
+    align-items:stretch;
+}
+
+.project-card{
+    position:relative;
+    min-height:420px;
+    padding:34px 28px 30px;
+    border-radius:26px;
+    overflow:hidden;
+
+    background:
+        radial-gradient(circle at top right,
+            rgba(99,102,241,.13),
+            transparent 34%),
+        linear-gradient(145deg,#ffffff,#f8fbff);
+
+    border:1px solid rgba(37,99,235,.12);
+
+    box-shadow:
+        0 15px 40px rgba(15,23,42,.08);
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+
+    text-align:center;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
+
+/* Remove the old unwanted shine/line */
+.project-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:5px;
+
+    background:linear-gradient(
+        90deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    transform:none;
+}
+
+/* Soft decorative circle */
+.project-card::after{
+    content:"";
+    position:absolute;
+    width:160px;
+    height:160px;
+    top:-85px;
+    right:-85px;
+    border-radius:50%;
+    background:rgba(99,102,241,.07);
+    pointer-events:none;
+}
+
+.project-card:hover{
+    transform:translateY(-10px);
+
+    border-color:rgba(79,70,229,.3);
+
+    box-shadow:
+        0 28px 60px rgba(37,99,235,.16);
+}
+
+/* Project icon */
+.project-card > i,
+.project-card .project-icon{
+    width:76px;
+    height:76px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin:10px auto 28px;
+
+    border-radius:22px;
+
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+
+    font-size:30px;
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    box-shadow:
+        0 14px 30px rgba(79,70,229,.25);
+
+    transform:rotate(-5deg);
+
+    transition:.35s ease;
+}
+
+.project-card:hover > i,
+.project-card:hover .project-icon{
+    transform:rotate(0deg) scale(1.08);
+}
+
+.project-card h3{
+    min-height:64px;
+    margin:0 0 14px;
+
+    color:#0f172a;
+
+    font-size:1.55rem;
+    line-height:1.3;
+    font-weight:800;
+}
+
+.project-card p{
+    min-height:86px;
+    margin:0 0 26px;
+
+    color:#64748b;
+
+    font-size:1rem;
+    line-height:1.7;
+}
+
+/* Keep every button at the bottom */
+.project-card a{
+    margin-top:auto;
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    min-width:125px;
+
+    padding:13px 24px;
+
+    border-radius:14px;
+
+    color:#ffffff !important;
+    text-decoration:none;
+
+    font-size:.95rem;
+    font-weight:700;
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #4f46e5
+    );
+
+    box-shadow:
+        0 12px 25px rgba(37,99,235,.2);
+
+    transition:.3s ease;
+}
+
+.project-card a:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 17px 32px rgba(37,99,235,.3);
+}
+
+/* Responsive */
+@media(max-width:1000px){
+    .projects .grid,
+    .projects-grid,
+    .project-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:650px){
+    .projects .grid,
+    .projects-grid,
+    .project-grid{
+        grid-template-columns:1fr;
+    }
+
+    .project-card{
+        min-height:auto;
+    }
+
+    .project-card h3,
+    .project-card p{
+        min-height:auto;
+    }
+}
+/* =========================================
+   ATTRACTIVE CERTIFICATES SECTION
+========================================= */
+
+.cert-showcase-section{
+    position:relative;
+    padding:90px 7%;
+    overflow:hidden;
+
+    background:
+        radial-gradient(circle at top left,
+            rgba(56,189,248,.12),
+            transparent 30%),
+        radial-gradient(circle at top right,
+            rgba(124,58,237,.12),
+            transparent 32%),
+        linear-gradient(180deg,#f8fbff,#f3f7ff);
+}
+
+/* Small heading */
+.cert-showcase-heading > span{
+    display:inline-block;
+    padding:8px 18px;
+    margin-bottom:18px;
+
+    border-radius:999px;
+
+    color:#2563eb;
+
+    background:rgba(37,99,235,.08);
+    border:1px solid rgba(37,99,235,.14);
+
+    font-size:.82rem;
+    font-weight:800;
+    letter-spacing:.14em;
+}
+
+/* Main heading */
+.cert-showcase-heading h2{
+    max-width:950px;
+    margin:0 auto 18px;
+
+    font-size:clamp(3rem,6vw,5.2rem);
+    line-height:1.05;
+    font-weight:900;
+
+    background:linear-gradient(
+        90deg,
+        #0ea5e9,
+        #3b82f6,
+        #6366f1,
+        #8b5cf6
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+}
+
+/* Subtitle */
+.cert-showcase-heading p{
+    color:#64748b;
+    font-size:1.08rem;
+    line-height:1.7;
+}
+
+/* Cards grid */
+.cert-showcase-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:28px;
+
+    max-width:1250px;
+    margin:55px auto 0;
+}
+
+/* Card */
+.cert-showcase-card{
+    position:relative;
+    min-height:390px;
+    padding:30px;
+
+    border-radius:26px;
+    overflow:hidden;
+
+    color:inherit;
+    text-decoration:none;
+
+    background:
+        radial-gradient(circle at top right,
+            rgba(99,102,241,.10),
+            transparent 35%),
+        rgba(255,255,255,.96);
+
+    border:1px solid rgba(37,99,235,.12);
+
+    box-shadow:
+        0 16px 40px rgba(15,23,42,.08);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
+
+/* Colored top line */
+.cert-showcase-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:5px;
+
+    background:linear-gradient(
+        90deg,
+        #0ea5e9,
+        #2563eb,
+        #7c3aed
+    );
+}
+
+/* Decorative circle */
+.cert-showcase-card::after{
+    content:"";
+    position:absolute;
+
+    width:170px;
+    height:170px;
+
+    top:-95px;
+    right:-95px;
+
+    border-radius:50%;
+
+    background:rgba(99,102,241,.06);
+
+    pointer-events:none;
+}
+
+.cert-showcase-card:hover{
+    transform:translateY(-10px);
+
+    border-color:rgba(79,70,229,.28);
+
+    box-shadow:
+        0 28px 60px rgba(37,99,235,.15);
+}
+
+/* Card header */
+.cert-card-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    margin-bottom:25px;
+}
+
+/* Icon */
+.cert-card-icon{
+    width:68px;
+    height:68px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:20px;
+
+    color:#ffffff;
+    font-size:28px;
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    box-shadow:
+        0 14px 30px rgba(79,70,229,.25);
+
+    transition:.35s ease;
+}
+
+.cert-showcase-card:hover .cert-card-icon{
+    transform:rotate(-5deg) scale(1.07);
+}
+
+/* Year */
+.cert-card-year{
+    padding:9px 16px;
+
+    border-radius:999px;
+
+    color:#2563eb;
+
+    background:#eff6ff;
+    border:1px solid #bfdbfe;
+
+    font-size:.9rem;
+    font-weight:800;
+}
+
+/* Category */
+.cert-card-category{
+    display:inline-block;
+
+    margin-bottom:18px;
+    padding:8px 16px;
+
+    border-radius:999px;
+
+    color:#1d4ed8;
+
+    background:linear-gradient(
+        90deg,
+        #eff6ff,
+        #eef2ff
+    );
+
+    font-size:.82rem;
+    font-weight:800;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+}
+
+/* Card title */
+.cert-showcase-card h3{
+    margin-bottom:12px;
+
+    color:#0f172a;
+
+    font-size:1.55rem;
+    line-height:1.3;
+    font-weight:850;
+}
+
+/* Issuer */
+.cert-card-issuer{
+    margin-bottom:16px;
+
+    color:#2563eb;
+
+    font-size:1rem;
+    font-weight:700;
+}
+
+/* Description */
+.cert-card-description{
+    margin-bottom:24px;
+
+    color:#64748b;
+
+    font-size:.98rem;
+    line-height:1.75;
+}
+
+/* Bottom action */
+.cert-card-action{
+    margin-top:auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    color:#2563eb;
+
+    font-size:.95rem;
+    font-weight:800;
+}
+
+.cert-card-action i{
+    transition:transform .3s ease;
+}
+
+.cert-showcase-card:hover .cert-card-action i{
+    transform:translateX(6px);
+}
+
+/* Responsive */
+@media(max-width:1050px){
+    .cert-showcase-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:680px){
+    .cert-showcase-section{
+        padding:70px 20px;
+    }
+
+    .cert-showcase-grid{
+        grid-template-columns:1fr;
+    }
+
+    .cert-showcase-heading h2{
+        font-size:2.7rem;
+    }
+
+    .cert-showcase-card{
+        min-height:auto;
+    }
+}

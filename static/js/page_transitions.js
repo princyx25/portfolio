@@ -19,34 +19,5 @@ document.addEventListener("DOMContentLoaded", function () {
         observer.observe(element);
     });
 
-    const transitionLinks = document.querySelectorAll(
-        ".transition-back, .page-transition-link"
-    );
-
-    transitionLinks.forEach(function (link) {
-        link.addEventListener("click", function (event) {
-            const destination = this.href;
-
-            if (
-                !destination ||
-                this.target === "_blank" ||
-                event.ctrlKey ||
-                event.metaKey
-            ) {
-                return;
-            }
-
-            event.preventDefault();
-
-            document.body.classList.add("page-leaving");
-
-            setTimeout(function () {
-                window.location.href = destination;
-            }, 330);
-        });
-    });
-});
-
-window.addEventListener("pageshow", function () {
-    document.body.classList.remove("page-leaving");
+    /* Page exit transitions handled globally by premium-effects.js */
 });

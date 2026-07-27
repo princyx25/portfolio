@@ -1,33 +1,73 @@
-{% from 'components/week_social_links.html' import static_link %}
-
 <article
     class="notebook-card reveal"
-    data-name="{{ notebook.name | lower }}"
+    data-name="{{ notebook.name|lower }}"
     data-category="{{ notebook.category_key }}"
-    data-difficulty="{{ notebook.difficulty | lower }}"
 >
-    <div class="notebook-card-top">
-        <span class="category-badge">{{ notebook.category }}</span>
-        <span class="difficulty-badge difficulty-{{ notebook.difficulty | lower }}">
+
+    <div class="notebook-card-header">
+
+        <span class="notebook-category-badge">
+            <i class="fa-solid fa-tag"></i>
+            {{ notebook.category }}
+        </span>
+
+        <span class="notebook-difficulty-badge">
+            <i class="fa-solid fa-signal"></i>
             {{ notebook.difficulty }}
         </span>
+
     </div>
 
     <h3>{{ notebook.name }}</h3>
-    <p>{{ notebook.description }}</p>
 
-    <ul class="notebook-meta">
-        <li><i class="fa-solid fa-bullseye"></i> {{ notebook.use_case }}</li>
-        <li><i class="fa-solid fa-cube"></i> {{ notebook.library }}</li>
-        <li><i class="fa-solid fa-table"></i> {{ notebook.dataset_note }}</li>
-    </ul>
+    <div class="notebook-meta">
 
-    <div class="card-actions">
-        {{ static_link(notebook.notebook_path, 'Open Notebook', 'fa-solid fa-book-open') }}
-        {{ static_link(notebook.notebook_path, 'Download Notebook', 'fa-solid fa-download', css_class='action-btn', download=true) }}
+        <span>
+            <i class="fa-solid fa-bullseye"></i>
+            {{ notebook.use_case }}
+        </span>
+
+        <span>
+            <i class="fa-solid fa-cube"></i>
+            {{ notebook.library }}
+        </span>
+
+    </div>
+
+    <p class="notebook-description">
+        {{ notebook.description }}
+    </p>
+
+    <div class="notebook-actions">
 
         {% if notebook.html_path %}
-            {{ static_link(notebook.html_path, 'View HTML', 'fa-solid fa-code') }}
+            <a
+                href="{{ url_for('static', filename=notebook.html_path) }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="notebook-open-button"
+            >
+                <i class="fa-solid fa-book-open"></i>
+                Open Notebook
+            </a>
+        {% else %}
+            <span class="notebook-open-button notebook-button-disabled">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                Preview Unavailable
+            </span>
         {% endif %}
+
+        {% if notebook.notebook_path %}
+            <a
+                href="{{ url_for('static', filename=notebook.notebook_path) }}"
+                download
+                class="notebook-download-button"
+            >
+                <i class="fa-solid fa-download"></i>
+                Download
+            </a>
+        {% endif %}
+
     </div>
+
 </article>

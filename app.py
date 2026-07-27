@@ -1,9 +1,11 @@
 import csv
 import os
 from io import StringIO
+from pathlib import Path
 
 import pandas as pd
-from flask import Flask, abort, flash, redirect, render_template, request, send_from_directory
+from flask import Flask, abort, flash, redirect, render_template, request, send_from_directory, send_file, jsonify
+
 
 from internship_data import (
     AI_PROJECT_CYCLE,
@@ -18,6 +20,7 @@ from internship_data import (
     PROFILE_GITHUB,
     PROFILE_LINKEDIN,
     resolve_faqflow_screenshots,
+    scan_blogs,
     scan_ml_notebooks,
     scan_powerbi_dashboards,
     scan_web_scraping_projects,
@@ -39,6 +42,54 @@ fetch_nasa_data = safe_import('scrapers.nasa_scraper', 'fetch_nasa_data')
 
 app = Flask(__name__)
 app.secret_key = 'your-secret-key-here-change-in-production'
+
+WEEK_TEXT_FIELDS = (
+    "title",
+    "subtitle",
+    "description",
+    "icon",
+    "achievement",
+    "github_url",
+    "linkedin_url",
+)
+WEEK_LIST_FIELDS = (
+    "topics",
+    "activities",
+    "skills",
+    "resources",
+    "projects",
+    "images",
+    "documents",
+    "sections",
+)
+
+
+def normalize_week_entry(week_data):
+    defaults = {
+        "title": "",
+        "subtitle": "",
+        "description": "",
+        "icon": "fa-solid fa-calendar-week",
+        "achievement": "",
+        "github_url": "",
+        "linkedin_url": "",
+    }
+    defaults.update(week_data)
+
+    for field in WEEK_TEXT_FIELDS:
+        value = defaults.get(field)
+        defaults[field] = value if isinstance(value, str) else ""
+
+    for field in WEEK_LIST_FIELDS:
+        value = defaults.get(field)
+        if value is None:
+            defaults[field] = []
+        elif isinstance(value, list):
+            defaults[field] = value
+        else:
+            defaults[field] = [value]
+
+    return defaults
 
 # Global variables to store last fetched data for CSV download
 last_crypto_data = []
@@ -371,6 +422,11 @@ def internship_week_detail(week_number):
     powerbi_dashboards = scan_powerbi_dashboards(app.root_path)
     ml_notebooks = scan_ml_notebooks(app.root_path)
     faqflow_screenshots = resolve_faqflow_screenshots(app.root_path)
+    blogs = scan_blogs(app.root_path)
+
+    # SEO meta tags data
+    meta_title = f"Internship Week {week_number} — {week['title']} | Princy Jaat Portfolio"
+    meta_description = week['description']
 
     return render_template(
         "internship_week_detail.html",
@@ -391,6 +447,9 @@ def internship_week_detail(week_number):
         gemini_common_errors=GEMINI_COMMON_ERRORS,
         google_ai_studio_url=GOOGLE_AI_STUDIO_URL,
         faqflow_screenshots=faqflow_screenshots,
+        blogs=blogs,
+        meta_title=meta_title,
+        meta_description=meta_description,
     )
 
 
@@ -453,11 +512,109 @@ INTERNSHIP_WEEKS = {
                 "icon": "fa-brands fa-openai",
             },
         ],
+        "ai_intro": {
+            "what_is_ai": "Artificial Intelligence is the simulation of human intelligence in machines that are programmed to think, learn, and solve problems.",
+            "why_ai": "AI automates repetitive tasks, provides data-driven insights, enables personalized experiences, and solves complex problems at scale.",
+            "applications": [
+                "Virtual Assistants (Siri, Alexa)",
+                "Recommendation Systems (Netflix, Spotify)",
+                "Image Recognition (Medical Imaging, Self-Driving Cars)",
+                "Natural Language Processing (Chatbots, Translation)",
+                "Predictive Analytics (Stock Market, Healthcare)",
+            ],
+            "ai_ml_dl": {
+                "ai": "The broad concept of machines mimicking human intelligence.",
+                "ml": "A subset of AI that uses algorithms to learn from data.",
+                "dl": "A subset of ML that uses neural networks with multiple layers.",
+            },
+        },
+        "project_cycle": [
+            {
+                "number": 1,
+                "title": "Problem Scoping",
+                "icon": "fa-solid fa-bullseye",
+                "meaning": "Define the business problem and translate it into a measurable AI goal.",
+                "importance": "Clear scoping prevents building the wrong solution and wasted effort.",
+                "process": "Identify stakeholders, constraints, success metrics and required data.",
+                "example": "A retailer wants to predict which customers may churn within 30 days.",
+                "output": "Problem statement, goals, constraints and data requirements document.",
+            },
+            {
+                "number": 2,
+                "title": "Data Acquisition",
+                "icon": "fa-solid fa-database",
+                "meaning": "Collect the raw data needed to train or evaluate an AI solution.",
+                "importance": "Models cannot learn without relevant, accessible and legally usable data.",
+                "process": "Gather data from databases, APIs, files, sensors or web sources.",
+                "example": "Download customer transaction logs and support ticket history as CSV files.",
+                "output": "Raw datasets stored in a usable format such as CSV, JSON or a database.",
+            },
+            {
+                "number": 3,
+                "title": "Data Exploration",
+                "icon": "fa-solid fa-magnifying-glass-chart",
+                "meaning": "Understand patterns, quality issues and relationships inside the data.",
+                "importance": "Exploration reveals missing values, outliers and features worth modelling.",
+                "process": "Use summary statistics, visualisations and domain checks.",
+                "example": "Plot monthly churn rate and inspect missing values in customer age.",
+                "output": "Exploratory analysis report and cleaned dataset plan.",
+            },
+            {
+                "number": 4,
+                "title": "Modelling",
+                "icon": "fa-solid fa-gears",
+                "meaning": "Train an algorithm that learns patterns from the prepared data.",
+                "importance": "The model converts historical patterns into predictions or decisions.",
+                "process": "Select features, split data, train models and tune parameters.",
+                "example": "Train a random forest classifier on past churn labels.",
+                "output": "Trained model ready for evaluation.",
+            },
+            {
+                "number": 5,
+                "title": "Evaluation",
+                "icon": "fa-solid fa-chart-line",
+                "meaning": "Measure how well the model performs on unseen data.",
+                "importance": "Evaluation confirms whether the solution meets the business goal.",
+                "process": "Use metrics such as accuracy, precision, recall, RMSE or F1-score.",
+                "example": "Compare precision and recall for churn prediction on a test set.",
+                "output": "Evaluation report with chosen metrics and model comparison.",
+            },
+            {
+                "number": 6,
+                "title": "Deployment or Implementation",
+                "icon": "fa-solid fa-rocket",
+                "meaning": "Integrate the model into a real application or workflow.",
+                "importance": "Value is created only when users can access the AI solution reliably.",
+                "process": "Build APIs, dashboards or embedded features and monitor usage.",
+                "example": "Deploy a Flask endpoint that returns churn risk for a customer ID.",
+                "output": "Live AI feature, dashboard or automated workflow.",
+            },
+            {
+                "number": 7,
+                "title": "Feedback and Improvement",
+                "icon": "fa-solid fa-arrows-rotate",
+                "meaning": "Collect user feedback and retrain or refine the solution over time.",
+                "importance": "Real-world data changes, so models must be monitored and improved.",
+                "process": "Track errors, gather feedback, refresh data and re-evaluate performance.",
+                "example": "Retrain the churn model quarterly with new customer activity data.",
+                "output": "Updated model version and improvement roadmap.",
+            },
+        ],
+        "problem_scoping_example": {
+            "title": "Student Dropout Prediction System (Example)",
+            "stakeholders": ["School Administration", "Teachers", "Students", "Parents"],
+            "problem": "Identifying students at risk of dropping out early to provide timely support.",
+            "location": "Academic institution with student performance and attendance data.",
+            "reason": "Reducing dropout rates improves student outcomes and institutional performance.",
+            "goal": "Predict dropout risk with at least 80% accuracy one semester in advance.",
+            "constraints": ["Limited historical data", "Privacy regulations on student data", "Budget constraints"],
+            "required_data": ["Attendance records", "Grades", "Demographic information", "Engagement metrics"],
+        },
     },
 
     2: {
         "title": "Web Scraping and Data Collection",
-        "subtitle": "Collecting and Structuring Web Data",
+        "subtitle": "Static, Dynamic and API Scraping",
         "icon": "fa-solid fa-spider",
         "description": (
             "In the second week, I learned how to collect publicly available "
@@ -480,11 +637,16 @@ INTERNSHIP_WEEKS = {
             "Created GitHub repositories and pushed project files.",
         ],
         "skills": [
-            "Beautiful Soup",
+            "Python",
             "Requests",
+            "Beautiful Soup",
+            "Selenium",
             "Pandas",
+            "JSON",
+            "HTML Parsing",
+            "CSV",
+            "Git",
             "GitHub",
-            "Data Collection",
         ],
         "achievement": (
             "Created multiple structured datasets by scraping information from "
@@ -493,71 +655,184 @@ INTERNSHIP_WEEKS = {
         "duration": "Week 2 of 6 — Codroid Hub AI/ML Internship",
         "github_url": "UPDATE_WEEK_2_GITHUB_URL",
         "linkedin_url": "UPDATE_WEEK_2_LINKEDIN_URL",
-        "intro": (
-            "Web scraping is the process of collecting structured information "
-            "from websites and APIs. During this week I learned how to inspect "
-            "HTML, automate browsers, call public APIs, clean data with Pandas "
-            "and export results into reusable CSV files."
-        ),
+        "scraping_intro": {
+            "what_is_scraping": "Web scraping is the automated process of extracting data from websites.",
+            "why_scraping": "It allows collecting large amounts of structured data from the web for analysis, research, or applications.",
+            "scraping_vs_api": "APIs are official, structured, and rate-limited; scraping is unofficial, flexible, but must respect robots.txt and terms of service.",
+            "why_cleaning": "Scraped data often has missing values, duplicates, or inconsistent formats that need to be fixed before use.",
+            "responsible_use": [
+                "Follow website robots.txt and terms of service",
+                "Avoid collecting private or personal data",
+                "Respect rate limits to not overload servers",
+                "Use official APIs when available",
+                "Identify your scraper with a user-agent",
+            ],
+        },
+        "scraping_categories": [
+            {
+                "id": "static",
+                "title": "Static Web Scraping",
+                "icon": "fa-solid fa-code",
+                "description": "Extract data from websites that don't require JavaScript to render content.",
+                "tools": ["Requests", "Beautiful Soup", "lxml"],
+                "topics": ["HTML parsing", "CSS selectors", "XPath", "Pandas for data storage"],
+            },
+            {
+                "id": "dynamic",
+                "title": "Dynamic Web Scraping",
+                "icon": "fa-solid fa-window-maximize",
+                "description": "Extract data from websites that use JavaScript to load content dynamically.",
+                "tools": ["Selenium", "Playwright", "Chrome DevTools Protocol"],
+                "topics": ["Browser automation", "Waiting for elements", "Scrolling", "Clicking buttons"],
+            },
+            {
+                "id": "api",
+                "title": "API Scraping",
+                "icon": "fa-solid fa-cloud-arrow-down",
+                "description": "Collect structured data from public APIs (the recommended way when available).",
+                "tools": ["Requests", "JSON", "Pandas"],
+                "topics": ["API endpoints", "Authentication", "Rate limiting", "Pagination"],
+            },
+        ],
+        "workflow": [
+            {
+                "step": 1,
+                "title": "Select Website or API",
+                "icon": "fa-solid fa-search",
+                "description": "Choose a target source and check if an API is available first.",
+            },
+            {
+                "step": 2,
+                "title": "Inspect Page or Endpoint",
+                "icon": "fa-solid fa-code-compare",
+                "description": "Use browser dev tools or API docs to understand the structure.",
+            },
+            {
+                "step": 3,
+                "title": "Send Request or Automate Browser",
+                "icon": "fa-solid fa-paper-plane",
+                "description": "Fetch the HTML or API response containing your data.",
+            },
+            {
+                "step": 4,
+                "title": "Extract Required Data",
+                "icon": "fa-solid fa-filter",
+                "description": "Parse and extract the specific information you need.",
+            },
+            {
+                "step": 5,
+                "title": "Clean the Data",
+                "icon": "fa-solid fa-broom",
+                "description": "Handle missing values, duplicates, and inconsistent formats.",
+            },
+            {
+                "step": 6,
+                "title": "Store in DataFrame",
+                "icon": "fa-solid fa-table",
+                "description": "Organize the cleaned data into a structured format.",
+            },
+            {
+                "step": 7,
+                "title": "Export to CSV",
+                "icon": "fa-solid fa-file-csv",
+                "description": "Save the final dataset for future use.",
+            },
+            {
+                "step": 8,
+                "title": "Upload to GitHub",
+                "icon": "fa-brands fa-github",
+                "description": "Version control and share your work.",
+            },
+        ],
     },
 
     3: {
-        "title": "Flask, Portfolio and Power BI",
-        "subtitle": "Web Development and Data Visualisation",
-        "icon": "fa-solid fa-laptop-code",
+    "title": "Flask, Portfolio and Power BI",
+    "subtitle": "Web Development, Data Cleaning and Dashboard Design",
+    "icon": "fa-solid fa-chart-column",
+
+    "description": (
+        "During the third week, I learned Flask fundamentals, created my "
+        "portfolio website, cleaned datasets using Pandas and designed "
+        "interactive Power BI dashboards."
+    ),
+
+    "topics": [
+        "Flask Application Setup",
+        "Flask Routes",
+        "Jinja Templates",
+        "Static Files",
+        "HTML and CSS Integration",
+        "Portfolio Development",
+        "Data Cleaning",
+        "Power BI Dashboards",
+    ],
+
+    "activities": [
+        "Created and ran a Flask web application.",
+        "Built routes and connected HTML templates.",
+        "Managed CSS, JavaScript and images through the static folder.",
+        "Developed a responsive Flask portfolio.",
+        "Cleaned datasets using Pandas.",
+        "Created professional dashboards in Power BI.",
+    ],
+
+    "skills": [
+        "Flask",
+        "Python",
+        "Jinja",
+        "HTML",
+        "CSS",
+        "Pandas",
+        "Data Cleaning",
+        "Power BI",
+    ],
+
+    "achievement": (
+        "Built a responsive Flask portfolio and created multiple "
+        "Power BI dashboards from cleaned datasets."
+    ),
+
+    "duration": "Week 3 of 6 — Codroid Hub AI/ML Internship",
+
+    "github_url": "https://github.com/princyx25",
+
+    "linkedin_url": (
+        "https://www.linkedin.com/in/"
+        "princy-jaat-3608a5388/"
+    ),
+
+    "portfolio_project": {
+        "title": "Personal Portfolio Website",
         "description": (
-            "The third week focused on building web applications with Flask "
-            "and presenting data through interactive Power BI dashboards."
+            "A responsive portfolio website developed using Flask, "
+            "HTML, CSS and JavaScript to showcase my education, "
+            "projects, skills and internship journey."
         ),
-        "topics": [
-            "Flask Fundamentals",
-            "Routes and Templates",
-            "Jinja Templating",
-            "HTML and CSS Integration",
-            "Power BI",
-            "Data Cleaning",
-        ],
-        "activities": [
-            "Created Flask routes and rendered HTML templates.",
-            "Connected CSS and static files with Flask.",
-            "Built and deployed my personal portfolio website.",
-            "Cleaned datasets before visualisation.",
-            "Created charts, measures and dashboards in Power BI.",
-        ],
-        "skills": [
+
+        "technologies": [
+            "Python",
             "Flask",
-            "Jinja",
             "HTML",
             "CSS",
-            "Power BI",
-            "Data Cleaning",
+            "JavaScript",
+            "Jinja",
         ],
-        "achievement": (
-            "Built a responsive Flask portfolio and created a professional "
-            "Power BI dashboard from a cleaned dataset."
-        ),
-        "duration": "Week 3 of 6 — Codroid Hub AI/ML Internship",
-        "github_url": "UPDATE_WEEK_3_GITHUB_URL",
-        "linkedin_url": "UPDATE_WEEK_3_LINKEDIN_URL",
-        "portfolio_project": {
-            "title": "Personal Flask Portfolio",
-            "purpose": (
-                "A responsive portfolio website showcasing my education, "
-                "internship journey, web scraping projects, machine learning "
-                "work and AI integrations."
-            ),
-            "technologies": ["Python", "Flask", "Jinja", "HTML", "CSS", "JavaScript"],
-            "sections": [
-                "About Me",
-                "Skills",
-                "Projects",
-                "Journey",
-                "Contact",
-            ],
-            "live_url": "",
-            "github_url": PROFILE_GITHUB,
-        },
+
+        "features": [
+            "Responsive portfolio layout",
+            "Project showcase",
+            "Internship journey",
+            "Education journey",
+            "Contact section",
+            "Smooth page transitions",
+        ],
+
+        "github_url": "https://github.com/princyx25",
+
+        "live_url": "https://portfolio-i1lq.onrender.com",
     },
+},
 
     4: {
         "title": "Machine Learning Algorithms",
@@ -800,6 +1075,41 @@ INTERNSHIP_WEEKS = {
         },
     },
 }
+
+# Normalize all week entries
+INTERNSHIP_WEEKS = {
+    week_number: normalize_week_entry(week_data)
+    for week_number, week_data in INTERNSHIP_WEEKS.items()
+}
+import os
+from flask import send_from_directory
+
+
+@app.route("/certificate/<path:filename>")
+def certificate_file(filename):
+    certificate_folder = os.path.join(
+        app.root_path,
+        "static",
+        "certificates"
+    )
+
+    return send_from_directory(
+        certificate_folder,
+        filename,
+        as_attachment=False
+    )
+
+@app.route("/debug-static")
+def debug_static():
+    cert_folder = os.path.join(app.static_folder, "certificates")
+
+    return jsonify({
+        "app_root": app.root_path,
+        "static_folder": app.static_folder,
+        "cert_folder": cert_folder,
+        "folder_exists": os.path.exists(cert_folder),
+        "files": os.listdir(cert_folder) if os.path.exists(cert_folder) else []
+    })
 
 if __name__ == "__main__":
     app.run(debug=True)

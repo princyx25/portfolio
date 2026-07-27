@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
@@ -9,6 +10,10 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/light_theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/portfolio-sections.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/premium-effects.css') }}">
+
 </head>
 
 <body>
@@ -29,7 +34,7 @@
         </nav>
     </header>
 
-    <section class="hero" id="home">
+    <section class="hero portfolio-hero" id="home">
         <div class="hero-text" style="animation: slideInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1);">
             <div class="hero-greeting">Hi, I'm</div>
             <h1 class="typewriter">Princy Jaat</h1>
@@ -40,14 +45,24 @@
                 solutions.
             </p>
 
-            <div class="buttons">
-                <a href="/learn-more" class="btn primary">View Projects</a>
-                <a href="https://github.com/princyx25" target="_blank" class="btn primary">Visit GitHub</a>
+            <div class="hero-buttons">
+
+                <a href="#projects" class="btn primary portfolio-hero-button magnetic-button">
+                    <i class="fa-solid fa-briefcase"></i>
+                    View Projects
+                </a>
+
+                <a href="https://github.com/princyx25" target="_blank" rel="noopener noreferrer"
+                    class="btn secondary portfolio-hero-button magnetic-button">
+                    <i class="fa-brands fa-github"></i>
+                    Visit GitHub
+                </a>
+
             </div>
         </div>
 
-        <div class="hero-image" style="animation: slideInRight 0.8s cubic-bezier(0.4, 0, 0.2, 1);">
-            <img src="{{ url_for('static', filename='images/princy6.png') }}" alt="Princy Jaat" id="image">
+        <div class="hero-image floating-image">
+            <img src="{{ url_for('static', filename='images/princy6.png') }}" alt="Princy Jaat">
         </div>
     </section>
 
@@ -282,6 +297,219 @@
 
         </div>
     </section>
+    <!-- =====================================================
+ CERTIFICATES & ACHIEVEMENTS
+
+===================================================== -->
+    <section class="cert-showcase-section" id="achievements">
+
+        <div class="cert-showcase-heading">
+            <span>Achievements</span>
+
+            <h2>Certificates & Achievements</h2>
+
+            <p>
+                Click any certificate card to open the certificate.
+            </p>
+        </div>
+
+        <div class="cert-showcase-grid">
+
+            <!-- 1. AI/ML Internship -->
+            <a href="{{ url_for('static', filename='documents/certificates/aiml_internship_certificate.pdf') }}"
+                target="_blank" rel="noopener noreferrer" class="cert-showcase-card">
+                <div class="cert-card-header">
+                    <div class="cert-card-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <span class="cert-card-year">2026</span>
+                </div>
+
+                <span class="cert-card-category">Internship</span>
+
+                <h3>AI/ML Internship</h3>
+
+                <p class="cert-card-issuer">
+                    <i class="fa-solid fa-building"></i>
+                    Codroid Hub Pvt. Ltd.
+                </p>
+
+                <p class="cert-card-description">
+                    Successfully completed a six-week AI/ML internship covering
+                    Python, machine learning, Flask and AI integration.
+                </p>
+
+                <div class="cert-card-action">
+                    <span>View Certificate</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </a>
+
+
+            <!-- 2. Bootcamp Coordinator -->
+            <a href="{{ url_for('static', filename='documents/certificates/bootcamp_coordinator.pdf') }}"
+                target="_blank" rel="noopener noreferrer" class="cert-showcase-card">
+                <div class="cert-card-header">
+                    <div class="cert-card-icon">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+
+                    <span class="cert-card-year">2026</span>
+                </div>
+
+                <span class="cert-card-category">Leadership</span>
+
+                <h3>Bootcamp Coordinator</h3>
+
+                <p class="cert-card-issuer">
+                    <i class="fa-solid fa-award"></i>
+                    Bootcamp Programme
+                </p>
+
+                <p class="cert-card-description">
+                    Recognised for coordinating bootcamp activities and supporting
+                    participants throughout the programme.
+                </p>
+
+                <div class="cert-card-action">
+                    <span>View Certificate</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </a>
+
+
+            <!-- 3. Google Quiz -->
+            <a href="{{ url_for('static', filename='documents/certificates/google_quiz.pdf') }}" target="_blank"
+                rel="noopener noreferrer" class="cert-showcase-card">
+                <div class="cert-card-header">
+                    <div class="cert-card-icon">
+                        <i class="fa-brands fa-google"></i>
+                    </div>
+
+                    <span class="cert-card-year">2026</span>
+                </div>
+
+                <span class="cert-card-category">Quiz</span>
+
+                <h3>Google Quiz Certificate</h3>
+
+                <p class="cert-card-issuer">
+                    <i class="fa-solid fa-medal"></i>
+                    Google
+                </p>
+
+                <p class="cert-card-description">
+                    Successfully completed the Google knowledge assessment and
+                    demonstrated an understanding of modern technology concepts.
+                </p>
+
+                <div class="cert-card-action">
+                    <span>View Certificate</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </a>
+
+
+            <!-- 4. Hackathon Certificate -->
+            <a href="{{ url_for('static', filename='documents/certificates/hackathon_certificate.pdf') }}"
+                target="_blank" rel="noopener noreferrer" class="cert-showcase-card">
+                <div class="cert-card-header">
+                    <div class="cert-card-icon">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+
+                    <span class="cert-card-year">2026</span>
+                </div>
+
+                <span class="cert-card-category">Hackathon</span>
+
+                <h3>Hackathon Certificate</h3>
+
+                <p class="cert-card-issuer">
+                    <i class="fa-solid fa-trophy"></i>
+                    Hackathon Event
+                </p>
+
+                <p class="cert-card-description">
+                    Participated in a technical hackathon and worked with a team
+                    to develop an innovative software solution.
+                </p>
+
+                <div class="cert-card-action">
+                    <span>View Certificate</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </a>
+
+
+            <!-- 5. Internal Hackathon -->
+            <a href="{{ url_for('static', filename='documents/certificates/internal_hackathon.pdf') }}" target="_blank"
+                rel="noopener noreferrer" class="cert-showcase-card">
+                <div class="cert-card-header">
+                    <div class="cert-card-icon">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+
+                    <span class="cert-card-year">2026</span>
+                </div>
+
+                <span class="cert-card-category">College Hackathon</span>
+
+                <h3>Internal Hackathon</h3>
+
+                <p class="cert-card-issuer">
+                    <i class="fa-solid fa-school"></i>
+                    College Event
+                </p>
+
+                <p class="cert-card-description">
+                    Participated in an internal college hackathon and presented
+                    a practical technology-based project.
+                </p>
+
+                <div class="cert-card-action">
+                    <span>View Certificate</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </a>
+
+
+            <!-- 6. National-Level Hackathon -->
+
+            <a href="{{ url_for('static', filename='documents/certificates/Nationallevel_hackathon.pdf') }}"
+                target="_blank" rel="noopener noreferrer" class="cert-showcase-card">
+                <div class="cert-card-header">
+                    <div class="cert-card-icon">
+                        <i class="fa-solid fa-ranking-star"></i>
+                    </div>
+
+                    <span class="cert-card-year">2026</span>
+                </div>
+
+                <span class="cert-card-category">National Level</span>
+
+                <h3>National-Level Hackathon</h3>
+
+                <p class="cert-card-issuer">
+                    <i class="fa-solid fa-trophy"></i>
+                    National Hackathon
+                </p>
+
+                <p class="cert-card-description">
+                    Earned recognition at a national-level hackathon while competing
+                    with teams from different institutions.
+                </p>
+
+                <div class="cert-card-action">
+                    <span>View Certificate</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </a>
+
+        </div>
+
+    </section>
 
     <section class="contact" id="contact">
         <h2 class="section-title" style="animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);">Contact Me</h2>
@@ -323,6 +551,12 @@
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
     <script src="{{ url_for('static', filename='js/page_transitions.js') }}"></script>
+    <script>
+        window.addEventListener("scroll", () => {
+            document.querySelector("header")
+                .classList.toggle("scrolled", window.scrollY > 30);
+        });
+    </script>
 </body>
 
 </html>

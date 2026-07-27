@@ -1,0 +1,149 @@
+/* ===========================================
+   LIGHT PROFESSIONAL THEME
+=========================================== */
+
+:root{
+
+    --primary:#2563eb;
+    --secondary:#7c3aed;
+    --accent:#06b6d4;
+
+    --bg:#f8fbff;
+    --surface:#ffffff;
+
+    --text:#111827;
+    --text-light:#64748b;
+
+    --border:#e5e7eb;
+
+    --shadow-sm:0 8px 20px rgba(0,0,0,.05);
+    --shadow-md:0 15px 40px rgba(0,0,0,.08);
+    --shadow-lg:0 25px 60px rgba(37,99,235,.12);
+
+    --radius:22px;
+
+}
+
+body{
+
+    background:linear-gradient(
+        180deg,
+        #ffffff,
+        #f8fbff,
+        #f2f7ff
+    );
+
+    color:var(--text);
+
+}
+header{
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(255,255,255,.75);
+    border-bottom:1px solid rgba(0,0,0,.06);
+}
+
+/* SECTION */
+
+section{
+
+    position:relative;
+
+}
+
+/* CARD */
+
+.card,
+.project-card,
+.journey-card,
+.cert-showcase-card,
+.contact-box{
+
+    background:rgba(255,255,255,.95);
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow-sm);
+
+    backdrop-filter:blur(20px);
+
+}
+
+/* HOVER */
+
+.card:hover,
+.project-card:hover,
+.journey-card:hover,
+.cert-showcase-card:hover{
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+/* BUTTON */
+
+.btn.primary{
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+}
+
+.btn.secondary{
+
+    background:white;
+
+}
+
+/* TEXT */
+
+.section-title{
+
+    color:var(--text);
+
+}
+
+p{
+
+    color:var(--text-light);
+
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+
+    width:9px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#eef3ff;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#2563eb;
+
+    border-radius:50px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#1d4ed8;
+
+}
+.btn{
+    transition:.35s ease;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(37,99,235,.25);
+}
