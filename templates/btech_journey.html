@@ -16,6 +16,10 @@
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/education_journey.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/light_theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for(
+          'static',
+          filename='css/journey_memories.css'
+      ) }}">
 </head>
 
 <body>
@@ -150,6 +154,87 @@
 
                 </div>
             </section>
+            <!-- =====================================================
+     MY MEMORIES SECTION
+===================================================== -->
+
+            <section class="memories-section" id="memories">
+
+                <div class="memories-heading">
+
+                    <span class="memories-label">
+                        <i class="fa-solid fa-camera-retro"></i>
+                        MY MEMORIES
+                    </span>
+
+                    <h2>Moments From My B.Tech Journey</h2>
+
+                    <p>
+                        A collection of special moments, achievements, events and
+                        experiences from my college journey.
+                    </p>
+
+                </div>
+
+                {% if memories %}
+
+                <div class="memories-grid">
+
+                    {% for memory in memories %}
+
+                    <article class="memory-card" data-index="{{ loop.index0 }}">
+
+                        <button type="button" class="memory-open-button" aria-label="Open {{ memory.caption }}">
+
+                           <img
+    src="{{ url_for(
+        'static',
+        filename=memory_folder + '/' + memory.filename
+    ) }}"
+    alt="{{ memory.caption }}"
+    loading="lazy">
+
+                            <div class="memory-overlay">
+
+                                <div class="memory-content">
+
+                                    <h3>{{ memory.caption }}</h3>
+
+                                    <span>
+                                        <i class="fa-solid fa-expand"></i>
+                                        View Memory
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </button>
+
+                    </article>
+
+                    {% endfor %}
+
+                </div>
+
+                {% else %}
+
+                <div class="memories-empty">
+
+                    <i class="fa-regular fa-images"></i>
+
+                    <h3>No memories added yet</h3>
+
+                    <p>
+                        Add images inside
+                        <code>static/images/memories/btech/</code>
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+            </section>
 
             <section class="reflection">
                 <div class="reflection-card reveal">
@@ -175,7 +260,63 @@
     </div>
 
     <script src="{{ url_for('static', filename='js/page_transitions.js') }}"></script>
+    <div class="memory-lightbox" id="memoryLightbox" aria-hidden="true">
 
+        <button type="button" class="memory-lightbox-close" id="memoryLightboxClose" aria-label="Close memory">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+        <button type="button" class="memory-lightbox-nav memory-lightbox-prev" id="memoryLightboxPrev"
+            aria-label="Previous memory">
+
+            <i class="fa-solid fa-chevron-left"></i>
+
+        </button>
+
+        <div class="memory-lightbox-content">
+
+            <img id="memoryLightboxImage" src="" alt="Selected memory">
+
+            <div class="memory-lightbox-info">
+                <h3 id="memoryLightboxCaption"></h3>
+                <span id="memoryLightboxCounter"></span>
+            </div>
+
+        </div>
+
+        <button type="button" class="memory-lightbox-nav memory-lightbox-next" id="memoryLightboxNext"
+            aria-label="Next memory">
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+        </button>
+
+    </div>
+<script>
+    window.PAGE_MEMORIES = [
+        {% for memory in memories %}
+        {
+            src: "{{ url_for(
+                'static',
+                filename=memory_folder + '/' + memory.filename
+            ) }}",
+            caption: {{ memory.caption|tojson }}
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ];
+</script>
+
+<script src="{{ url_for(
+    'static',
+    filename='js/journey_memories.js'
+) }}"></script>
+   
+    <script src="{{ url_for(
+    'static',
+    filename='js/journey_memories.js'
+) }}"></script>
 </body>
 
 </html>

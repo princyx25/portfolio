@@ -69,19 +69,21 @@ body {
   justify-content: space-between;
   min-height: 76px;
   padding: 0 8%;
-  background: rgba(5, 11, 27, 0.82);
-  border-bottom: 1px solid rgba(96, 165, 250, 0.15);
-  backdrop-filter: blur(var(--glass-blur));
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+  backdrop-filter: blur(10px);
+  color: #0f172a;
 }
 
 .brand {
   font-size: 24px;
   font-weight: 800;
   letter-spacing: -0.5px;
+  color: #0f172a;
 }
 
 .brand span {
-  color: #60a5fa;
+  color: #2563eb;
 }
 
 .back-button {
@@ -89,9 +91,9 @@ body {
   align-items: center;
   gap: 8px;
   padding: 10px 16px;
-  color: #dbeafe;
-  background: rgba(59, 130, 246, 0.12);
-  border: 1px solid rgba(96, 165, 250, 0.28);
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(37, 99, 235, 0.12);
   border-radius: 30px;
   font-size: 13px;
   font-weight: 700;
@@ -101,8 +103,8 @@ body {
 
 .back-button:hover {
   transform: translateX(-3px);
-  background: rgba(59, 130, 246, 0.2);
-  border-color: rgba(96, 165, 250, 0.4);
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.25);
 }
 
 /* Hero */
@@ -136,10 +138,10 @@ body {
 .hero-content h1 {
   max-width: 750px;
   margin: 22px 0 10px;
-  font-size: clamp(38px, 5.5vw, 68px);
+  font-size: clamp(33px, 5vw, 58px);
   line-height: 1.05;
   letter-spacing: -1.8px;
-  background: linear-gradient(135deg, #f8fafc 0%, #93c5fd 60%, #a78bfa 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #1e40af 45%, #6d28d9 100%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -147,13 +149,13 @@ body {
 
 .hero-content h2 {
   margin-bottom: 20px;
-  color: #60a5fa;
+  color: #1e3a8a;
   font-size: clamp(18px, 2.3vw, 26px);
 }
 
 .hero-content p {
   max-width: 650px;
-  color: var(--text-light);
+  color: #4b5563;
   font-size: 17px;
   line-height: 1.8;
 }
@@ -4614,9 +4616,10 @@ body {
 .topic-card,
 .activity-card,
 .content-card {
-    background: linear-gradient(145deg, #172554, #1e293b) !important;
-    border: 1px solid rgba(96, 165, 250, 0.22) !important;
-    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(37, 99, 235, 0.12) !important;
+    color: #0f172a !important;
 }
 
 .learning-card h2,
@@ -4631,8 +4634,8 @@ body {
 .activity-card h3,
 .content-card h2,
 .content-card h3 {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
 }
 
 .learning-card p,
@@ -4653,8 +4656,8 @@ body {
 .content-card p,
 .content-card li,
 .content-card span {
-    color: #dbeafe !important;
-    -webkit-text-fill-color: #dbeafe !important;
+    color: #4b5563 !important;
+    -webkit-text-fill-color: #4b5563 !important;
 }
 
 /* Card icons */
@@ -4671,8 +4674,8 @@ body {
 .topic-card i,
 .activity-card i,
 .content-card i {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
+    color: #2563eb !important;
+    -webkit-text-fill-color: #2563eb !important;
 }
 
 /* Links inside dark cards */
@@ -4683,8 +4686,8 @@ body {
 .topic-card a,
 .activity-card a,
 .content-card a {
-    color: #93c5fd !important;
-    -webkit-text-fill-color: #93c5fd !important;
+    color: #2563eb !important;
+    -webkit-text-fill-color: #2563eb !important;
 }
 
 .learning-card a:hover,
@@ -4693,8 +4696,8 @@ body {
 .topic-card a:hover,
 .activity-card a:hover,
 .content-card a:hover {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
+    color: #1e40af !important;
+    -webkit-text-fill-color: #1e40af !important;
 }
 
 /* Buttons */
@@ -4731,10 +4734,12 @@ body {
 .back-button,
 .back-btn,
 .back-to-journey {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
 
-    background: #52698f !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    border: 1px solid rgba(37, 99, 235, 0.15) !important;
+    backdrop-filter: blur(10px) !important;
 }
 
 /* Prevent faded page text */
@@ -4855,11 +4860,12 @@ body.week-detail-page .week-logo .logo-last {
 /* Back button */
 
 body.week-detail-page .week-header-nav a {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
 
-    background: #52698f !important;
-    border: 1px solid transparent !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    border: 1px solid rgba(37, 99, 235, 0.12) !important;
+    backdrop-filter: blur(10px) !important;
 
     text-decoration: none !important;
 }
@@ -4868,7 +4874,8 @@ body.week-detail-page .week-header-nav a:hover {
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
 
-    background: #3f5578 !important;
+    background: #2563eb !important;
+    border-color: #2563eb !important;
 }
 
 /* --------------------------------------------------
@@ -4897,10 +4904,9 @@ body.week-detail-page .week-hero .hero-content h1 {
 
     background: linear-gradient(
         110deg,
-        #2563eb 0%,
-        #3b82f6 40%,
-        #7c3aed 75%,
-        #8b5cf6 100%
+        #0f172a 0%,
+        #1e40af 45%,
+        #6d28d9 100%
     ) !important;
 
     -webkit-background-clip: text !important;
@@ -4940,18 +4946,15 @@ body.week-detail-page .week-number-circle {
     position: relative !important;
     overflow: visible !important;
 
-    color: #ffffff !important;
+    color: #0f172a !important;
 
-    background: linear-gradient(
-        145deg,
-        #1e3a68,
-        #111c33
-    ) !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(10px) !important;
 
-    border: 1px solid rgba(96, 165, 250, 0.45) !important;
+    border: 1px solid rgba(37, 99, 235, 0.15) !important;
 
     box-shadow:
-        0 20px 55px rgba(37, 99, 235, 0.18),
+        0 20px 55px rgba(15, 23, 42, 0.08),
         0 0 0 14px rgba(59, 130, 246, 0.055) !important;
 }
 
@@ -5108,15 +5111,12 @@ body.week-detail-page #week-learning .details-grid {
 /* Exact card class from HTML */
 
 body.week-detail-page #week-learning .detail-card {
-    color: #ffffff !important;
+    color: #0f172a !important;
 
-    background: linear-gradient(
-        145deg,
-        #1e3157,
-        #111c33
-    ) !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(10px) !important;
 
-    border: 1px solid rgba(96, 165, 250, 0.2) !important;
+    border: 1px solid rgba(37, 99, 235, 0.12) !important;
 
     opacity: 1 !important;
 }
@@ -5126,8 +5126,8 @@ body.week-detail-page #week-learning .detail-card {
 body.week-detail-page #week-learning .detail-card h2,
 body.week-detail-page #week-learning .detail-card h3,
 body.week-detail-page #week-learning .detail-card h4 {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
 
     background: none !important;
     opacity: 1 !important;
@@ -5138,8 +5138,8 @@ body.week-detail-page #week-learning .detail-card h4 {
 body.week-detail-page #week-learning .detail-card p,
 body.week-detail-page #week-learning .detail-card li,
 body.week-detail-page #week-learning .detail-card span {
-    color: #dbeafe !important;
-    -webkit-text-fill-color: #dbeafe !important;
+    color: #4b5563 !important;
+    -webkit-text-fill-color: #4b5563 !important;
 
     opacity: 1 !important;
 }
@@ -5147,14 +5147,14 @@ body.week-detail-page #week-learning .detail-card span {
 /* List check icons and markers */
 
 body.week-detail-page #week-learning .detail-card li::marker {
-    color: #4ade80 !important;
+    color: #22c55e !important;
 }
 
 body.week-detail-page #week-learning .detail-card li i,
 body.week-detail-page #week-learning .detail-card .fa-check,
 body.week-detail-page #week-learning .detail-card .fa-circle-check {
-    color: #4ade80 !important;
-    -webkit-text-fill-color: #4ade80 !important;
+    color: #22c55e !important;
+    -webkit-text-fill-color: #22c55e !important;
 }
 
 /* Card icon box */
@@ -5193,15 +5193,12 @@ body.week-detail-page #ai-project-cycle .ai-timeline {
 /* Timeline cards */
 
 body.week-detail-page #ai-project-cycle .ai-timeline > * {
-    color: #ffffff !important;
+    color: #0f172a !important;
 
-    background: linear-gradient(
-        145deg,
-        #1f3b68,
-        #16233e
-    ) !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(10px) !important;
 
-    border: 1px solid rgba(96, 165, 250, 0.22) !important;
+    border: 1px solid rgba(37, 99, 235, 0.12) !important;
 
     opacity: 1 !important;
 }
@@ -5211,8 +5208,8 @@ body.week-detail-page #ai-project-cycle .ai-timeline > * {
 body.week-detail-page #ai-project-cycle .ai-timeline h2,
 body.week-detail-page #ai-project-cycle .ai-timeline h3,
 body.week-detail-page #ai-project-cycle .ai-timeline h4 {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
 
     background: none !important;
     opacity: 1 !important;
@@ -5223,8 +5220,8 @@ body.week-detail-page #ai-project-cycle .ai-timeline h4 {
 body.week-detail-page #ai-project-cycle .ai-timeline p,
 body.week-detail-page #ai-project-cycle .ai-timeline span,
 body.week-detail-page #ai-project-cycle .ai-timeline li {
-    color: #dbeafe !important;
-    -webkit-text-fill-color: #dbeafe !important;
+    color: #4b5563 !important;
+    -webkit-text-fill-color: #4b5563 !important;
 
     opacity: 1 !important;
 }
@@ -5234,15 +5231,15 @@ body.week-detail-page #ai-project-cycle .ai-timeline li {
 body.week-detail-page #ai-project-cycle .ai-timeline small,
 body.week-detail-page #ai-project-cycle .ai-timeline .step-number,
 body.week-detail-page #ai-project-cycle .ai-timeline .stage-number {
-    color: #93c5fd !important;
-    -webkit-text-fill-color: #93c5fd !important;
+    color: #2563eb !important;
+    -webkit-text-fill-color: #2563eb !important;
 }
 
 /* Icons */
 
 body.week-detail-page #ai-project-cycle .ai-timeline i {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
+    color: #2563eb !important;
+    -webkit-text-fill-color: #2563eb !important;
 }
 
 /* --------------------------------------------------
@@ -5258,15 +5255,12 @@ body.week-detail-page #blogs .blogs-grid {
 }
 
 body.week-detail-page #blogs .blogs-grid > * {
-    color: #ffffff !important;
+    color: #0f172a !important;
 
-    background: linear-gradient(
-        145deg,
-        #1f3b68,
-        #16233e
-    ) !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(10px) !important;
 
-    border: 1px solid rgba(96, 165, 250, 0.22) !important;
+    border: 1px solid rgba(37, 99, 235, 0.12) !important;
 
     opacity: 1 !important;
 }
@@ -5276,8 +5270,8 @@ body.week-detail-page #blogs .blogs-grid > * {
 body.week-detail-page #blogs .blogs-grid h2,
 body.week-detail-page #blogs .blogs-grid h3,
 body.week-detail-page #blogs .blogs-grid h4 {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
 
     background: none !important;
     opacity: 1 !important;
@@ -5287,8 +5281,8 @@ body.week-detail-page #blogs .blogs-grid h4 {
 
 body.week-detail-page #blogs .blogs-grid p,
 body.week-detail-page #blogs .blogs-grid span {
-    color: #dbeafe !important;
-    -webkit-text-fill-color: #dbeafe !important;
+    color: #4b5563 !important;
+    -webkit-text-fill-color: #4b5563 !important;
 
     opacity: 1 !important;
 }
@@ -5298,17 +5292,18 @@ body.week-detail-page #blogs .blogs-grid span {
 body.week-detail-page #blogs .blogs-grid .badge,
 body.week-detail-page #blogs .blogs-grid .blog-badge,
 body.week-detail-page #blogs .blogs-grid small {
-    color: #bfdbfe !important;
-    -webkit-text-fill-color: #bfdbfe !important;
+    color: #2563eb !important;
+    -webkit-text-fill-color: #2563eb !important;
 
-    background: rgba(59, 130, 246, 0.18) !important;
+    background: #eff6ff !important;
+    border: 1px solid rgba(37, 99, 235, 0.12) !important;
 }
 
 /* Blog icons */
 
 body.week-detail-page #blogs .blogs-grid i {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
+    color: #1e40af !important;
+    -webkit-text-fill-color: #1e40af !important;
 }
 
 /* Read Blog button */
@@ -6168,4 +6163,751 @@ article.notebook-card a {
 
 .faqflow-card-link:hover .project-footer i{
     transform:translate(5px,-5px);
+}
+
+/* ==================================================
+   WEEK DETAIL — FINAL READABILITY LAYER (WCAG AA)
+   Fixes: back-button contrast, hero-stats, metrics,
+   comparison cards, overlay opacity reduction, FAQ card
+================================================== */
+
+/* ---------- 1. HEADER BACK BUTTON (light glass pattern) ---------- */
+
+body.week-detail-page .week-header-nav a,
+body.week-detail-page .week-back-button,
+body.week-detail-page .week-header .week-back-button {
+    color: #2563eb !important;
+    -webkit-text-fill-color: #2563eb !important;
+    background: #eff6ff !important;
+    border: 1px solid #bfdbfe !important;
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.06) !important;
+}
+
+body.week-detail-page .week-header-nav a:hover,
+body.week-detail-page .week-back-button:hover,
+body.week-detail-page .week-header .week-back-button:hover {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: linear-gradient(135deg, #2563eb, #7c3aed) !important;
+    border-color: transparent !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22) !important;
+}
+
+body.week-detail-page .week-header-nav a i,
+body.week-detail-page .week-back-button i {
+    color: inherit !important;
+    -webkit-text-fill-color: inherit !important;
+}
+
+/* ---------- 2. HERO STATS CARDS (on now-light hero background) ---------- */
+
+body.week-detail-page .hero-stats {
+    opacity: 1 !important;
+}
+
+body.week-detail-page .hero-stat {
+    background: #ffffff !important;
+    border: 1px solid rgba(37, 99, 235, 0.15) !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05) !important;
+}
+
+body.week-detail-page .hero-stat strong {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    opacity: 1 !important;
+}
+
+body.week-detail-page .hero-stat span {
+    color: #64748b !important;
+    -webkit-text-fill-color: #64748b !important;
+    opacity: 1 !important;
+}
+
+body.week-detail-page .hero-progress-copy,
+body.week-detail-page .hero-progress-copy span {
+    color: #64748b !important;
+    -webkit-text-fill-color: #64748b !important;
+}
+
+body.week-detail-page .hero-meta-line {
+    color: #2563eb !important;
+    -webkit-text-fill-color: #2563eb !important;
+}
+
+/* ---------- 3. STATISTICS / METRICS CARDS ---------- */
+
+body.week-detail-page .metrics-grid {
+    opacity: 1 !important;
+}
+
+body.week-detail-page .metrics-grid .metric-card,
+body.week-detail-page .metric-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(248,250,252,0.92) 100%) !important;
+    backdrop-filter: saturate(180%) blur(12px) !important;
+    border: 1px solid rgba(37, 99, 235, 0.14) !important;
+    box-shadow:
+        0 14px 36px rgba(15, 23, 42, 0.06),
+        0 0 0 1px rgba(255,255,255,0.7) inset !important;
+    color: #0f172a !important;
+}
+
+body.week-detail-page .metric-card:hover {
+    transform: translateY(-5px) !important;
+    border-color: rgba(37, 99, 235, 0.32) !important;
+    box-shadow:
+        0 24px 50px rgba(37, 99, 235, 0.12),
+        0 0 0 1px rgba(255,255,255,0.9) inset !important;
+}
+
+body.week-detail-page .metric-card .metric-icon,
+body.week-detail-page .metric-card > i {
+    background: linear-gradient(135deg, #2563eb, #7c3aed) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body.week-detail-page .metric-card h2,
+body.week-detail-page .metric-card h3,
+body.week-detail-page .metric-card strong,
+body.week-detail-page .metric-card .metric-value {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+}
+
+body.week-detail-page .metric-card p,
+body.week-detail-page .metric-card span,
+body.week-detail-page .metric-card .metric-label {
+    color: #64748b !important;
+    -webkit-text-fill-color: #64748b !important;
+    opacity: 1 !important;
+}
+
+/* ---------- 4. AI/ML/DL COMPARISON CARDS (light glass variant) ---------- */
+
+body.week-detail-page .comparison-grid,
+body.week-detail-page #concept-comparison {
+    background: #ffffff !important;
+}
+
+body.week-detail-page .comparison-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(248,250,252,0.92) 100%) !important;
+    backdrop-filter: saturate(180%) blur(12px) !important;
+    border: 1px solid rgba(37, 99, 235, 0.14) !important;
+    box-shadow:
+        0 14px 36px rgba(15, 23, 42, 0.05),
+        0 0 0 1px rgba(255,255,255,0.7) inset !important;
+    color: #0f172a !important;
+}
+
+body.week-detail-page .comparison-card:hover {
+    transform: translateY(-6px) !important;
+    border-color: rgba(37, 99, 235, 0.35) !important;
+    box-shadow:
+        0 26px 52px rgba(37, 99, 235, 0.12),
+        0 0 0 1px rgba(255,255,255,0.9) inset !important;
+}
+
+body.week-detail-page .comparison-card .card-icon,
+body.week-detail-page .comparison-card > i {
+    background: linear-gradient(135deg, #2563eb, #7c3aed) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body.week-detail-page .comparison-card h2,
+body.week-detail-page .comparison-card h3 {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    background: none !important;
+    opacity: 1 !important;
+}
+
+body.week-detail-page .comparison-card p,
+body.week-detail-page .comparison-card li,
+body.week-detail-page .comparison-card span {
+    color: #4b5563 !important;
+    -webkit-text-fill-color: #4b5563 !important;
+    opacity: 1 !important;
+}
+
+/* ---------- 5. AI TIMELINE STEPS (light glass variant) ---------- */
+
+body.week-detail-page #ai-project-cycle .ai-timeline-step {
+    background: linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(248,250,252,0.92) 100%) !important;
+    backdrop-filter: saturate(180%) blur(12px) !important;
+    border: 1px solid rgba(37, 99, 235, 0.14) !important;
+    box-shadow:
+        0 14px 36px rgba(15, 23, 42, 0.05),
+        0 0 0 1px rgba(255,255,255,0.7) inset !important;
+    color: #0f172a !important;
+}
+
+body.week-detail-page #ai-project-cycle .ai-timeline-step:hover {
+    transform: translateY(-5px) !important;
+    border-color: rgba(37, 99, 235, 0.35) !important;
+    box-shadow:
+        0 24px 52px rgba(37, 99, 235, 0.12),
+        0 0 0 1px rgba(255,255,255,0.9) inset !important;
+}
+
+body.week-detail-page #ai-project-cycle .ai-timeline-step h2,
+body.week-detail-page #ai-project-cycle .ai-timeline-step h3,
+body.week-detail-page #ai-project-cycle .ai-timeline-step h4 {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+}
+
+body.week-detail-page #ai-project-cycle .ai-timeline-step p,
+body.week-detail-page #ai-project-cycle .ai-timeline-step li {
+    color: #4b5563 !important;
+    -webkit-text-fill-color: #4b5563 !important;
+    opacity: 1 !important;
+}
+
+body.week-detail-page #ai-project-cycle .ai-timeline-step small,
+body.week-detail-page #ai-project-cycle .ai-timeline-step .step-number,
+body.week-detail-page #ai-project-cycle .ai-timeline-step .stage-number {
+    color: #2563eb !important;
+    -webkit-text-fill-color: #2563eb !important;
+}
+
+body.week-detail-page #ai-project-cycle .ai-timeline-step i {
+    color: #2563eb !important;
+    -webkit-text-fill-color: #2563eb !important;
+}
+
+/* ---------- 6. BLOG CARDS (light glass variant) ---------- */
+
+body.week-detail-page #blogs .blogs-grid > * {
+    background: linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(248,250,252,0.92) 100%) !important;
+    backdrop-filter: saturate(180%) blur(12px) !important;
+    border: 1px solid rgba(37, 99, 235, 0.14) !important;
+    box-shadow:
+        0 14px 36px rgba(15, 23, 42, 0.05),
+        0 0 0 1px rgba(255,255,255,0.7) inset !important;
+    color: #0f172a !important;
+}
+
+body.week-detail-page #blogs .blogs-grid > *:hover {
+    transform: translateY(-6px) !important;
+    border-color: rgba(37, 99, 235, 0.35) !important;
+    box-shadow:
+        0 26px 52px rgba(37, 99, 235, 0.12),
+        0 0 0 1px rgba(255,255,255,0.9) inset !important;
+}
+
+body.week-detail-page #blogs .blogs-grid h2,
+body.week-detail-page #blogs .blogs-grid h3,
+body.week-detail-page #blogs .blogs-grid h4 {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+}
+
+body.week-detail-page #blogs .blogs-grid p,
+body.week-detail-page #blogs .blogs-grid span {
+    color: #4b5563 !important;
+    -webkit-text-fill-color: #4b5563 !important;
+    opacity: 1 !important;
+}
+
+body.week-detail-page #blogs .blogs-grid .badge,
+body.week-detail-page #blogs .blogs-grid .blog-badge,
+body.week-detail-page #blogs .blogs-grid small {
+    color: #2563eb !important;
+    -webkit-text-fill-color: #2563eb !important;
+    background: #eff6ff !important;
+    border: 1px solid #bfdbfe !important;
+}
+
+body.week-detail-page #blogs .blogs-grid i {
+    color: #2563eb !important;
+    -webkit-text-fill-color: #2563eb !important;
+}
+
+/* ---------- 7. ACHIEVEMENT CARD (light glass variant) ---------- */
+
+body.week-detail-page #week-achievement > div,
+body.week-detail-page #week-achievement .achievement-content,
+body.week-detail-page #week-achievement .achievement-card {
+    background: linear-gradient(145deg, #eff6ff, #faf5ff) !important;
+    border: 1px solid rgba(37, 99, 235, 0.18) !important;
+    color: #0f172a !important;
+    box-shadow:
+        0 20px 50px rgba(37, 99, 235, 0.10),
+        0 0 0 1px rgba(255,255,255,0.7) inset !important;
+}
+
+body.week-detail-page #week-achievement .achievement-label,
+body.week-detail-page #week-achievement .eyebrow,
+body.week-detail-page #week-achievement small {
+    color: #2563eb !important;
+    -webkit-text-fill-color: #2563eb !important;
+}
+
+body.week-detail-page #week-achievement h2,
+body.week-detail-page #week-achievement h3 {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+}
+
+body.week-detail-page #week-achievement p {
+    color: #4b5563 !important;
+    -webkit-text-fill-color: #4b5563 !important;
+    opacity: 1 !important;
+}
+
+/* ---------- 8. PROBLEM SCOPING QUESTION CARDS (light glass) ---------- */
+
+body.week-detail-page #problem-scoping .problem-infographic-grid > * {
+    background: linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(248,250,252,0.92) 100%) !important;
+    backdrop-filter: saturate(180%) blur(12px) !important;
+    border: 1px solid rgba(37, 99, 235, 0.14) !important;
+    box-shadow:
+        0 14px 36px rgba(15, 23, 42, 0.05),
+        0 0 0 1px rgba(255,255,255,0.7) inset !important;
+    color: #0f172a !important;
+}
+
+body.week-detail-page #problem-scoping .problem-infographic-grid h2,
+body.week-detail-page #problem-scoping .problem-infographic-grid h3,
+body.week-detail-page #problem-scoping .problem-infographic-grid h4,
+body.week-detail-page #problem-scoping .problem-infographic-grid strong {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+}
+
+body.week-detail-page #problem-scoping .problem-infographic-grid p,
+body.week-detail-page #problem-scoping .problem-infographic-grid span,
+body.week-detail-page #problem-scoping .problem-infographic-grid li {
+    color: #4b5563 !important;
+    -webkit-text-fill-color: #4b5563 !important;
+    opacity: 1 !important;
+}
+
+body.week-detail-page #problem-scoping .problem-infographic-grid i,
+body.week-detail-page #problem-scoping .problem-infographic-grid svg {
+    color: #ffffff !important;
+    fill: currentColor !important;
+}
+
+/* ---------- 9. FAQFlow CARD (light glass variant, unscoped fallback) ---------- */
+
+body.week-detail-page .faqflow-links-section {
+    background: #ffffff !important;
+}
+
+body.week-detail-page .faqflow-links-card {
+    background: linear-gradient(145deg, #eff6ff, #faf5ff) !important;
+    border: 1px solid rgba(37, 99, 235, 0.20) !important;
+    box-shadow:
+        0 22px 56px rgba(37, 99, 235, 0.10),
+        0 0 0 1px rgba(255,255,255,0.7) inset !important;
+}
+
+body.week-detail-page .faqflow-links-card h2 {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+}
+
+body.week-detail-page .faqflow-links-card p {
+    color: #4b5563 !important;
+    -webkit-text-fill-color: #4b5563 !important;
+    opacity: 1 !important;
+}
+
+body.week-detail-page .project-footer {
+    color: #2563eb !important;
+    -webkit-text-fill-color: #2563eb !important;
+}
+
+/* ---------- 10. REMOVE UNNEEDED HERO OVERLAYS (reduce opacity) ---------- */
+
+body.week-detail-page .week-hero::before,
+body.week-detail-page .week-hero::after,
+body.week-detail-page [class*="week-hero-week-"]::before,
+body.week-detail-page [class*="week-hero-week-"]::after {
+    opacity: 0.08 !important;
+    mix-blend-mode: soft-light !important;
+    pointer-events: none !important;
+}
+
+/* ---------- 11. WEEK SECTION SPACING & BACKGROUNDS ---------- */
+
+body.week-detail-page main > section {
+    background: #ffffff !important;
+}
+
+body.week-detail-page .week-section {
+    width: min(1200px, calc(100% - 48px)) !important;
+    margin: 0 auto !important;
+    padding: 70px 0 !important;
+}
+
+/* ---------- 12. GENERIC FALLBACK CARD SAFETY (any unscoped cards) ---------- */
+
+body.week-detail-page .activity-card,
+body.week-detail-page .topic-card,
+body.week-detail-page .stakeholder-card,
+body.week-detail-page .outcome-card,
+body.week-detail-page .content-card,
+body.week-detail-page .timeline-content {
+    background: linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(248,250,252,0.92) 100%) !important;
+    border: 1px solid rgba(37, 99, 235, 0.14) !important;
+    color: #0f172a !important;
+}
+
+body.week-detail-page .activity-card h2,
+body.week-detail-page .activity-card h3,
+body.week-detail-page .topic-card h2,
+body.week-detail-page .topic-card h3,
+body.week-detail-page .content-card h2,
+body.week-detail-page .content-card h3 {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+}
+
+body.week-detail-page .activity-card p,
+body.week-detail-page .topic-card p,
+body.week-detail-page .content-card p {
+    color: #4b5563 !important;
+    -webkit-text-fill-color: #4b5563 !important;
+    opacity: 1 !important;
+}
+
+/* ==========================================================
+   WEEK DETAIL PAGES — PREMIUM PROPORTION REFINEMENT
+   Vercel/Stripe-like typography scale + spacing
+   ========================================================== */
+
+/* ---------- 1. Typography tokens ---------- */
+
+html { font-size: 16px; }
+
+body,
+.page-wrapper {
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+/* ---------- 2. Navbar ---------- */
+
+body.week-detail-page .week-header,
+.week-header {
+    min-height: 68px !important;
+    height: 68px !important;
+}
+
+body.week-detail-page .week-header-container,
+.week-header-container {
+    min-height: 68px !important;
+    height: 68px !important;
+}
+
+body.week-detail-page .week-header .logo,
+.week-header .logo {
+    font-size: 1.32rem !important;
+}
+
+body.week-detail-page .week-header-nav a,
+.week-header-nav a {
+    font-size: 1.02rem !important;   /* ~16.3px; under 18px cap */
+    font-weight: 500 !important;
+}
+
+/* ---------- 3. Hero / week-header page-hero ---------- */
+
+body.week-detail-page .week-hero,
+body.week-detail-page .hero-overview,
+body.week-detail-page .page-hero,
+.week-hero,
+.hero-overview,
+.page-hero {
+    min-height: calc(100vh - 68px) !important;
+    padding-top: clamp(2.75rem, 7vw, 4rem) !important;
+    padding-bottom: clamp(2rem, 5vw, 3.25rem) !important;
+    padding-left: clamp(1.25rem, 4vw, 3rem) !important;
+    padding-right: clamp(1.25rem, 4vw, 3rem) !important;
+    gap: clamp(2rem, 4vw, 3.5rem) !important;
+    width: min(1280px, calc(100% - 48px)) !important;
+}
+
+body.week-detail-page .week-title,
+body.week-detail-page .week-hero h1,
+body.week-detail-page .hero-overview h1,
+body.week-detail-page .page-hero h1,
+.week-title,
+.week-hero h1,
+.hero-overview h1,
+.page-hero h1 {
+    font-size: clamp(3.1rem, 5.5vw, 4rem) !important;   /* 49.6-64px hero name */
+    line-height: 1.05 !important;
+    letter-spacing: -0.03em !important;
+    font-weight: 800 !important;
+    margin-bottom: 0.9rem !important;
+}
+
+body.week-detail-page .week-subtitle,
+body.week-detail-page .week-hero h2,
+body.week-detail-page .hero-overview h2,
+body.week-detail-page .page-hero h2,
+body.week-detail-page .week-hero > span,
+body.week-detail-page .hero-overview > span,
+.week-subtitle,
+.week-hero h2,
+.hero-overview h2,
+.page-hero h2 {
+    font-size: clamp(1.25rem, 1.7vw, 1.55rem) !important;   /* 20-24.8 */
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+    margin-bottom: 0.85rem !important;
+}
+
+body.week-detail-page .week-hero > span,
+body.week-detail-page .hero-overview > span,
+body.week-detail-page .section-label,
+body.week-detail-page .eyebrow,
+body.week-detail-page .week-eyebrow,
+.week-hero > span,
+.hero-overview > span,
+.section-label,
+.eyebrow,
+.week-eyebrow,
+.meta-card span,
+.stat-label {
+    font-size: 0.85rem !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    font-weight: 700 !important;
+    margin-bottom: 0.85rem !important;
+    display: inline-block !important;
+}
+
+body.week-detail-page .week-hero p,
+body.week-detail-page .hero-overview p,
+body.week-detail-page .page-hero p,
+body.week-detail-page .hero-description,
+.week-hero p,
+.hero-overview p,
+.page-hero p,
+.hero-description {
+    font-size: 1.1rem !important;   /* ~17.6px */
+    line-height: 1.72 !important;
+    max-width: 58ch !important;
+    margin-bottom: 1.55rem !important;
+}
+
+/* Hero-stats / hero-metrics */
+
+body.week-detail-page .hero-stats,
+body.week-detail-page .hero-metrics,
+body.week-detail-page .stats-grid,
+body.week-detail-page .metrics-row,
+.hero-stats,
+.hero-metrics,
+.stats-grid,
+.metrics-row {
+    gap: 12px !important;
+    margin: 20px 0 18px !important;
+}
+
+body.week-detail-page .hero-stats > *,
+body.week-detail-page .hero-metrics > *,
+body.week-detail-page .stats-grid > *,
+body.week-detail-page .metrics-row > *,
+.hero-stats > *,
+.hero-metrics > *,
+.stats-grid > *,
+.metrics-row > * {
+    min-height: 82px !important;
+    padding: 16px !important;
+    border-radius: 12px !important;
+}
+
+body.week-detail-page .hero-stats h3,
+body.week-detail-page .hero-stats strong,
+body.week-detail-page .hero-metrics h3,
+body.week-detail-page .hero-metrics strong,
+body.week-detail-page .metric-card h2,
+body.week-detail-page .metric-card strong,
+body.week-detail-page .stat-card h2,
+body.week-detail-page .stat-card strong {
+    font-size: 1.15rem !important;
+    line-height: 1.25 !important;
+    font-weight: 800 !important;
+    margin-top: 0.25rem !important;
+}
+
+body.week-detail-page .hero-stats span,
+body.week-detail-page .hero-metrics span,
+body.week-detail-page .metric-card span,
+body.week-detail-page .stat-card span {
+    font-size: 0.8rem !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    font-weight: 700 !important;
+}
+
+body.week-detail-page .hero-stats p,
+body.week-detail-page .hero-metrics p,
+body.week-detail-page .metric-card p,
+body.week-detail-page .stat-card p {
+    font-size: 0.95rem !important;
+    line-height: 1.55 !important;
+    margin-top: 0.35rem !important;
+}
+
+/* ---------- 4. Section headings 42-52px ---------- */
+
+body.week-detail-page .section-heading h2,
+.section-heading h2 {
+    font-size: clamp(2.45rem, 4.1vw, 3.05rem) !important;   /* ~39.2-48.8 */
+    line-height: 1.12 !important;
+    letter-spacing: -0.025em !important;
+    font-weight: 800 !important;
+}
+
+body.week-detail-page .section-heading h2 span,
+.section-heading h2 span {
+    font-size: inherit !important;
+}
+
+body.week-detail-page .section-heading p,
+.section-heading p {
+    font-size: 1.05rem !important;
+    line-height: 1.7 !important;
+    max-width: 62ch !important;
+    margin: 0.85rem auto 0 !important;
+}
+
+.section-heading {
+    margin-bottom: 2.25rem !important;
+}
+
+/* ---------- 5. Cards + paragraphs 17-18px ---------- */
+
+body.week-detail-page .metric-card,
+body.week-detail-page .comparison-card,
+body.week-detail-page .blog-card,
+body.week-detail-page .ai-timeline-step,
+body.week-detail-page .achievement-card,
+body.week-detail-page .problem-card,
+body.week-detail-page .faq-card,
+body.week-detail-page .activity-card,
+body.week-detail-page .topic-card,
+body.week-detail-page .stakeholder-card,
+body.week-detail-page .outcome-card,
+body.week-detail-page .timeline-content,
+body.week-detail-page .content-card,
+body.week-detail-page .stat-card {
+    padding: 1.55rem !important;
+    border-radius: 1.1rem !important;
+}
+
+body.week-detail-page .metric-card h3,
+body.week-detail-page .comparison-card h3,
+body.week-detail-page .blog-card h3,
+body.week-detail-page .ai-timeline-step h3,
+body.week-detail-page .achievement-card h3,
+body.week-detail-page .problem-card h3,
+body.week-detail-page .faq-card h2,
+body.week-detail-page .activity-card h3,
+body.week-detail-page .topic-card h3,
+body.week-detail-page .stakeholder-card h3,
+body.week-detail-page .outcome-card h3,
+body.week-detail-page .timeline-content h3,
+body.week-detail-page .content-card h3,
+body.week-detail-page .section-card h3 {
+    font-size: clamp(1.32rem, 1.85vw, 1.55rem) !important;   /* 21.1-24.8 */
+    line-height: 1.28 !important;
+    letter-spacing: -0.01em !important;
+    font-weight: 700 !important;
+    margin-bottom: 0.6rem !important;
+}
+
+body.week-detail-page .metric-card p,
+body.week-detail-page .comparison-card p,
+body.week-detail-page .blog-card p,
+body.week-detail-page .ai-timeline-step p,
+body.week-detail-page .achievement-card p,
+body.week-detail-page .problem-card p,
+body.week-detail-page .faq-card p,
+body.week-detail-page .activity-card p,
+body.week-detail-page .topic-card p,
+body.week-detail-page .stakeholder-card p,
+body.week-detail-page .outcome-card p,
+body.week-detail-page .timeline-content p,
+body.week-detail-page .content-card p,
+body.week-detail-page main section p,
+body.week-detail-page section p {
+    font-size: clamp(1.01rem, 1.25vw, 1.1rem) !important;   /* 16.2-17.6 */
+    line-height: 1.72 !important;
+}
+
+/* Badges + timeline numbers */
+
+body.week-detail-page .badge,
+body.week-detail-page .week-label,
+body.week-detail-page .step-number,
+body.week-detail-page .ai-timeline-step .step-number {
+    font-size: 0.82rem !important;
+}
+
+/* ---------- 6. Buttons ---------- */
+
+body.week-detail-page .btn,
+body.week-detail-page button,
+body.week-detail-page .week-back-button,
+body.week-detail-page .header-cta,
+body.week-detail-page .details-link,
+body.week-detail-page .hero-cta {
+    font-size: 0.97rem !important;   /* ~15.5 */
+    font-weight: 600 !important;
+    padding-top: 0.7rem !important;
+    padding-bottom: 0.7rem !important;
+    padding-left: 1.35rem !important;
+    padding-right: 1.35rem !important;
+    min-height: 46px !important;
+}
+
+/* ---------- 7. Sections spacing ---------- */
+
+body.week-detail-page .week-section,
+body.week-detail-page .section,
+body.week-detail-page main > section {
+    padding-top: clamp(3.75rem, 8vw, 5.25rem) !important;
+    padding-bottom: clamp(3.75rem, 8vw, 5.25rem) !important;
+    width: min(1200px, calc(100% - 48px)) !important;
+}
+
+/* ---------- 8. Responsive ---------- */
+
+@media (max-width: 820px) {
+    body.week-detail-page .week-title,
+    body.week-detail-page .week-hero h1 {
+        font-size: clamp(2.4rem, 8vw, 3.2rem) !important;
+    }
+    body.week-detail-page .section-heading h2 {
+        font-size: clamp(2rem, 7vw, 2.7rem) !important;
+    }
+    body.week-detail-page .metric-card,
+    body.week-detail-page .comparison-card,
+    body.week-detail-page .blog-card {
+        padding: 1.3rem !important;
+    }
+}
+
+@media (max-width: 520px) {
+    body.week-detail-page .week-hero,
+    body.week-detail-page .hero-overview {
+        padding-left: 1.1rem !important;
+        padding-right: 1.1rem !important;
+        width: min(1200px, calc(100% - 28px)) !important;
+    }
+    body.week-detail-page .hero-stats,
+    body.week-detail-page .hero-metrics,
+    body.week-detail-page .stats-grid {
+        grid-template-columns: 1fr !important;
+    }
 }

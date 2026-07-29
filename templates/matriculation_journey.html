@@ -15,8 +15,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/education_journey.css') }}">
-    <link rel="stylesheet"
-      href="{{ url_for('static', filename='css/light_theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/light_theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/journey_memories.css') }}">
 </head>
 
 <body>
@@ -34,143 +34,373 @@
             </a>
         </header>
 
-        <main>
+            <!-- =========================================
+         HERO SECTION
+    ========================================== -->
 
-            <section class="education-hero">
-                <div>
-                    <div class="hero-badge">
-                        <i class="fa-solid fa-book-open"></i>
-                        Matriculation Education
+<main>
+
+    <section class="education-hero">
+        <div>
+            <div class="hero-badge">
+                <i class="fa-solid fa-book-open"></i>
+                Matriculation Education
+            </div>
+
+            <h1>
+                My Class X
+                <span>Journey</span>
+            </h1>
+
+            <p class="hero-description">
+                My matriculation journey laid the foundation of my academic life.
+                It helped me develop discipline, logical thinking, confidence,
+                and a strong interest in science, mathematics and technology.
+            </p>
+
+            <div class="hero-information">
+                <div class="info-chip">
+                    <i class="fa-solid fa-school"></i>
+                    Star Way Senior Secondary School
+                </div>
+
+                <div class="info-chip">
+                    <i class="fa-solid fa-calendar"></i>
+                    2021 – 2022
+                </div>
+
+                <div class="info-chip">
+                    <i class="fa-solid fa-book"></i>
+                    Class X
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="education-circle">
+                <i class="fa-solid fa-school"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="journey-content">
+        <div class="section-heading reveal">
+            <span>Foundation Years</span>
+
+            <h2>Building My Academic Foundation</h2>
+
+            <p>
+                My Class X journey strengthened my academic basics,
+                developed logical thinking, and inspired me to pursue
+                Computer Science in the future.
+            </p>
+        </div>
+
+        <div class="content-grid">
+
+            <article class="content-card reveal">
+                <div class="content-icon">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+
+                <h3>Academic Foundation</h3>
+
+                <p>
+                    Built a strong foundation in Mathematics, Science,
+                    English and other core subjects that became the base
+                    of my higher education.
+                </p>
+            </article>
+
+            <article class="content-card reveal">
+                <div class="content-icon">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+
+                <h3>Logical Thinking</h3>
+
+                <p>
+                    Improved problem-solving, reasoning and analytical
+                    thinking through mathematics and science-based learning.
+                </p>
+            </article>
+
+            <article class="content-card reveal">
+                <div class="content-icon">
+                    <i class="fa-solid fa-computer"></i>
+                </div>
+
+                <h3>Interest in Technology</h3>
+
+                <p>
+                    Developed an early interest in computers,
+                    technology and digital innovation, motivating
+                    me toward Computer Science Engineering.
+                </p>
+            </article>
+
+            <article class="content-card reveal">
+                <div class="content-icon">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+
+                <h3>Personal Growth</h3>
+
+                <p>
+                    Learned discipline, consistency, confidence and
+                    the importance of setting academic goals from an
+                    early stage.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- =========================================
+         JOURNEY CONTENT
+    ========================================== -->
+
+    <section class="journey-content">
+
+        <div class="section-heading reveal">
+
+            <span>Foundation Years</span>
+
+            <h2>Building My Academic Foundation</h2>
+
+            <p>
+                My matriculation journey helped me develop strong academic basics,
+                logical thinking, discipline and an early interest in technology.
+            </p>
+
+        </div>
+
+        <div class="content-grid">
+
+            <article class="content-card reveal">
+
+                <div class="content-icon">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+
+                <h3>Academic Foundation</h3>
+
+                <p>
+                    Built a strong foundation in mathematics, science, languages
+                    and general academic subjects.
+                </p>
+
+            </article>
+
+            <article class="content-card reveal">
+
+                <div class="content-icon">
+                    <i class="fa-solid fa-computer"></i>
+                </div>
+
+                <h3>Interest in Computers</h3>
+
+                <p>
+                    Developed an early interest in computers, technology and how
+                    digital systems work.
+                </p>
+
+            </article>
+
+            <article class="content-card reveal">
+
+                <div class="content-icon">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+
+                <h3>Logical Thinking</h3>
+
+                <p>
+                    Improved analytical and logical thinking through mathematics
+                    and science-based learning.
+                </p>
+
+            </article>
+
+            <article class="content-card reveal">
+
+                <div class="content-icon">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+
+                <h3>Personal Growth</h3>
+
+                <p>
+                    Learned discipline, responsibility, consistency and the value
+                    of setting academic goals.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         MEMORIES SECTION
+    ========================================== -->
+
+    <section class="memories-section" id="memories">
+
+        <div class="memories-heading">
+
+            <span class="memories-label">
+                <i class="fa-solid fa-camera-retro"></i>
+                MY MEMORIES
+            </span>
+
+            <h2>Moments From My Class 10 Journey</h2>
+
+            <p>
+                A collection of special moments, achievements, events and
+                experiences from my Class 10 journey.
+            </p>
+
+        </div>
+
+        {% if memories %}
+
+        <div class="memories-grid">
+
+            {% for memory in memories %}
+
+            <article class="memory-card" data-index="{{ loop.index0 }}">
+
+                <button type="button" class="memory-open-button" aria-label="Open {{ memory.caption }}">
+
+                    <img src="{{ url_for(
+                            'static',
+                            filename=memory_folder + '/' + memory.filename
+                        ) }}" alt="{{ memory.caption }}" loading="lazy">
+
+                    <div class="memory-overlay">
+
+                        <div class="memory-content">
+
+                            <h3>{{ memory.caption }}</h3>
+
+                            <span>
+                                <i class="fa-solid fa-expand"></i>
+                                View Memory
+                            </span>
+
+                        </div>
+
                     </div>
 
-                    <h1>
-                        My Class X
-                        <span>Journey</span>
-                    </h1>
+                </button>
 
-                    <p class="hero-description">
-                        My matriculation journey helped me build a strong academic foundation,
-                        develop curiosity for science and mathematics and understand the value
-                        of discipline, consistency and learning.
-                    </p>
-                    <div class="hero-information">
-                        <div class="info-chip">
-                            <i class="fa-solid fa-school"></i>
-                            Star Way Senior Secondary School
-                        </div>
+            </article>
 
-                        <div class="info-chip">
-                            <i class="fa-solid fa-calendar"></i>
-                            2021 – 2022
-                        </div>
+            {% endfor %}
 
-                        <div class="info-chip">
-                            <i class="fa-solid fa-book"></i>
-                            Class X
-                        </div>
-                    </div>
-                    <div class="hero-visual">
-                        <div class="education-circle">
-                            <i class="fa-solid fa-school"></i>
-                        </div>
-                    </div>
-                    <section class="journey-content">
+        </div>
 
-                        <div class="section-heading reveal">
-                            <span>Foundation Years</span>
+        {% else %}
 
-                            <h2>
-                                Building My Academic Foundation
-                            </h2>
+        <div class="memories-empty">
 
-                            <p>
-                                My matriculation journey helped me develop strong academic basics,
-                                logical thinking, discipline and an early interest in technology.
-                            </p>
-                        </div>
+            <i class="fa-regular fa-images"></i>
 
-                        <!-- Add your four cards here -->
-                        <div class="content-grid">
+            <h3>No memories added yet</h3>
 
-                            <article class="content-card reveal">
-                                <div class="content-icon">
-                                    <i class="fa-solid fa-book"></i>
-                                </div>
+            <p>
+                Add images inside
+                <code>static/images/class10/</code>
+            </p>
 
-                                <h3>Academic Foundation</h3>
+        </div>
 
-                                <p>
-                                    Built a strong foundation in mathematics, science, languages
-                                    and general academic subjects.
-                                </p>
-                            </article>
+        {% endif %}
 
-                            <article class="content-card reveal">
-                                <div class="content-icon">
-                                    <i class="fa-solid fa-computer"></i>
-                                </div>
+    </section>
 
-                                <h3>Interest in Computers</h3>
 
-                                <p>
-                                    Developed an early interest in computers, technology and how
-                                    digital systems work.
-                                </p>
-                            </article>
+    <!-- =========================================
+         REFLECTION
+    ========================================== -->
 
-                            <article class="content-card reveal">
-                                <div class="content-icon">
-                                    <i class="fa-solid fa-brain"></i>
-                                </div>
+    <section class="reflection">
 
-                                <h3>Logical Thinking</h3>
+        <div class="reflection-card reveal">
 
-                                <p>
-                                    Improved analytical and logical thinking through mathematics
-                                    and science-based learning.
-                                </p>
-                            </article>
+            <i class="fa-solid fa-star"></i>
 
-                            <article class="content-card reveal">
-                                <div class="content-icon">
-                                    <i class="fa-solid fa-seedling"></i>
-                                </div>
+            <h2>An Important Academic Milestone</h2>
 
-                                <h3>Personal Growth</h3>
+            <p>
+                My matriculation education created a strong academic foundation
+                and helped prepare me for senior secondary education and my
+                future journey in Computer Science.
+            </p>
 
-                                <p>
-                                    Learned discipline, responsibility, consistency and the value
-                                    of setting academic goals.
-                                </p>
-                            </article>
+            <a href="{{ url_for('portfolio') }}#journey" class="return-button transition-back">
+                <i class="fa-solid fa-arrow-left"></i>
+                Return to My Journey
+            </a>
 
-                        </div>
+        </div>
 
-                    </section>
-                    <section class="reflection">
-                        <div class="reflection-card reveal">
-                            <i class="fa-solid fa-star"></i>
+    </section>
 
-                            <h2>An Important Academic Milestone</h2>
+    </main>
+    </div>
+    <div class="memory-lightbox" id="memoryLightbox" aria-hidden="true">
 
-                            <p>
-                                Senior secondary education prepared me for my B.Tech
-                                journey and helped me select Computer Science Engineering
-                                as my career path.
-                            </p>
+        <button type="button" class="memory-lightbox-close" id="memoryLightboxClose" aria-label="Close memory">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
 
-                            <a href="{{ url_for('portfolio') }}#journey" class="return-button transition-back">
-                                <i class="fa-solid fa-arrow-left"></i>
-                                Return to My Journey
-                            </a>
-                        </div>
-                    </section>
+        <button type="button" class="memory-lightbox-nav memory-lightbox-prev" id="memoryLightboxPrev"
+            aria-label="Previous memory">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
 
-        </main>
+        <div class="memory-lightbox-content">
+
+            <img id="memoryLightboxImage" src="" alt="Selected memory">
+
+            <div class="memory-lightbox-info">
+                <h3 id="memoryLightboxCaption"></h3>
+                <span id="memoryLightboxCounter"></span>
+            </div>
+
+        </div>
+
+        <button type="button" class="memory-lightbox-nav memory-lightbox-next" id="memoryLightboxNext"
+            aria-label="Next memory">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
 
     </div>
-
     <script src="{{ url_for('static', filename='js/page_transitions.js') }}"></script>
+
+    <script>
+        window.PAGE_MEMORIES = [
+            {% for memory in memories %}
+        {
+            src: "{{ url_for(
+            'static',
+                filename = memory_folder + '/' + memory.filename
+            )
+        }}",
+        caption: { { memory.caption | tojson } }
+        }{% if not loop.last %}, {% endif %}
+        {% endfor %}
+    ];
+    </script>
+
+    <script src="{{ url_for(
+    'static',
+    filename='js/journey_memories.js'
+) }}"></script>
 
 </body>
 

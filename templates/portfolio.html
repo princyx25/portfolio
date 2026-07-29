@@ -17,7 +17,20 @@
 </head>
 
 <body>
+<!-- Premium animated background -->
+<div class="portfolio-bg" aria-hidden="true">
 
+    <div class="portfolio-blob portfolio-blob-1"></div>
+    <div class="portfolio-blob portfolio-blob-2"></div>
+    <div class="portfolio-blob portfolio-blob-3"></div>
+    <div class="portfolio-blob portfolio-blob-4"></div>
+
+    <div class="portfolio-grid-effect"></div>
+
+    <canvas id="portfolioParticles"
+            class="portfolio-particles"></canvas>
+
+</div>
     <header>
         <nav class="navbar">
             <h2 class="logo">Princy<span>Jaat</span></h2>
@@ -47,7 +60,7 @@
 
             <div class="hero-buttons">
 
-                <a href="#projects" class="btn primary portfolio-hero-button magnetic-button">
+                <a href="web-scraping" class="btn primary portfolio-hero-button magnetic-button">
                     <i class="fa-solid fa-briefcase"></i>
                     View Projects
                 </a>
@@ -557,6 +570,7 @@
                 .classList.toggle("scrolled", window.scrollY > 30);
         });
     </script>
+    <script src="{{ url_for('static', filename='js/premium-effects.js') }}"></script>
 </body>
 
 </html>

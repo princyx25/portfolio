@@ -25,6 +25,40 @@ from internship_data import (
     scan_powerbi_dashboards,
     scan_web_scraping_projects,
 )
+def get_memory_images(folder_name):
+    folder_path = os.path.join(
+        app.static_folder,
+        "images",
+        folder_name
+    )
+
+    allowed_extensions = {
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".webp"
+    }
+
+    memories = []
+
+    if not os.path.isdir(folder_path):
+        return memories
+
+    for filename in sorted(os.listdir(folder_path)):
+        extension = os.path.splitext(filename)[1].lower()
+
+        if extension not in allowed_extensions:
+            continue
+
+        caption = os.path.splitext(filename)[0]
+        caption = caption.replace("_", " ").replace("-", " ").title()
+
+        memories.append({
+            "filename": filename,
+            "caption": caption
+        })
+
+    return memories
 
 # Import scrapers with try-except
 def safe_import(module_name, function_name):
@@ -399,17 +433,33 @@ def internship_journey():
 
 @app.route("/btech-journey")
 def btech_journey():
-    return render_template("btech_journey.html")
+    memories = get_memory_images("btech")
 
+    return render_template(
+        "btech_journey.html",
+        memories=memories,
+        memory_folder="images/btech"
+    )
 
 @app.route("/senior-secondary-journey")
 def senior_secondary_journey():
-    return render_template("senior_secondary_journey.html")
+    memories = get_memory_images("class12")
 
+    return render_template(
+        "senior_secondary_journey.html",
+        memories=memories,
+        memory_folder="images/class12"
+    )
 
 @app.route("/matriculation-journey")
 def matriculation_journey():
-    return render_template("matriculation_journey.html")
+    memories = get_memory_images("class10")
+
+    return render_template(
+        "matriculation_journey.html",
+        memories=memories,
+        memory_folder="images/class10"
+    )
 
 @app.route("/internship/week/<int:week_number>")
 def internship_week_detail(week_number):

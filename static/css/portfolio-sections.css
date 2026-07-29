@@ -685,3 +685,411 @@
         min-height:auto;
     }
 }
+
+/* =====================================================
+   PREMIUM PORTFOLIO SECTIONS — ENHANCEMENTS
+   3D Tilt | Animated Timeline | Shimmer | Glow Borders
+   Inspired by Awwwards / Linear / Framer
+===================================================== */
+
+/* ---------- 3D TILT PERSPECTIVE (all card-like elements) ---------- */
+.card,
+.project-card,
+.journey-card,
+.cert-showcase-card,
+.contact-box,
+.journey-item {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+/* Inner tilt layer — subtle depth movement */
+.card > *,
+.project-card > *,
+.journey-card > *,
+.cert-showcase-card > * {
+    transform: translateZ(0);
+    transition: transform 0.45s cubic-bezier(0.25,1,0.5,1);
+}
+.card:hover > i,
+.project-card:hover > i,
+.journey-card:hover .journey-icon,
+.cert-showcase-card:hover .cert-card-icon {
+    transform: translateZ(30px) rotate(-4deg) scale(1.05);
+}
+.card:hover > h3,
+.project-card:hover > h3,
+.journey-card:hover > h3,
+.cert-showcase-card:hover > h3 {
+    transform: translateZ(22px);
+}
+.card:hover > p,
+.project-card:hover > p,
+.journey-card:hover > p,
+.cert-showcase-card:hover > p,
+.cert-showcase-card:hover .cert-card-description {
+    transform: translateZ(14px);
+}
+.project-card:hover > a,
+.cert-showcase-card:hover .cert-card-action {
+    transform: translateZ(26px);
+}
+
+/* ---------- PREMIUM SHIMMER EFFECT (cards) ---------- */
+.card,
+.project-card,
+.journey-card,
+.cert-showcase-card,
+.contact-box {
+    position: relative;
+}
+.card::before,
+.project-card::before,
+.journey-card::before,
+.cert-showcase-card::before,
+.contact-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -110%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(255,255,255,0.55) 35%,
+        rgba(255,255,255,0.85) 50%,
+        rgba(255,255,255,0.55) 65%,
+        transparent 100%
+    );
+    transform: skewX(-18deg);
+    transition: left 0.9s cubic-bezier(0.25,1,0.5,1);
+    z-index: 3;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    opacity: 0;
+}
+.card:hover::before,
+.project-card:hover::before,
+.journey-card:hover::before,
+.cert-showcase-card:hover::before,
+.contact-box:hover::before {
+    left: 130%;
+    opacity: 1;
+}
+
+/* ---------- GLOW BORDER ON HOVER ---------- */
+.card,
+.project-card,
+.journey-card,
+.cert-showcase-card,
+.contact-box {
+    isolation: isolate;
+}
+.card::after,
+.project-card::after,
+.journey-card::after,
+.cert-showcase-card::after,
+.contact-box::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+        135deg,
+        rgba(59,130,246,0) 0%,
+        rgba(59,130,246,0.6) 30%,
+        rgba(99,102,241,0.6) 50%,
+        rgba(139,92,246,0.6) 70%,
+        rgba(139,92,246,0) 100%
+    );
+    background-size: 250% 250%;
+    background-position: 100% 100%;
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease, background-position 0.8s ease;
+    z-index: 2;
+    pointer-events: none;
+}
+.card:hover::after,
+.project-card:hover::after,
+.journey-card:hover::after,
+.cert-showcase-card:hover::after,
+.contact-box:hover::after {
+    opacity: 1;
+    background-position: 0% 0%;
+}
+
+/* ---------- PREMIUM SECTION TITLE — ANIMATED UNDERLINE ---------- */
+.section-title,
+.journey-section .section-heading h2,
+.cert-showcase-heading h2 {
+    position: relative;
+    display: inline-block;
+    width: auto;
+}
+.section-title::before {
+    height: 6px;
+    bottom: -14px;
+    width: 72px;
+    background: linear-gradient(
+        90deg,
+        #22d3ee,
+        #3b82f6,
+        #6366f1,
+        #8b5cf6
+    );
+    background-size: 200% auto;
+    animation: gradient-shift 6s linear infinite;
+    border-radius: 999px;
+    box-shadow: 0 0 18px rgba(99,102,241,0.35);
+}
+.section-title-wrapper {
+    text-align: center;
+}
+
+/* ---------- SKILL CARDS — PREMIUM PILLS ---------- */
+.skills .grid .card {
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 22px 18px;
+    background:
+        linear-gradient(145deg, #ffffff, #f8fbff),
+        radial-gradient(circle at 100% 0%, rgba(99,102,241,0.08), transparent 50%);
+    border: 1px solid rgba(37,99,235,0.08);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.skills .grid .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+        rgba(59,130,246,0) 0%,
+        rgba(59,130,246,0.06) 100%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+.skills .grid .card:hover {
+    border-color: rgba(79,70,229,0.28);
+    transform: translateY(-6px) scale(1.015);
+    box-shadow:
+        0 20px 45px rgba(37,99,235,0.13),
+        0 6px 16px rgba(15,23,42,0.05);
+}
+.skills .grid .card:hover::before {
+    opacity: 1;
+}
+.skills .grid .card::after {
+    content: none;
+}
+
+/* ---------- JOURNEY TIMELINE — PREMIUM ANIMATED ---------- */
+.journey-timeline::before {
+    background: linear-gradient(
+        to bottom,
+        #22d3ee 0%,
+        #3b82f6 25%,
+        #6366f1 60%,
+        #8b5cf6 100%
+    ) !important;
+    box-shadow:
+        0 0 0 1px rgba(255,255,255,0.6),
+        0 0 28px rgba(99,102,241,0.3);
+    position: relative;
+    overflow: hidden;
+}
+.journey-timeline::before {
+    background-size: 100% 300% !important;
+    animation: timelineFlow 8s ease-in-out infinite alternate;
+}
+@keyframes timelineFlow {
+    from { background-position: 0% 0%; }
+    to   { background-position: 0% 100%; }
+}
+
+/* Timeline item stagger reveal */
+.journey-item {
+    position: relative;
+    transition:
+        transform 0.5s cubic-bezier(0.25,1,0.5,1),
+        opacity 0.5s cubic-bezier(0.25,1,0.5,1);
+}
+.journey-item .journey-dot {
+    position: relative;
+    transition: transform 0.35s var(--ease-spring, cubic-bezier(0.34,1.56,0.64,1)),
+                box-shadow 0.35s ease;
+}
+.journey-item:hover .journey-dot {
+    transform: scale(1.22);
+    box-shadow:
+        0 0 0 10px rgba(59,130,246,0.12),
+        0 0 35px rgba(59,130,246,0.55);
+}
+/* Journey card "connector" line highlight on hover */
+.journey-item::before {
+    content: '';
+    position: absolute;
+    top: 42px;
+    left: -29px;
+    width: 24px;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #6366f1);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 1;
+    box-shadow: 0 0 10px rgba(99,102,241,0.45);
+}
+.journey-item:hover::before {
+    transform: scaleX(1);
+}
+
+/* Journey icon hover spin-lift */
+.journey-icon {
+    transition:
+        transform 0.45s cubic-bezier(0.34,1.56,0.64,1),
+        box-shadow 0.45s ease;
+}
+.journey-card:hover .journey-icon {
+    transform: translateY(-6px) rotate(-8deg) scale(1.06);
+    box-shadow:
+        0 20px 35px rgba(79,70,229,0.35),
+        0 0 0 3px rgba(255,255,255,0.7);
+}
+
+/* Journey card link subtle right-arrow shift */
+.view-journey i {
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+.clickable-journey-card:hover .view-journey i,
+.journey-card:hover .view-journey i {
+    transform: translateX(9px);
+}
+
+/* ---------- PROJECT CARD — COLORED TOP BAR ---------- */
+.project-card > i:first-child,
+.project-card .project-icon {
+    transform: rotate(-4deg);
+}
+
+/* ---------- CERTIFICATE CARDS — INNER GLOW ---------- */
+.cert-showcase-card::after {
+    /* Additional soft inner glow overlay */
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+}
+.cert-card-icon {
+    transition:
+        transform 0.5s cubic-bezier(0.34,1.56,0.64,1),
+        box-shadow 0.5s ease,
+        filter 0.4s ease;
+}
+.cert-showcase-card:hover .cert-card-icon {
+    transform: translate3d(0,-5px,30px) rotate(-7deg) scale(1.08);
+    box-shadow:
+        0 22px 38px rgba(79,70,229,0.35),
+        0 0 0 3px rgba(255,255,255,0.8) inset;
+    filter: saturate(1.15);
+}
+.cert-showcase-card:hover h3 {
+    background: linear-gradient(120deg, #0f172a 0%, #1d4ed8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.cert-card-category {
+    transition: all 0.35s ease;
+}
+.cert-showcase-card:hover .cert-card-category {
+    background: linear-gradient(90deg, #dbeafe, #e0e7ff);
+    color: #4338ca;
+    border-color: rgba(99,102,241,0.25);
+    transform: translateY(-1px);
+}
+
+/* ---------- SECTION DECORATIVE ORBS ---------- */
+.about::before, .about::after,
+.skills::before, .skills::after,
+.projects::before, .projects::after,
+.cert-showcase-section::before, .cert-showcase-section::after,
+.contact::before, .contact::after {
+    animation: orbFloat 14s ease-in-out infinite alternate;
+}
+.skills::after,
+.projects::after,
+.contact::after {
+    content: '';
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(6,182,212,0.07), transparent 70%);
+    left: auto;
+    right: -90px;
+    bottom: -90px;
+    top: auto;
+    pointer-events: none;
+    animation-delay: -4s;
+}
+@keyframes orbFloat {
+    from { transform: translate3d(-14px, -10px, 0) scale(0.96); }
+    to   { transform: translate3d(22px, 16px, 0)  scale(1.08); }
+}
+
+/* ---------- CONTACT BOX — GLOW FORM ---------- */
+.contact-box {
+    background:
+        linear-gradient(145deg, rgba(255,255,255,0.96), rgba(248,250,255,0.95)),
+        radial-gradient(circle at 0% 0%, rgba(59,130,246,0.08), transparent 50%);
+}
+.contact-form button[type="submit"] {
+    position: relative;
+    overflow: hidden;
+}
+.contact-form button[type="submit"]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+    transform: translateX(-110%);
+    transition: transform 0.7s cubic-bezier(0.25,1,0.5,1);
+}
+.contact-form button[type="submit"]:hover::after {
+    transform: translateX(110%);
+}
+
+/* ---------- MOBILE TILT DISABLE (perf + touch) ---------- */
+@media (max-width: 768px) {
+    .card,
+    .project-card,
+    .journey-card,
+    .cert-showcase-card,
+    .contact-box {
+        transform-style: flat;
+        perspective: none;
+    }
+    .journey-item::before { display: none; }
+    .card:hover > i,
+    .project-card:hover > i,
+    .journey-card:hover .journey-icon,
+    .cert-showcase-card:hover .cert-card-icon {
+        transform: translateY(-4px) scale(1.04);
+    }
+    .card:hover::before,
+    .project-card:hover::before,
+    .journey-card:hover::before,
+    .cert-showcase-card:hover::before {
+        opacity: 0.45;
+    }
+}

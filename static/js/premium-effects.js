@@ -181,9 +181,15 @@
         if (REDUCED_MOTION) return;
 
         var selectors = [
-            "section .section-title",
-            "section .section-heading",
-            "section .cert-showcase-heading",
+            "section[id]",
+            ".about",
+            ".skills",
+            ".projects",
+            ".journey-section",
+            ".cert-showcase-section",
+            ".contact",
+            ".section-heading",
+            ".section-title",
             ".about p",
             ".card",
             ".project-card",
@@ -192,13 +198,7 @@
             ".contact-box",
             ".grid > *",
             ".cert-showcase-grid > *",
-            ".journey-timeline > *",
-            ".learn-hero",
-            ".scraping-hero",
-            ".dataset-page h1",
-            ".project-showcase > *",
-            ".scraping-grid > *",
-            ".website-grid > *"
+            ".journey-timeline > *"
         ];
 
         var seen = new Set();
@@ -206,7 +206,8 @@
 
         selectors.forEach(function (sel) {
             document.querySelectorAll(sel).forEach(function (el) {
-                if (seen.has(el) || el.closest(".hero, .landing")) return;
+                if (seen.has(el)) return;
+                if (el.closest(".hero, .landing, header, nav, footer, .premium-loader")) return;
                 if (el.style && el.style.animation && el.style.animation.indexOf("slide") !== -1) {
                     return;
                 }
@@ -303,6 +304,82 @@
         });
     }
 
+    function initPageLoadAnimations() {
+        if (REDUCED_MOTION) return;
+
+        var hero = document.querySelector(".hero, .portfolio-hero, .hero-content");
+        if (hero) {
+            hero.classList.add("is-ready");
+        }
+
+        document.querySelectorAll(".hero-buttons .btn, .hero .btn, .portfolio-hero .hero-buttons .btn").forEach(function (btn, idx) {
+            btn.style.animationDelay = (0.12 + idx * 0.08) + "s";
+            btn.classList.add("is-ready");
+        });
+    }
+
+    function initNavActiveState() {
+        var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[href^='#']"));
+        var sections = links.map(function (link) {
+            return document.querySelector(link.getAttribute("href"));
+        }).filter(Boolean);
+
+        if (!sections.length) return;
+
+        var activeLink = function (id) {
+            links.forEach(function (link) {
+                var isActive = link.getAttribute("href") === "#" + id;
+                link.classList.toggle("active", isActive);
+            });
+        };
+
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    activeLink(entry.target.id);
+                }
+            });
+        }, { threshold: 0.28, rootMargin: "-20% 0px -50% 0px" });
+
+        sections.forEach(function (section) {
+            observer.observe(section);
+        });
+    }
+
+    function initCountUps() {
+        if (REDUCED_MOTION) return;
+
+        var targets = document.querySelectorAll("[data-count], [data-target], .counter, .stat-number");
+        if (!targets.length) return;
+
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var el = entry.target;
+                var target = parseFloat(el.getAttribute("data-count") || el.getAttribute("data-target") || el.textContent.replace(/[^0-9.]/g, ""));
+                if (Number.isNaN(target)) return;
+
+                var duration = 1400;
+                var start = null;
+                function tick(ts) {
+                    if (!start) start = ts;
+                    var progress = Math.min(1, (ts - start) / duration);
+                    var eased = 1 - Math.pow(1 - progress, 3);
+                    var value = target * eased;
+                    el.textContent = Math.round(value).toString();
+                    if (progress < 1) {
+                        requestAnimationFrame(tick);
+                    }
+                }
+
+                requestAnimationFrame(tick);
+                observer.unobserve(el);
+            });
+        }, { threshold: 0.6 });
+
+        targets.forEach(function (el) { observer.observe(el); });
+    }
+
     /* ── Init ── */
     function init() {
         document.body.classList.add("premium-fx");
@@ -311,6 +388,9 @@
         initScrollReveal();
         initMagneticButtons();
         initPageTransitions();
+        initPageLoadAnimations();
+        initNavActiveState();
+        initCountUps();
 
         if (document.getElementById("premium-loader")) {
             if (document.readyState === "complete") {
@@ -329,20 +409,613 @@
         init();
     }
 })();
-window.addEventListener("scroll", () => {
+/* ========================================================================
+ * Premium Portfolio FX – Advanced Behaviors
+ *  1. Scroll progress bar (top) + throttle via rAF
+ *  2. Back-to-top floating button
+ *  3. 3D tilt for cards + hover ripple shine
+ *  4. Floating profile image – cursor reactive tilt + glow-ring injection
+ *  5. Hero parallax (text vs. image differential depth)
+ *  6. Animated gradient icon pulses on section hover
+ * ====================================================================== */
+(function () {
+    "use strict";
 
-    const header=document.querySelector("header");
+    var REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var FINE_POINTER   = window.matchMedia("(pointer: fine)").matches;
+    var MOBILE         = window.matchMedia("(max-width: 768px)").matches;
+    var TILT_MAX       = 14;   // degrees
+    var TILT_EASE      = REDUCED_MOTION ? 1 : 0.16;
 
-    if(!header) return;
-
-    if(window.scrollY>40){
-
-        header.classList.add("scrolled");
-
-    }else{
-
-        header.classList.remove("scrolled");
-
+    /* ────────────────────────────────────────────────────
+     * 1. SCROLL PROGRESS INDICATOR
+     * ────────────────────────────────────────────────── */
+    function injectScrollIndicator() {
+        if (document.querySelector(".premium-scroll-indicator")) return;
+        var el = document.createElement("div");
+        el.className = "premium-scroll-indicator";
+        el.setAttribute("aria-hidden", "true");
+        el.innerHTML = '<div class="premium-scroll-indicator__fill"></div>';
+        document.body.insertBefore(el, document.body.firstChild);
     }
 
+    function updateScrollIndicator() {
+        var fill = document.querySelector(".premium-scroll-indicator__fill");
+        if (!fill) return;
+        var doc = document.documentElement;
+        var scrolled = doc.scrollTop || document.body.scrollTop;
+        var height   = (doc.scrollHeight - doc.clientHeight) || 1;
+        var pct      = Math.min(100, Math.max(0, (scrolled / height) * 100));
+        fill.style.width = pct.toFixed(2) + "%";
+    }
+
+    /* ────────────────────────────────────────────────────
+     * 2. BACK-TO-TOP BUTTON
+     * ────────────────────────────────────────────────── */
+    function injectBackToTop() {
+        if (document.querySelector(".premium-back-to-top")) return;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "premium-back-to-top";
+        btn.setAttribute("aria-label", "Back to top");
+        btn.innerHTML = '<i class="ri-arrow-up-s-line"></i>';
+        btn.addEventListener("click", function () {
+            if (REDUCED_MOTION) {
+                window.scrollTo(0, 0);
+            } else {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        });
+        document.body.appendChild(btn);
+    }
+
+    function updateBackToTop() {
+        var btn = document.querySelector(".premium-back-to-top");
+        if (!btn) return;
+        if (window.scrollY > 480) {
+            btn.classList.add("is-visible");
+        } else {
+            btn.classList.remove("is-visible");
+        }
+    }
+
+    /* ────────────────────────────────────────────────────
+     * 3. 3D TILT EFFECT FOR CARDS
+     * ────────────────────────────────────────────────── */
+    function init3DTilt() {
+        if (!FINE_POINTER || MOBILE || REDUCED_MOTION) return;
+
+        var selectors = [
+            ".card",
+            ".project-card",
+            ".journey-card",
+            ".cert-showcase-card",
+            ".contact-box"
+        ];
+
+        var cards = [];
+        selectors.forEach(function (sel) {
+            document.querySelectorAll(sel).forEach(function (el) {
+                if (!el.__tiltBound) {
+                    el.__tiltBound = true;
+                    bindTilt(el);
+                    cards.push(el);
+                }
+            });
+        });
+    }
+
+    function bindTilt(el) {
+        var rect  = null;
+        var rx    = 0, ry    = 0;   // current rotation
+        var tx    = 0, ty    = 0;   // target rotation
+        var rafId = 0;
+        var hovering = false;
+
+        function onEnter() {
+            hovering = true;
+            rect = el.getBoundingClientRect();
+            el.style.willChange = "transform";
+        }
+
+        function onMove(e) {
+            if (!rect) rect = el.getBoundingClientRect();
+            var px = (e.clientX - rect.left) / rect.width;   // 0..1
+            var py = (e.clientY - rect.top)  / rect.height;  // 0..1
+            tx = (0.5 - py) * TILT_MAX * 2;                  // rotateX
+            ty = (px - 0.5) * TILT_MAX * 2;                  // rotateY
+
+            if (!rafId) loop();
+        }
+
+        function onLeave() {
+            hovering = false;
+            tx = 0; ty = 0;
+            if (!rafId) loop();
+        }
+
+        function loop() {
+            rx += (tx - rx) * TILT_EASE;
+            ry += (ty - ry) * TILT_EASE;
+
+            var done = Math.abs(tx - rx) < 0.05 && Math.abs(ty - ry) < 0.05;
+            if (done && !hovering) {
+                el.style.transform = "";
+                el.style.willChange = "auto";
+                rafId = 0;
+                return;
+            }
+
+            el.style.transform =
+                "perspective(1000px) rotateX(" + rx.toFixed(3) + "deg) " +
+                "rotateY(" + ry.toFixed(3) + "deg) " +
+                "translateZ(0)";
+            rafId = requestAnimationFrame(loop);
+        }
+
+        el.addEventListener("mouseenter", onEnter, { passive: true });
+        el.addEventListener("mousemove",  onMove,  { passive: true });
+        el.addEventListener("mouseleave", onLeave, { passive: true });
+    }
+
+    /* ────────────────────────────────────────────────────
+     * 4. FLOATING PROFILE IMAGE – CURSOR INTERACTION
+     * ────────────────────────────────────────────────── */
+    function initHeroImage() {
+        var heroHost = document.querySelector(".hero-image, .hero-image-wrapper");
+        if (!heroHost) return;
+
+        if (!heroHost.querySelector(".glow-ring")) {
+            var ring = document.createElement("div");
+            ring.className = "glow-ring";
+            ring.setAttribute("aria-hidden", "true");
+            heroHost.insertBefore(ring, heroHost.firstChild);
+        }
+
+        if (!FINE_POINTER || MOBILE || REDUCED_MOTION) return;
+
+        var img  = heroHost.querySelector("img");
+        var rect = null;
+        var cx = 0, cy = 0;  // current
+        var tx = 0, ty = 0;  // target
+        var crx = 0, cry = 0;
+        var trx = 0, _try = 0;
+        var rafId = 0;
+        var hovering = false;
+
+        function onEnter() {
+            hovering = true;
+            rect = heroHost.getBoundingClientRect();
+            if (img) img.style.willChange = "transform";
+        }
+
+        function onMove(e) {
+            if (!rect) rect = heroHost.getBoundingClientRect();
+            var px = (e.clientX - rect.left) / rect.width  - 0.5;
+            var py = (e.clientY - rect.top)  / rect.height - 0.5;
+            tx   = px * 16;        // translate px
+            ty   = py * 16;
+            trx  = -py * 10;       // rotate deg (tilt opposite)
+            _try =  px * 10;
+
+            if (!rafId) loop();
+        }
+
+        function onLeave() {
+            hovering = false;
+            tx = 0; ty = 0; trx = 0; _try = 0;
+            if (!rafId) loop();
+        }
+
+        function loop() {
+            cx  += (tx   - cx)  * 0.14;
+            cy  += (ty   - cy)  * 0.14;
+            crx += (trx  - crx) * 0.14;
+            cry += (_try - cry) * 0.14;
+
+            var done =
+                Math.abs(tx - cx)   < 0.05 &&
+                Math.abs(ty - cy)   < 0.05 &&
+                Math.abs(trx - crx) < 0.05 &&
+                Math.abs(_try - cry) < 0.05;
+
+            if (done && !hovering) {
+                if (img) {
+                    img.style.transform = "";
+                    img.style.willChange = "auto";
+                }
+                rafId = 0;
+                return;
+            }
+
+            if (img) {
+                img.style.transform =
+                    "translate3d(" + cx.toFixed(2) + "px, " + cy.toFixed(2) + "px, 0) " +
+                    "rotateX(" + crx.toFixed(2) + "deg) " +
+                    "rotateY(" + cry.toFixed(2) + "deg) " +
+                    "scale(1.02)";
+            }
+            rafId = requestAnimationFrame(loop);
+        }
+
+        heroHost.addEventListener("mouseenter", onEnter, { passive: true });
+        heroHost.addEventListener("mousemove",  onMove,  { passive: true });
+        heroHost.addEventListener("mouseleave", onLeave, { passive: true });
+    }
+
+    /* ────────────────────────────────────────────────────
+     * 5. HERO PARALLAX (differential depth on scroll)
+     * ────────────────────────────────────────────────── */
+    var parallaxState = {
+        heroText:  null,
+        heroImage: null,
+        hero:      null,
+        rafId:     0,
+        scroll:    0,
+        tick:      function () {
+            var s = parallaxState.scroll;
+            if (parallaxState.heroText) {
+                parallaxState.heroText.style.transform  =
+                    "translate3d(0, " + (s * 0.12).toFixed(2) + "px, 0)";
+            }
+            if (parallaxState.heroImage) {
+                parallaxState.heroImage.style.transform =
+                    "translate3d(0, " + (s * 0.20).toFixed(2) + "px, 0)";
+            }
+            parallaxState.rafId = 0;
+        }
+    };
+
+    function initHeroParallax() {
+        if (REDUCED_MOTION || MOBILE) return;
+        parallaxState.hero      = document.querySelector(".hero");
+        parallaxState.heroText  = document.querySelector(".hero-text");
+        parallaxState.heroImage = document.querySelector(".hero-image");
+        if (!parallaxState.hero) return;
+    }
+
+    function updateHeroParallax() {
+        if (REDUCED_MOTION || MOBILE || !parallaxState.hero) return;
+
+        var heroBottom = parallaxState.hero.offsetTop + parallaxState.hero.offsetHeight;
+        var y = window.scrollY;
+
+        if (y < heroBottom) {
+            parallaxState.scroll = y;
+            if (!parallaxState.rafId) {
+                parallaxState.rafId = requestAnimationFrame(parallaxState.tick);
+            }
+        } else {
+            /* reset once hero is offscreen */
+            if (parallaxState.heroText)  parallaxState.heroText.style.transform  = "";
+            if (parallaxState.heroImage) parallaxState.heroImage.style.transform = "";
+        }
+    }
+
+    /* ────────────────────────────────────────────────────
+     * 6. ICON ANIMATION PULSE (on section hover)
+     * ────────────────────────────────────────────────── */
+    function initIconPulses() {
+        if (REDUCED_MOTION) return;
+        var icons = document.querySelectorAll(
+            ".journey-icon i, .card i, .project-card i, .cert-card-icon i, .btn i"
+        );
+        icons.forEach(function (icon) {
+            var parent = icon.closest(".journey-card, .card, .project-card, .cert-showcase-card, .btn");
+            if (!parent) return;
+            parent.addEventListener("mouseenter", function () {
+                icon.style.transition = "transform 0.5s cubic-bezier(0.34,1.56,0.64,1)";
+                icon.style.transform  = "scale(1.18) rotate(-6deg)";
+                setTimeout(function () {
+                    icon.style.transform = "scale(1) rotate(0)";
+                }, 500);
+            }, { passive: true });
+        });
+    }
+
+    /* ────────────────────────────────────────────────────
+     * SCROLL THROTTLE – single rAF loop drives all
+     * scroll-dependent listeners
+     * ────────────────────────────────────────────────── */
+    var scrollRaf = 0;
+    var headerEl  = null;
+
+    function onScrollThrottled() {
+        if (!scrollRaf) {
+            scrollRaf = requestAnimationFrame(function () {
+                updateScrollIndicator();
+                updateBackToTop();
+                updateHeroParallax();
+
+                if (!headerEl) headerEl = document.querySelector("header");
+                if (headerEl) {
+                    if (window.scrollY > 40) headerEl.classList.add("scrolled");
+                    else                    headerEl.classList.remove("scrolled");
+                }
+
+                scrollRaf = 0;
+            });
+        }
+    }
+
+    /* ────────────────────────────────────────────────────
+     * INIT
+     * ────────────────────────────────────────────────── */
+    function initAdvanced() {
+        injectScrollIndicator();
+        injectBackToTop();
+        init3DTilt();
+        initHeroImage();
+        initHeroParallax();
+        initIconPulses();
+
+        /* fire once to set initial state */
+        updateScrollIndicator();
+        updateBackToTop();
+
+        window.addEventListener("scroll", onScrollThrottled, { passive: true });
+        window.addEventListener("resize", onScrollThrottled, { passive: true });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initAdvanced);
+    } else {
+        initAdvanced();
+    }
+})();
+/* =====================================================
+   PREMIUM BACKGROUND PARTICLES
+   Shared by Home and Portfolio pages
+===================================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+    const canvas = document.getElementById("portfolioParticles");
+
+    if (!canvas) return;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const touchDevice =
+        window.matchMedia("(hover: none)").matches ||
+        window.innerWidth <= 768;
+
+    if (reducedMotion || touchDevice) {
+        canvas.style.display = "none";
+        return;
+    }
+
+    const context = canvas.getContext("2d");
+
+    if (!context) return;
+
+    let width = 0;
+    let height = 0;
+    let animationFrame = null;
+
+    const pointer = {
+        x: window.innerWidth / 2,
+        y: window.innerHeight / 2,
+        active: false
+    };
+
+    const particles = [];
+    const ambientParticles = [];
+
+    const colours = [
+        "56, 189, 248",
+        "37, 99, 235",
+        "124, 58, 237",
+        "168, 85, 247",
+        "34, 211, 238",
+        "244, 114, 182"
+    ];
+
+    function resizeCanvas() {
+        const pixelRatio = Math.min(
+            window.devicePixelRatio || 1,
+            2
+        );
+
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = width * pixelRatio;
+        canvas.height = height * pixelRatio;
+
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+
+        context.setTransform(
+            pixelRatio,
+            0,
+            0,
+            pixelRatio,
+            0,
+            0
+        );
+    }
+
+    function createAmbientParticles() {
+        ambientParticles.length = 0;
+
+        const amount = Math.min(
+            Math.floor(width / 45),
+            34
+        );
+
+        for (let index = 0; index < amount; index += 1) {
+            ambientParticles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 2 + 0.7,
+                speedX: (Math.random() - 0.5) * 0.18,
+                speedY: (Math.random() - 0.5) * 0.18,
+                opacity: Math.random() * 0.28 + 0.08,
+                colour:
+                    colours[
+                        Math.floor(Math.random() * colours.length)
+                    ]
+            });
+        }
+    }
+
+    function addCursorParticle(x, y) {
+        particles.push({
+            x,
+            y,
+            radius: Math.random() * 16 + 8,
+            opacity: Math.random() * 0.18 + 0.12,
+            decay: Math.random() * 0.008 + 0.009,
+            speedX: (Math.random() - 0.5) * 0.7,
+            speedY: (Math.random() - 0.5) * 0.7,
+            colour:
+                colours[
+                    Math.floor(Math.random() * colours.length)
+                ]
+        });
+
+        if (particles.length > 45) {
+            particles.shift();
+        }
+    }
+
+    function drawAmbientParticles() {
+        ambientParticles.forEach((particle) => {
+            particle.x += particle.speedX;
+            particle.y += particle.speedY;
+
+            if (particle.x < -10) particle.x = width + 10;
+            if (particle.x > width + 10) particle.x = -10;
+
+            if (particle.y < -10) particle.y = height + 10;
+            if (particle.y > height + 10) particle.y = -10;
+
+            context.beginPath();
+
+            context.fillStyle =
+                `rgba(${particle.colour}, ${particle.opacity})`;
+
+            context.arc(
+                particle.x,
+                particle.y,
+                particle.radius,
+                0,
+                Math.PI * 2
+            );
+
+            context.fill();
+        });
+    }
+
+    function drawCursorParticles() {
+        for (
+            let index = particles.length - 1;
+            index >= 0;
+            index -= 1
+        ) {
+            const particle = particles[index];
+
+            particle.x += particle.speedX;
+            particle.y += particle.speedY;
+
+            particle.radius += 0.18;
+            particle.opacity -= particle.decay;
+
+            if (particle.opacity <= 0) {
+                particles.splice(index, 1);
+                continue;
+            }
+
+            const gradient = context.createRadialGradient(
+                particle.x,
+                particle.y,
+                0,
+                particle.x,
+                particle.y,
+                particle.radius
+            );
+
+            gradient.addColorStop(
+                0,
+                `rgba(${particle.colour}, ${particle.opacity})`
+            );
+
+            gradient.addColorStop(
+                1,
+                `rgba(${particle.colour}, 0)`
+            );
+
+            context.fillStyle = gradient;
+
+            context.beginPath();
+
+            context.arc(
+                particle.x,
+                particle.y,
+                particle.radius,
+                0,
+                Math.PI * 2
+            );
+
+            context.fill();
+        }
+    }
+
+    function animateParticles() {
+        context.clearRect(0, 0, width, height);
+
+        drawAmbientParticles();
+        drawCursorParticles();
+
+        animationFrame =
+            window.requestAnimationFrame(animateParticles);
+    }
+
+    let lastParticleTime = 0;
+
+    window.addEventListener(
+        "pointermove",
+        (event) => {
+            pointer.x = event.clientX;
+            pointer.y = event.clientY;
+            pointer.active = true;
+
+            const currentTime = performance.now();
+
+            if (currentTime - lastParticleTime > 18) {
+                addCursorParticle(pointer.x, pointer.y);
+                lastParticleTime = currentTime;
+            }
+        },
+        {
+            passive: true
+        }
+    );
+
+    window.addEventListener(
+        "pointerleave",
+        () => {
+            pointer.active = false;
+        }
+    );
+
+    window.addEventListener(
+        "resize",
+        () => {
+            resizeCanvas();
+            createAmbientParticles();
+        }
+    );
+
+    resizeCanvas();
+    createAmbientParticles();
+    animateParticles();
+
+    window.addEventListener("beforeunload", () => {
+        if (animationFrame) {
+            window.cancelAnimationFrame(animationFrame);
+        }
+    });
 });
