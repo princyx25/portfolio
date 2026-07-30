@@ -7248,6 +7248,9 @@ section.hero.portfolio-hero .hero-image {
 .web-card,
 .static-card,
 .dynamic-card,
+.website-card,
+.api-project-card,
+.project-showcase,a 
 .api-card {
     background: rgba(255, 255, 255, 0.94);
 
@@ -7280,6 +7283,8 @@ section.hero.portfolio-hero .hero-image {
 .dynamic-card h2,
 .dynamic-card h3,
 .api-card h2,
+.website-card h3,
+.api-project-card h3,
 .api-card h3 {
     color: #0f172a;
 
@@ -7294,6 +7299,8 @@ section.hero.portfolio-hero .hero-image {
 .web-card p,
 .static-card p,
 .dynamic-card p,
+.website-card p,
+.api-project-card p,
 .api-card p {
     color: #94a3b8;
 
@@ -7308,6 +7315,8 @@ section.hero.portfolio-hero .hero-image {
 .web-card i,
 .static-card i,
 .dynamic-card i,
+.website-card i,
+.api-project-card i,
 .api-card i {
     color: #5b7cfa;
 
@@ -7324,6 +7333,8 @@ section.hero.portfolio-hero .hero-image {
 .web-card:hover,
 .static-card:hover,
 .dynamic-card:hover,
+.website-card:hover,
+.api-project-card:hover,
 .api-card:hover {
     background:
         linear-gradient(
@@ -7359,6 +7370,8 @@ section.hero.portfolio-hero .hero-image {
 .dynamic-card:hover h2,
 .dynamic-card:hover h3,
 .api-card:hover h2,
+.website-card:hover h3,
+.api-project-card:hover h3,
 .api-card:hover h3 {
     color: #ffffff;
 }
@@ -7371,6 +7384,8 @@ section.hero.portfolio-hero .hero-image {
 .web-card:hover p,
 .static-card:hover p,
 .dynamic-card:hover p,
+.website-card:hover p,
+.api-project-card:hover p,
 .api-card:hover p {
     color: #cbd5e1;
 }
@@ -7383,6 +7398,8 @@ section.hero.portfolio-hero .hero-image {
 .web-card:hover i,
 .static-card:hover i,
 .dynamic-card:hover i,
+.website-card:hover i,
+.api-project-card:hover i,
 .api-card:hover i {
     color: #93c5fd;
     transform: translateY(-3px) scale(1.08);
@@ -7418,6 +7435,8 @@ section.hero.portfolio-hero .hero-image {
 .web-card:hover .btn,
 .static-card:hover .btn,
 .dynamic-card:hover .btn,
+.website-card:hover .btn,
+.api-project-card:hover .btn,
 .api-card:hover .btn {
     color: #ffffff;
 
